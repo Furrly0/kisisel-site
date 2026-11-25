@@ -67,20 +67,27 @@
     "slate": "Açılış",
     "heading": "Furkan Altay",
     "lead": "Bilgisayar Programcılığı Öğrencisi · Yapay Zekâ & Web Tasarımı",
+    "ctaPrimary": "Projeleri gör",
+    "ctaSecondary": "İletişime geç",
+    "framePending": "Kare bekleniyor",
     "about": {
       "title": "Ben Kimim",
       "excerpt": "Akdeniz Üniversitesi TBMYO Bilgisayar Programcılığı 1. sınıf öğrencisiyim. Yapay zekâ destekli geliştirme, modern web tasarımı, görsel üretim ve dijital pazarlama otomasyonları üzerine çalışıyorum.",
-      "cta": "Hakkımda sayfasına git"
+      "cta": "Hakkımda sayfasına git",
+      "visionKicker": "Sıradaki sahne — Vizyon",
+      "visionCta": "Vizyonumu Keşfet"
     },
     "projects": {
       "title": "Projeler",
       "intro": "Grafik Animasyon I dersinde hazırladığım çalışmalar.",
-      "cta": "Tüm projeleri gör"
+      "cta": "Tüm projeleri gör",
+      "total": "çalışma"
     },
     "gallery": {
       "title": "Galeri",
       "intro": "Beni yansıtan karelerden örnekler.",
-      "cta": "Galeriye git"
+      "cta": "Galeriye git",
+      "frame": "Kare"
     }
   },
   "about": {

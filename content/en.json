@@ -67,20 +67,27 @@
     "slate": "Opening",
     "heading": "Furkan Altay",
     "lead": "Computer Programming Student · AI & Web Design",
+    "ctaPrimary": "View projects",
+    "ctaSecondary": "Get in touch",
+    "framePending": "Frame pending",
     "about": {
       "title": "Who I Am",
       "excerpt": "I am a first-year Computer Programming student at Akdeniz University TBMYO. I work on AI-assisted development, modern web design, visual production and digital marketing automation.",
-      "cta": "Go to the About page"
+      "cta": "Go to the About page",
+      "visionKicker": "Next scene — Vision",
+      "visionCta": "Explore My Vision"
     },
     "projects": {
       "title": "Projects",
       "intro": "Work I produced in the Graphic Animation I course.",
-      "cta": "See all projects"
+      "cta": "See all projects",
+      "total": "works"
     },
     "gallery": {
       "title": "Gallery",
       "intro": "A few frames that reflect who I am.",
-      "cta": "Go to the gallery"
+      "cta": "Go to the gallery",
+      "frame": "Frame"
     }
   },
   "about": {
