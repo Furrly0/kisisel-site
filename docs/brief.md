@@ -67,5 +67,5 @@ gym.webp — Spor ve disiplin: yazılım kadar fiziksel ve zihinsel güç de ön
 8. İletişim
 Adres: Akdeniz Üniversitesi Teknik Bilimler Meslek Yüksekokulu, Dumlupınar Bulvarı, 07058 Kampüs, Konyaaltı / Antalya, Türkiye
 Telefon: +90 (242) 310 67 00 (Akdeniz Üni. TBMYO / örnek iletişim hattı)
-E-posta: iletisim@furkanaltay.dev (veya kendi e-postanla değiştir)
+E-posta: furkanaltay.tr@gmail.com (veya kendi e-postanla değiştir)
 İletişim Formu: Formspree entegrasyonlu (Ad Soyad, E-posta, Konu, Mesaj + doğrulama + başarı/hata bildirimi)

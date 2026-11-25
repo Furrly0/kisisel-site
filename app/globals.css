@@ -1,0 +1,163 @@
+@import "tailwindcss" source(none);
+
+@source "../app";
+@source "../components";
+
+@theme {
+  /* Varsayılan Tailwind paleti kapalı: yalnızca DESIGN.md renkleri kullanılır. */
+  --color-*: initial;
+  --color-night-ink: #0a0d14;
+  --color-night-raised: #111827;
+  --color-night-line: #1f2937;
+  --color-bone: #f3f4f6;
+  --color-bone-muted: #9ca3af;
+  --color-cobalt: #2563eb;
+  --color-cobalt-deep: #1d4ed8;
+  --color-electric: #38bdf8;
+  --color-signal-error: #f87171;
+  --color-signal-ok: #34d399;
+
+  --radius-*: initial;
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-full: 9999px;
+
+  --ease-credit: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cut: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-archivo), "Arial Narrow", sans-serif;
+  --font-body: var(--font-hanken), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-serif: var(--font-source-serif), Georgia, serif;
+}
+
+:root {
+  --header-h: 4rem;
+  --dur-fast: 180ms;
+  --dur-base: 600ms;
+  --dur-scene: 1100ms;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-h: 5rem;
+  }
+}
+
+/* Tipografi hiyerarşisi (DESIGN.md) */
+@utility type-display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 14vw, 13rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+}
+
+@utility type-display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 8vw, 6.5rem);
+  font-weight: 700;
+  font-stretch: 75%;
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+}
+
+@utility type-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+@utility type-label {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+}
+
+@utility type-timecode {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility type-reading {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+@utility type-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4.5vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* Sayfa kenar boşluğu ve maksimum içerik genişliği */
+@utility frame {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 64px);
+}
+
+/* Metin linki: 1px electric alt çizgi, hover'da 2px */
+@utility link-signal {
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-electric);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-night-ink);
+    color: var(--color-bone);
+    color-scheme: dark;
+    scrollbar-color: var(--color-night-line) var(--color-night-ink);
+    scroll-padding-top: var(--header-h);
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-cobalt);
+    color: var(--color-bone);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-electric);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-electric);
+    outline-offset: 3px;
+  }
+}

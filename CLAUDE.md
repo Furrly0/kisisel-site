@@ -25,4 +25,3 @@ anasayfa, hakkimda, projeler, blog (+3 IT yazısı), galeri, iletisim
 - Kısa ve öz cevap ver. Sadece istenen görevi yap, çalışır kodu bozma.
  ## Model ve Alt-Ajan Kuralı
   - Büyük planlama ve karmaşık tasarım kararlarını ana oturumda yap.
-  - Dosya okuma/arama işlerini `haiku`, rutin bileşen ve çeviri (TR/EN) işlerini `sonnet` alt-ajanına (subagent) devret.

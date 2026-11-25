@@ -1,0 +1,349 @@
+{
+  "meta": {
+    "home": {
+      "title": "Furkan Altay · Yapay Zekâ & Web Tasarımı",
+      "description": "Akdeniz Üniversitesi TBMYO Bilgisayar Programcılığı öğrencisi Furkan Altay'ın kişisel sitesi: yapay zekâ destekli geliştirme, web tasarımı ve projeler."
+    },
+    "about": {
+      "title": "Hakkımda · Furkan Altay",
+      "description": "Furkan Altay'ın özgeçmişi, vizyonu, ilgi alanları, yetenekleri ve Akdeniz Üniversitesi TBMYO haftalık ders programı."
+    },
+    "projects": {
+      "title": "Projeler · Furkan Altay",
+      "description": "MBIL 105 Grafik Animasyon I dersi çalışmaları: History Brush, ürün tanıtımı, karakalem renklendirme, Smart Object, Image Stack ve web arayüzü."
+    },
+    "blog": {
+      "title": "Blog · Furkan Altay",
+      "description": "Yapay zekâ destekli web geliştirme, Meta reklamcılığı ve otomasyon sistemleri üzerine Furkan Altay'ın bilişim yazıları."
+    },
+    "gallery": {
+      "title": "Galeri · Furkan Altay",
+      "description": "Furkan Altay'ı yansıtan fotoğraflar: lise mezuniyeti, üniversite şehri Antalya ve spor disiplini."
+    },
+    "contact": {
+      "title": "İletişim · Furkan Altay",
+      "description": "Furkan Altay'a ulaşın: iletişim formu, e-posta, telefon ve Akdeniz Üniversitesi TBMYO adresi."
+    }
+  },
+  "site": {
+    "name": "Furkan Altay",
+    "studentNo": "20261129006",
+    "studentNoLabel": "Öğrenci No",
+    "university": "Akdeniz Üniversitesi",
+    "unit": "Teknik Bilimler Meslek Yüksekokulu (TBMYO)",
+    "department": "Bilgisayar Programcılığı",
+    "classYear": "1. Sınıf",
+    "title": "Bilgisayar Programcılığı Öğrencisi · Yapay Zekâ & Web Tasarımı",
+    "course": {
+      "code": "MBIL 113",
+      "name": "Web Tasarımının Temelleri",
+      "instructor": "Öğr. Gör. Dr. Erokan Canbazoğlu",
+      "assignment": "Vize projesi: Kişisel web sitesi"
+    }
+  },
+  "nav": {
+    "home": "Ana Sayfa",
+    "about": "Hakkımda",
+    "projects": "Projeler",
+    "blog": "Blog",
+    "gallery": "Galeri",
+    "contact": "İletişim"
+  },
+  "ui": {
+    "skipToContent": "İçeriğe geç",
+    "primaryNav": "Ana menü",
+    "footerNav": "Alt menü",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "menu": "Menü",
+    "homeLink": "Ana sayfaya dön",
+    "languageSwitcher": "Dil seçimi",
+    "scene": "Sahne",
+    "footerContact": "İletişim",
+    "footerPages": "Sayfalar",
+    "rights": "Tüm hakları saklıdır."
+  },
+  "home": {
+    "slate": "Açılış",
+    "heading": "Furkan Altay",
+    "lead": "Bilgisayar Programcılığı Öğrencisi · Yapay Zekâ & Web Tasarımı",
+    "about": {
+      "title": "Ben Kimim",
+      "excerpt": "Akdeniz Üniversitesi TBMYO Bilgisayar Programcılığı 1. sınıf öğrencisiyim. Yapay zekâ destekli geliştirme, modern web tasarımı, görsel üretim ve dijital pazarlama otomasyonları üzerine çalışıyorum.",
+      "cta": "Hakkımda sayfasına git"
+    },
+    "projects": {
+      "title": "Projeler",
+      "intro": "Grafik Animasyon I dersinde hazırladığım çalışmalar.",
+      "cta": "Tüm projeleri gör"
+    },
+    "gallery": {
+      "title": "Galeri",
+      "intro": "Beni yansıtan karelerden örnekler.",
+      "cta": "Galeriye git"
+    }
+  },
+  "about": {
+    "slate": "Hakkımda",
+    "heading": "Hakkımda",
+    "lead": "Akdeniz Üniversitesi TBMYO Bilgisayar Programcılığı 1. sınıf öğrencisi.",
+    "photo": {
+      "src": "/images/vesikalik.webp",
+      "alt": "Furkan Altay'ın vesikalık fotoğrafı"
+    },
+    "tabsLabel": "Hakkımda bölümleri",
+    "whoAmI": {
+      "title": "Ben Kimim",
+      "text": "Akdeniz Üniversitesi TBMYO Bilgisayar Programcılığı 1. sınıf öğrencisiyim. Yapay zekâ destekli geliştirme, modern web tasarımı, görsel üretim ve dijital pazarlama otomasyonları üzerine çalışıyorum."
+    },
+    "resume": {
+      "title": "Özgeçmiş",
+      "items": [
+        { "label": "Ad Soyad", "value": "Furkan Altay" },
+        { "label": "Öğrenci No", "value": "20261129006" },
+        { "label": "Üniversite / Birim", "value": "Akdeniz Üniversitesi, Teknik Bilimler Meslek Yüksekokulu (TBMYO)" },
+        { "label": "Bölüm / Sınıf", "value": "Bilgisayar Programcılığı, 1. Sınıf" },
+        { "label": "Çalışma Alanları", "value": "Yapay zekâ destekli geliştirme, modern web tasarımı, görsel üretim ve dijital pazarlama otomasyonları" }
+      ]
+    },
+    "vision": {
+      "title": "Vizyonum",
+      "button": "Vizyonumu Keşfet",
+      "quote": "Bir ağaç dikmek için en iyi zaman 20 yıl önceydi. İkinci en iyi zaman ise şimdi.",
+      "text": "Danışanlarımıza yapay zekâyı günlük hayatlarının her alanına entegre edip gündelik işlerini kolaylaştırmanın yanında, profesyonel hayatlarında da yapay zekâyı etkili kullanan başarılı iş insanlarına uzanan yolu göstermek; veya doğrudan bu adımları atlayıp hazır sistemleri anlayarak hemen kullanabilecekleri çözümler geliştirmek.",
+      "exit": "Çık",
+      "startNow": "Şimdi başla",
+      "exitHint": "Çıkmak için tekrar tıkla / ESC",
+      "dialogLabel": "Vizyon sahnesi"
+    },
+    "interests": {
+      "title": "İlgi Alanlarım",
+      "items": [
+        "Yapay zekâ destekli kodlama (AI-assisted coding)",
+        "Modern web tasarımı & interaktif arayüzler",
+        "Adobe Photoshop & görsel düzenleme",
+        "Yapay zekâyı günlük ve profesyonel hayatta etkili kullanma",
+        "Yapay zekâ temelli sosyal medya reklamcılığı & Meta reklamları",
+        "Otomasyon sistemleri"
+      ]
+    },
+    "skills": {
+      "title": "Yeteneklerim",
+      "items": [
+        { "name": "Yapay Zekâ Araçları & Prompt Mühendisliği", "percent": 90 },
+        { "name": "Web Tasarımı (HTML / CSS / Next.js)", "percent": 80 },
+        { "name": "Adobe Photoshop & Grafik Düzenleme", "percent": 80 },
+        { "name": "Meta Reklamları & Dijital Pazarlama", "percent": 75 },
+        { "name": "Programlamanın Temelleri & Algoritma", "percent": 70 },
+        { "name": "Veri Tabanı Temelleri (SQL)", "percent": 65 }
+      ]
+    },
+    "abbreviations": {
+      "AI": "Artificial Intelligence (Yapay Zekâ)",
+      "HTML": "HyperText Markup Language",
+      "CSS": "Cascading Style Sheets",
+      "SEO": "Search Engine Optimization (Arama Motoru Optimizasyonu)",
+      "GEO": "Generative Engine Optimization (Üretken Motor Optimizasyonu)",
+      "TBMYO": "Teknik Bilimler Meslek Yüksekokulu"
+    },
+    "codeSample": {
+      "title": "Örnek otomasyon akışı",
+      "language": "javascript",
+      "code": "// Örnek: iletişim formundan bildirime otomasyon akışı\nasync function akisiCalistir(form) {\n  const ozet = await yapayZekaIleOzetle(form.mesaj);\n  await bildirimGonder({ konu: form.konu, ozet });\n}"
+    },
+    "schedule": {
+      "title": "Haftalık Ders Programı",
+      "caption": "Akdeniz Üniversitesi TBMYO Bilgisayar Programcılığı 1. sınıf haftalık ders programı",
+      "highlightCode": "MBIL 113",
+      "headers": {
+        "day": "Gün",
+        "time": "Saat",
+        "code": "Kod",
+        "course": "Ders",
+        "room": "Derslik",
+        "instructor": "Öğretim Elemanı"
+      },
+      "rows": [
+        { "day": "Pazartesi", "time": "13:30–15:20", "code": "MBIL 101", "course": "Programlamanın Temelleri", "room": "303", "instructor": "Öğr. Gör. Hasan Özalp" },
+        { "day": "Pazartesi", "time": "15:30–17:20", "code": "MBIL 101", "course": "Programlamanın Temelleri (Lab)", "room": "Lab L23", "instructor": "Öğr. Gör. Hasan Özalp" },
+        { "day": "Salı", "time": "08:30–10:20", "code": "TDB 101", "course": "Türk Dili I", "room": "Sanal Sınıf TDB 18", "instructor": "Öğr. Gör. Talha Tunç" },
+        { "day": "Salı", "time": "13:30–15:20", "code": "ATA 101", "course": "Atatürk İlkeleri ve İnkılap Tarihi I", "room": "Uzaktan Eğitim", "instructor": "Öğr. Gör. Dr. Koray Ergün" },
+        { "day": "Salı", "time": "15:30–17:20", "code": "YBD 121", "course": "İngilizce I", "room": "Uzaktan Eğitim", "instructor": "Öğr. Gör. Bengü Şahin Kimyon" },
+        { "day": "Çarşamba", "time": "08:30–10:20", "code": "MYO 123", "course": "Fizik I", "room": "Z05", "instructor": "Öğr. Gör. Dr. Reyhan Özaydın Özkara" },
+        { "day": "Çarşamba", "time": "10:30–12:20", "code": "MYO 131", "course": "Temel Matematik", "room": "Z03", "instructor": "Prof. Dr. Harun Barış Çolakoğlu" },
+        { "day": "Çarşamba", "time": "13:30–15:20", "code": "MBIL 103", "course": "Veri Tabanı I", "room": "303", "instructor": "Öğr. Gör. Hasan Özalp" },
+        { "day": "Çarşamba", "time": "15:30–17:20", "code": "MBIL 103", "course": "Veri Tabanı I (Lab)", "room": "Lab L23", "instructor": "Öğr. Gör. Hasan Özalp" },
+        { "day": "Perşembe", "time": "08:30–10:20", "code": "MBIL 105", "course": "Grafik Animasyon I (Lab)", "room": "Lab L23", "instructor": "Öğr. Gör. Dr. Erokan Canbazoğlu" },
+        { "day": "Perşembe", "time": "10:30–12:20", "code": "MBIL 105", "course": "Grafik Animasyon I", "room": "303", "instructor": "Öğr. Gör. Dr. Erokan Canbazoğlu" },
+        { "day": "Perşembe", "time": "13:30–14:20", "code": "MBIL 113", "course": "Web Tasarımının Temelleri", "room": "303", "instructor": "Öğr. Gör. Dr. Erokan Canbazoğlu" },
+        { "day": "Perşembe", "time": "14:30–15:20", "code": "MBIL 113", "course": "Web Tasarımının Temelleri (Lab)", "room": "Lab L23", "instructor": "Öğr. Gör. Dr. Erokan Canbazoğlu" },
+        { "day": "Cuma", "time": "13:30–14:20", "code": "MBIL 111", "course": "Ofis Yazılımları", "room": "303", "instructor": "Öğr. Gör. Hasan Özalp" },
+        { "day": "Cuma", "time": "14:30–15:20", "code": "MBIL 111", "course": "Ofis Yazılımları (Lab)", "room": "Lab L23", "instructor": "Öğr. Gör. Hasan Özalp" }
+      ]
+    }
+  },
+  "projects": {
+    "slate": "Projeler",
+    "heading": "Projeler",
+    "lead": "MBIL 105 Grafik Animasyon I dersi çalışmaları.",
+    "courseCode": "MBIL 105",
+    "courseName": "Grafik Animasyon I",
+    "itemLabel": "Proje",
+    "status": {
+      "completed": "Tamamlandı",
+      "inProgress": "Yapım Aşamasında"
+    },
+    "slotLabel": "Çekim devam ediyor",
+    "compare": {
+      "before": "Öncesi",
+      "after": "Sonrası",
+      "sliderLabel": "Öncesi ve sonrası karşılaştırma sürgüsü"
+    },
+    "items": [
+      {
+        "id": "history-brush",
+        "title": "History Brush",
+        "description": "Photoshop History Brush tekniğiyle fotoğraf restorasyonu ve bölgesel efekt uygulaması.",
+        "status": "completed",
+        "images": [
+          { "src": "/images/projeler/proje1-oncesi.webp", "alt": "History Brush çalışması: fotoğrafın işlem öncesi hâli" },
+          { "src": "/images/projeler/proje1-sonrasi.webp", "alt": "History Brush çalışması: restorasyon ve bölgesel efekt sonrası hâl" }
+        ]
+      },
+      {
+        "id": "urun-tanitimi",
+        "title": "Ürün Tanıtımı",
+        "description": "Ticari ürün odaklı görsel kompozisyon, ışıklandırma ve tipografi tasarımı.",
+        "status": "completed",
+        "images": [
+          { "src": "/images/projeler/proje2.webp", "alt": "Ürün tanıtımı çalışması: ticari ürün kompozisyonu" }
+        ]
+      },
+      {
+        "id": "karakalem-renklendirme",
+        "title": "Karakalem Renklendirme",
+        "description": "Siyah-beyaz karakalem çizimin Photoshop katman ve karışım modlarıyla dijital renklendirilmesi.",
+        "status": "completed",
+        "images": [
+          { "src": "/images/projeler/proje3.webp", "alt": "Dijital olarak renklendirilmiş karakalem çizim" }
+        ]
+      },
+      {
+        "id": "smart-object",
+        "title": "Smart Object",
+        "description": "Akıllı nesneler ile kayıpsız düzenleme ve mockup çalışması.",
+        "status": "inProgress",
+        "images": []
+      },
+      {
+        "id": "image-stack",
+        "title": "Image Stack",
+        "description": "Çoklu fotoğraf katmanlarıyla gürültü azaltma / hareket efekti çalışması.",
+        "status": "inProgress",
+        "images": []
+      },
+      {
+        "id": "web-arayuzu",
+        "title": "Web Arayüzü Hazırlama",
+        "description": "Modern web sitesi arayüz (UI) konsept tasarımı.",
+        "status": "completed",
+        "images": [
+          { "src": "/images/projeler/proje6.webp", "alt": "Modern web sitesi arayüz konsept tasarımı" }
+        ]
+      }
+    ]
+  },
+  "blog": {
+    "slate": "Blog",
+    "heading": "Blog",
+    "lead": "Bilişim yazıları: yapay zekâ, web geliştirme, reklamcılık ve otomasyon.",
+    "readMore": "Yazıyı oku",
+    "end": "Son",
+    "next": "Sonraki yazı",
+    "posts": [
+      {
+        "slug": "yapay-zeka-destekli-web-gelistirme",
+        "title": "Yapay Zekâ Destekli Web Geliştirme: Fikirden Yayına",
+        "summary": "Claude Code, skill'ler ve modern iş akışı.",
+        "body": [],
+        "screenshots": [
+          { "src": "/images/blog/web-gelistirme-1.webp", "alt": "Claude Code ile geliştirme ortamının ekran görüntüsü", "caption": "Claude Code ile geliştirme ortamı." },
+          { "src": "/images/blog/web-gelistirme-2.webp", "alt": "Skill'lerle yürütülen iş akışının ekran görüntüsü", "caption": "Skill'lerle yürütülen modern iş akışı." }
+        ]
+      },
+      {
+        "slug": "yapay-zeka-meta-reklamciligi",
+        "title": "Yapay Zekâ ile Sosyal Medya & Meta Reklamcılığında Yeni Dönem",
+        "summary": "Hedefleme, görsel üretimi ve kampanya optimizasyonu.",
+        "body": [],
+        "screenshots": [
+          { "src": "/images/blog/meta-reklam-1.webp", "alt": "Reklam hedefleme ayarlarının ekran görüntüsü", "caption": "Reklam hedefleme ayarları." },
+          { "src": "/images/blog/meta-reklam-2.webp", "alt": "Kampanya optimizasyonu panelinin ekran görüntüsü", "caption": "Kampanya optimizasyonu görünümü." }
+        ]
+      },
+      {
+        "slug": "yapay-zeka-ve-otomasyon",
+        "title": "Yapay Zekânın Günlük Hayatımıza Etkisi ve Otomasyon Sistemleri",
+        "summary": "Gündelik ve iş süreçlerinde hazır yapay zekâ otomasyonları.",
+        "body": [],
+        "screenshots": [
+          { "src": "/images/blog/otomasyon-1.webp", "alt": "Bir otomasyon akışının ekran görüntüsü", "caption": "Örnek bir otomasyon akışı." },
+          { "src": "/images/blog/otomasyon-2.webp", "alt": "Hazır bir yapay zekâ otomasyonunun ekran görüntüsü", "caption": "Hazır bir yapay zekâ otomasyonu." }
+        ]
+      }
+    ]
+  },
+  "gallery": {
+    "slate": "Galeri",
+    "heading": "Galeri",
+    "lead": "Beni yansıtan fotoğraflar.",
+    "items": [
+      { "id": "mezuniyet", "src": "/images/galeri/mezuniyet.webp", "alt": "Takım elbiseli Furkan Altay, lise mezuniyetinde", "caption": "Lise mezuniyetimden takım elbiseli kare; yeni bir dönemin başlangıcı.", "optional": false },
+      { "id": "antalya", "src": "/images/galeri/antalya.webp", "alt": "Antalya manzarası", "caption": "Üniversite hayatımın geçtiği güzel şehir Antalya'dan bir manzara.", "optional": false },
+      { "id": "gym", "src": "/images/galeri/gym.webp", "alt": "Furkan Altay spor salonunda", "caption": "Spor ve disiplin: yazılım kadar fiziksel ve zihinsel güç de önemli.", "optional": false },
+      { "id": "calisma-ekrani", "src": "/images/galeri/calisma-ekrani.webp", "alt": "VS Code ve Claude Code çalışma ekranı", "caption": "VS Code ve Claude Code ile çalışma anı.", "optional": true },
+      { "id": "tasarim-sureci", "src": "/images/galeri/tasarim-sureci.webp", "alt": "Photoshop proje sürecinden ekran görüntüsü", "caption": "Photoshop proje sürecinden bir kare.", "optional": true }
+    ]
+  },
+  "contact": {
+    "slate": "İletişim",
+    "heading": "İletişim",
+    "lead": "Bana formdan, e-postayla ya da telefonla ulaşabilirsiniz.",
+    "addressLabel": "Adres",
+    "address": {
+      "organization": "Akdeniz Üniversitesi Teknik Bilimler Meslek Yüksekokulu",
+      "street": "Dumlupınar Bulvarı, 07058 Kampüs",
+      "locality": "Konyaaltı / Antalya, Türkiye"
+    },
+    "phoneLabel": "Telefon",
+    "phone": "+90 (242) 310 67 00",
+    "phoneHref": "tel:+902423106700",
+    "phoneNote": "Akdeniz Üniversitesi TBMYO hattı",
+    "emailLabel": "E-posta",
+    "email": "furkanaltay.tr@gmail.com",
+    "form": {
+      "title": "Mesaj gönderin",
+      "fields": {
+        "name": "Ad Soyad",
+        "email": "E-posta",
+        "subject": "Konu",
+        "message": "Mesaj"
+      },
+      "submit": "Mesajı gönder",
+      "sending": "Gönderiliyor…",
+      "errors": {
+        "nameRequired": "Adınızı ve soyadınızı yazın.",
+        "emailRequired": "E-posta adresinizi yazın.",
+        "emailInvalid": "Geçerli bir e-posta adresi yazın (ör. ad@alanadi.com).",
+        "subjectRequired": "Mesajınızın konusunu yazın.",
+        "messageRequired": "Mesajınızı yazın."
+      },
+      "success": {
+        "title": "Mesaj alındı",
+        "text": "Mesajınız ulaştı. En kısa sürede dönüş yapacağım.",
+        "again": "Yeni mesaj yaz"
+      },
+      "failure": "Mesaj gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin ya da doğrudan e-posta gönderin."
+    }
+  }
+}

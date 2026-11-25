@@ -1,0 +1,349 @@
+{
+  "meta": {
+    "home": {
+      "title": "Furkan Altay · AI & Web Design",
+      "description": "Personal site of Furkan Altay, Computer Programming student at Akdeniz University TBMYO: AI-assisted development, web design and projects."
+    },
+    "about": {
+      "title": "About · Furkan Altay",
+      "description": "Furkan Altay's background, vision, interests, skills and weekly course schedule at Akdeniz University Vocational School of Technical Sciences."
+    },
+    "projects": {
+      "title": "Projects · Furkan Altay",
+      "description": "Coursework from MBIL 105 Graphic Animation I: History Brush, product promotion, charcoal colorization, Smart Object, Image Stack and web UI design."
+    },
+    "blog": {
+      "title": "Blog · Furkan Altay",
+      "description": "Furkan Altay's IT articles on AI-assisted web development, Meta advertising and automation systems."
+    },
+    "gallery": {
+      "title": "Gallery · Furkan Altay",
+      "description": "Photos that reflect Furkan Altay: high school graduation, the university city of Antalya and the discipline of training."
+    },
+    "contact": {
+      "title": "Contact · Furkan Altay",
+      "description": "Reach Furkan Altay through the contact form, email, phone or the Akdeniz University TBMYO address."
+    }
+  },
+  "site": {
+    "name": "Furkan Altay",
+    "studentNo": "20261129006",
+    "studentNoLabel": "Student No",
+    "university": "Akdeniz University",
+    "unit": "Vocational School of Technical Sciences (TBMYO)",
+    "department": "Computer Programming",
+    "classYear": "1st Year",
+    "title": "Computer Programming Student · AI & Web Design",
+    "course": {
+      "code": "MBIL 113",
+      "name": "Fundamentals of Web Design",
+      "instructor": "Lecturer Dr. Erokan Canbazoğlu",
+      "assignment": "Midterm project: Personal website"
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "blog": "Blog",
+    "gallery": "Gallery",
+    "contact": "Contact"
+  },
+  "ui": {
+    "skipToContent": "Skip to content",
+    "primaryNav": "Main menu",
+    "footerNav": "Footer menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu",
+    "homeLink": "Back to home page",
+    "languageSwitcher": "Language selection",
+    "scene": "Scene",
+    "footerContact": "Contact",
+    "footerPages": "Pages",
+    "rights": "All rights reserved."
+  },
+  "home": {
+    "slate": "Opening",
+    "heading": "Furkan Altay",
+    "lead": "Computer Programming Student · AI & Web Design",
+    "about": {
+      "title": "Who I Am",
+      "excerpt": "I am a first-year Computer Programming student at Akdeniz University TBMYO. I work on AI-assisted development, modern web design, visual production and digital marketing automation.",
+      "cta": "Go to the About page"
+    },
+    "projects": {
+      "title": "Projects",
+      "intro": "Work I produced in the Graphic Animation I course.",
+      "cta": "See all projects"
+    },
+    "gallery": {
+      "title": "Gallery",
+      "intro": "A few frames that reflect who I am.",
+      "cta": "Go to the gallery"
+    }
+  },
+  "about": {
+    "slate": "About",
+    "heading": "About",
+    "lead": "First-year Computer Programming student at Akdeniz University TBMYO.",
+    "photo": {
+      "src": "/images/vesikalik.webp",
+      "alt": "Portrait photo of Furkan Altay"
+    },
+    "tabsLabel": "About sections",
+    "whoAmI": {
+      "title": "Who I Am",
+      "text": "I am a first-year Computer Programming student at Akdeniz University TBMYO. I work on AI-assisted development, modern web design, visual production and digital marketing automation."
+    },
+    "resume": {
+      "title": "Résumé",
+      "items": [
+        { "label": "Full Name", "value": "Furkan Altay" },
+        { "label": "Student No", "value": "20261129006" },
+        { "label": "University / School", "value": "Akdeniz University, Vocational School of Technical Sciences (TBMYO)" },
+        { "label": "Programme / Year", "value": "Computer Programming, 1st Year" },
+        { "label": "Focus Areas", "value": "AI-assisted development, modern web design, visual production and digital marketing automation" }
+      ]
+    },
+    "vision": {
+      "title": "My Vision",
+      "button": "Explore My Vision",
+      "quote": "The best time to plant a tree was 20 years ago. The second best time is now.",
+      "text": "To help our clients bring AI into every part of their daily lives and make everyday tasks easier, and also to show them the path to becoming successful business people who use AI effectively in their professional lives; or to skip those steps altogether and build solutions on ready-made systems they can understand and use right away.",
+      "exit": "Exit",
+      "startNow": "Start now",
+      "exitHint": "Click again to exit / ESC",
+      "dialogLabel": "Vision scene"
+    },
+    "interests": {
+      "title": "My Interests",
+      "items": [
+        "AI-assisted coding",
+        "Modern web design & interactive interfaces",
+        "Adobe Photoshop & image editing",
+        "Using AI effectively in daily and professional life",
+        "AI-driven social media advertising & Meta ads",
+        "Automation systems"
+      ]
+    },
+    "skills": {
+      "title": "My Skills",
+      "items": [
+        { "name": "AI Tools & Prompt Engineering", "percent": 90 },
+        { "name": "Web Design (HTML / CSS / Next.js)", "percent": 80 },
+        { "name": "Adobe Photoshop & Graphic Editing", "percent": 80 },
+        { "name": "Meta Ads & Digital Marketing", "percent": 75 },
+        { "name": "Programming Fundamentals & Algorithms", "percent": 70 },
+        { "name": "Database Fundamentals (SQL)", "percent": 65 }
+      ]
+    },
+    "abbreviations": {
+      "AI": "Artificial Intelligence",
+      "HTML": "HyperText Markup Language",
+      "CSS": "Cascading Style Sheets",
+      "SEO": "Search Engine Optimization",
+      "GEO": "Generative Engine Optimization",
+      "TBMYO": "Vocational School of Technical Sciences"
+    },
+    "codeSample": {
+      "title": "Sample automation flow",
+      "language": "javascript",
+      "code": "// Sample: automation flow from contact form to notification\nasync function runFlow(form) {\n  const summary = await summarizeWithAI(form.message);\n  await sendNotification({ subject: form.subject, summary });\n}"
+    },
+    "schedule": {
+      "title": "Weekly Course Schedule",
+      "caption": "Weekly course schedule, 1st year Computer Programming, Akdeniz University TBMYO",
+      "highlightCode": "MBIL 113",
+      "headers": {
+        "day": "Day",
+        "time": "Time",
+        "code": "Code",
+        "course": "Course",
+        "room": "Room",
+        "instructor": "Instructor"
+      },
+      "rows": [
+        { "day": "Monday", "time": "13:30–15:20", "code": "MBIL 101", "course": "Programming Fundamentals", "room": "303", "instructor": "Lecturer Hasan Özalp" },
+        { "day": "Monday", "time": "15:30–17:20", "code": "MBIL 101", "course": "Programming Fundamentals (Lab)", "room": "Lab L23", "instructor": "Lecturer Hasan Özalp" },
+        { "day": "Tuesday", "time": "08:30–10:20", "code": "TDB 101", "course": "Turkish Language I", "room": "Virtual Classroom TDB 18", "instructor": "Lecturer Talha Tunç" },
+        { "day": "Tuesday", "time": "13:30–15:20", "code": "ATA 101", "course": "Atatürk's Principles and History of the Turkish Revolution I", "room": "Distance Learning", "instructor": "Lecturer Dr. Koray Ergün" },
+        { "day": "Tuesday", "time": "15:30–17:20", "code": "YBD 121", "course": "English I", "room": "Distance Learning", "instructor": "Lecturer Bengü Şahin Kimyon" },
+        { "day": "Wednesday", "time": "08:30–10:20", "code": "MYO 123", "course": "Physics I", "room": "Z05", "instructor": "Lecturer Dr. Reyhan Özaydın Özkara" },
+        { "day": "Wednesday", "time": "10:30–12:20", "code": "MYO 131", "course": "Basic Mathematics", "room": "Z03", "instructor": "Prof. Dr. Harun Barış Çolakoğlu" },
+        { "day": "Wednesday", "time": "13:30–15:20", "code": "MBIL 103", "course": "Database I", "room": "303", "instructor": "Lecturer Hasan Özalp" },
+        { "day": "Wednesday", "time": "15:30–17:20", "code": "MBIL 103", "course": "Database I (Lab)", "room": "Lab L23", "instructor": "Lecturer Hasan Özalp" },
+        { "day": "Thursday", "time": "08:30–10:20", "code": "MBIL 105", "course": "Graphic Animation I (Lab)", "room": "Lab L23", "instructor": "Lecturer Dr. Erokan Canbazoğlu" },
+        { "day": "Thursday", "time": "10:30–12:20", "code": "MBIL 105", "course": "Graphic Animation I", "room": "303", "instructor": "Lecturer Dr. Erokan Canbazoğlu" },
+        { "day": "Thursday", "time": "13:30–14:20", "code": "MBIL 113", "course": "Fundamentals of Web Design", "room": "303", "instructor": "Lecturer Dr. Erokan Canbazoğlu" },
+        { "day": "Thursday", "time": "14:30–15:20", "code": "MBIL 113", "course": "Fundamentals of Web Design (Lab)", "room": "Lab L23", "instructor": "Lecturer Dr. Erokan Canbazoğlu" },
+        { "day": "Friday", "time": "13:30–14:20", "code": "MBIL 111", "course": "Office Software", "room": "303", "instructor": "Lecturer Hasan Özalp" },
+        { "day": "Friday", "time": "14:30–15:20", "code": "MBIL 111", "course": "Office Software (Lab)", "room": "Lab L23", "instructor": "Lecturer Hasan Özalp" }
+      ]
+    }
+  },
+  "projects": {
+    "slate": "Projects",
+    "heading": "Projects",
+    "lead": "Coursework from MBIL 105 Graphic Animation I.",
+    "courseCode": "MBIL 105",
+    "courseName": "Graphic Animation I",
+    "itemLabel": "Project",
+    "status": {
+      "completed": "Completed",
+      "inProgress": "In Production"
+    },
+    "slotLabel": "Still shooting",
+    "compare": {
+      "before": "Before",
+      "after": "After",
+      "sliderLabel": "Before and after comparison slider"
+    },
+    "items": [
+      {
+        "id": "history-brush",
+        "title": "History Brush",
+        "description": "Photo restoration and selective effects using the Photoshop History Brush technique.",
+        "status": "completed",
+        "images": [
+          { "src": "/images/projeler/proje1-oncesi.webp", "alt": "History Brush project: the photo before editing" },
+          { "src": "/images/projeler/proje1-sonrasi.webp", "alt": "History Brush project: the photo after restoration and selective effects" }
+        ]
+      },
+      {
+        "id": "urun-tanitimi",
+        "title": "Product Promotion",
+        "description": "Visual composition, lighting and typography design built around a commercial product.",
+        "status": "completed",
+        "images": [
+          { "src": "/images/projeler/proje2.webp", "alt": "Product promotion project: commercial product composition" }
+        ]
+      },
+      {
+        "id": "karakalem-renklendirme",
+        "title": "Charcoal Colorization",
+        "description": "Digital colorization of a black-and-white charcoal drawing with Photoshop layers and blend modes.",
+        "status": "completed",
+        "images": [
+          { "src": "/images/projeler/proje3.webp", "alt": "Digitally colorized charcoal drawing" }
+        ]
+      },
+      {
+        "id": "smart-object",
+        "title": "Smart Object",
+        "description": "Non-destructive editing and mockup work with smart objects.",
+        "status": "inProgress",
+        "images": []
+      },
+      {
+        "id": "image-stack",
+        "title": "Image Stack",
+        "description": "Noise reduction and motion effects using multiple photo layers.",
+        "status": "inProgress",
+        "images": []
+      },
+      {
+        "id": "web-arayuzu",
+        "title": "Web Interface Design",
+        "description": "A concept user interface (UI) design for a modern website.",
+        "status": "completed",
+        "images": [
+          { "src": "/images/projeler/proje6.webp", "alt": "Concept interface design for a modern website" }
+        ]
+      }
+    ]
+  },
+  "blog": {
+    "slate": "Blog",
+    "heading": "Blog",
+    "lead": "IT writing: artificial intelligence, web development, advertising and automation.",
+    "readMore": "Read the article",
+    "end": "The End",
+    "next": "Next article",
+    "posts": [
+      {
+        "slug": "yapay-zeka-destekli-web-gelistirme",
+        "title": "AI-Assisted Web Development: From Idea to Launch",
+        "summary": "Claude Code, skills and a modern workflow.",
+        "body": [],
+        "screenshots": [
+          { "src": "/images/blog/web-gelistirme-1.webp", "alt": "Screenshot of a development environment with Claude Code", "caption": "A development environment with Claude Code." },
+          { "src": "/images/blog/web-gelistirme-2.webp", "alt": "Screenshot of a skill-driven workflow", "caption": "A modern workflow driven by skills." }
+        ]
+      },
+      {
+        "slug": "yapay-zeka-meta-reklamciligi",
+        "title": "A New Era in Social Media & Meta Advertising with AI",
+        "summary": "Targeting, visual production and campaign optimization.",
+        "body": [],
+        "screenshots": [
+          { "src": "/images/blog/meta-reklam-1.webp", "alt": "Screenshot of ad targeting settings", "caption": "Ad targeting settings." },
+          { "src": "/images/blog/meta-reklam-2.webp", "alt": "Screenshot of a campaign optimization panel", "caption": "A campaign optimization view." }
+        ]
+      },
+      {
+        "slug": "yapay-zeka-ve-otomasyon",
+        "title": "How AI Shapes Daily Life, and Automation Systems",
+        "summary": "Ready-made AI automations for everyday and business processes.",
+        "body": [],
+        "screenshots": [
+          { "src": "/images/blog/otomasyon-1.webp", "alt": "Screenshot of an automation flow", "caption": "A sample automation flow." },
+          { "src": "/images/blog/otomasyon-2.webp", "alt": "Screenshot of a ready-made AI automation", "caption": "A ready-made AI automation." }
+        ]
+      }
+    ]
+  },
+  "gallery": {
+    "slate": "Gallery",
+    "heading": "Gallery",
+    "lead": "Photos that reflect who I am.",
+    "items": [
+      { "id": "mezuniyet", "src": "/images/galeri/mezuniyet.webp", "alt": "Furkan Altay in a suit at high school graduation", "caption": "In a suit at my high school graduation; the start of a new chapter.", "optional": false },
+      { "id": "antalya", "src": "/images/galeri/antalya.webp", "alt": "A view of Antalya", "caption": "A view from Antalya, the beautiful city where my university life takes place.", "optional": false },
+      { "id": "gym", "src": "/images/galeri/gym.webp", "alt": "Furkan Altay at the gym", "caption": "Training and discipline: physical and mental strength matter as much as software.", "optional": false },
+      { "id": "calisma-ekrani", "src": "/images/galeri/calisma-ekrani.webp", "alt": "A VS Code and Claude Code working screen", "caption": "A working moment with VS Code and Claude Code.", "optional": true },
+      { "id": "tasarim-sureci", "src": "/images/galeri/tasarim-sureci.webp", "alt": "Screenshot from a Photoshop project in progress", "caption": "A frame from a Photoshop project in progress.", "optional": true }
+    ]
+  },
+  "contact": {
+    "slate": "Contact",
+    "heading": "Contact",
+    "lead": "Reach me through the form, by email or by phone.",
+    "addressLabel": "Address",
+    "address": {
+      "organization": "Akdeniz University Vocational School of Technical Sciences",
+      "street": "Dumlupınar Bulvarı, 07058 Kampüs",
+      "locality": "Konyaaltı / Antalya, Türkiye"
+    },
+    "phoneLabel": "Phone",
+    "phone": "+90 (242) 310 67 00",
+    "phoneHref": "tel:+902423106700",
+    "phoneNote": "Akdeniz University TBMYO line",
+    "emailLabel": "Email",
+    "email": "furkanaltay.tr@gmail.com",
+    "form": {
+      "title": "Send a message",
+      "fields": {
+        "name": "Full Name",
+        "email": "Email",
+        "subject": "Subject",
+        "message": "Message"
+      },
+      "submit": "Send message",
+      "sending": "Sending…",
+      "errors": {
+        "nameRequired": "Enter your full name.",
+        "emailRequired": "Enter your email address.",
+        "emailInvalid": "Enter a valid email address (e.g. name@domain.com).",
+        "subjectRequired": "Enter a subject for your message.",
+        "messageRequired": "Write your message."
+      },
+      "success": {
+        "title": "Message received",
+        "text": "Your message arrived. I will get back to you as soon as I can.",
+        "again": "Write another message"
+      },
+      "failure": "The message could not be sent. Check your connection and try again, or email me directly."
+    }
+  }
+}
