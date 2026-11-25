@@ -15,7 +15,7 @@
 anasayfa, hakkimda, projeler, blog (+3 IT yazısı), galeri, iletisim
 
 ## Tasarım & Kalite Kuralları
-- Koyu tema (derin antrasit/lacivert) + keskin kobalt/elektrik mavi vurgu.
+- Renk paleti "Siyah Kadife, Bordo & Pirinç": zemin `#0D0A0B`, yüzey `#171113`, çizgi `#2D2024`, metin `#F3ECE6`, ikincil metin `#A6969A`, ana vurgu bordo `#B8293D`, detay antik pirinç `#C9A46C`. Ekranı kaplayan dev düz renk blokları yasak; rafine 35mm sinematik görünüm.
 - KESİNLİKLE AI slop olmasın (klişe mor-pembe neon gradient, her yerde glassmorphism, jenerik şablon yasak). Editoryal, sinematik, yüksek işçilikli özel tasarım.
 - Scroll yaptıkça pürüzsüz açılan Framer Motion efektleri (`prefers-reduced-motion` destekli).
 - Tasarım kararlarında `impeccable` ve `ui-ux-pro-max` skill'lerini kullan.

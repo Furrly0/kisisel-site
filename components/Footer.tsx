@@ -5,17 +5,17 @@ import { pageHref, pages } from "@/lib/routes";
 
 export function Footer({ locale }: { locale: Locale }) {
   const { site, nav, ui, contact } = getDictionary(locale);
-  const heading = "type-label mb-4 text-bone-muted";
+  const heading = "type-label mb-4 text-cream-muted";
   const row = "flex items-center gap-3";
   const link = "link-signal inline-flex min-h-11 min-w-11 items-center";
-  const icon = "size-4 shrink-0 text-bone-muted";
+  const icon = "size-4 shrink-0 text-cream-muted";
 
   return (
-    <footer className="border-t border-night-line pt-24 pb-24 xl:pt-40">
+    <footer className="border-t border-seam pt-24 pb-24 xl:pt-40">
       <div className="frame grid gap-12 md:grid-cols-8 md:gap-x-6 xl:grid-cols-12">
         <div className="md:col-span-8 xl:col-span-6">
           <p className="type-display-lg">{upper(site.name, locale)}</p>
-          <p className="mt-4 max-w-[40ch] text-bone-muted">{site.title}</p>
+          <p className="mt-4 max-w-[40ch] text-cream-muted">{site.title}</p>
         </div>
 
         <nav aria-label={ui.footerNav} className="md:col-span-3 xl:col-span-2">
@@ -61,7 +61,7 @@ export function Footer({ locale }: { locale: Locale }) {
       </div>
 
       <div className="frame mt-24">
-        <div className="flex flex-col gap-2 border-t border-night-line pt-6 text-sm text-bone-muted md:flex-row md:justify-between">
+        <div className="flex flex-col gap-2 border-t border-seam pt-6 text-sm text-cream-muted md:flex-row md:justify-between">
           <p>
             © 2026 {site.name}. {ui.rights}
           </p>

@@ -16,15 +16,14 @@ export function generateMetadata({ params }: LangParams) {
   return pageMetadata(params, "home");
 }
 
-/** Anasayfada öne çıkan, tamamlanmış Grafik Animasyon I projeleri. */
-const FEATURED = ["history-brush", "urun-tanitimi", "karakalem-renklendirme", "web-arayuzu"];
-
-/** Editoryal ritim: geniş / dar, dar / geniş. Dar kartlar masaüstünde aşağı kaydırılır. */
+/** Editoryal ritim (6 proje): geniş 16:9 / dar 4:5. Dar kartlar masaüstünde aşağı kaydırılır. */
 const LAYOUT = [
-  "md:col-span-8 xl:col-span-7",
-  "md:col-span-8 xl:col-span-5 xl:mt-40",
-  "md:col-span-8 xl:col-span-5",
-  "md:col-span-8 xl:col-span-7 xl:-mt-24",
+  { cell: "md:col-span-8 xl:col-span-7", frame: "aspect-video" },
+  { cell: "md:col-span-8 xl:col-span-5 xl:mt-40", frame: "aspect-[4/5]" },
+  { cell: "md:col-span-8 xl:col-span-5", frame: "aspect-[4/5]" },
+  { cell: "md:col-span-8 xl:col-span-7 xl:-mt-24", frame: "aspect-video" },
+  { cell: "md:col-span-8 xl:col-span-7", frame: "aspect-video" },
+  { cell: "md:col-span-8 xl:col-span-5 xl:mt-40", frame: "aspect-[4/5]" },
 ];
 
 const sceneGap = "py-24 xl:py-40";
@@ -39,18 +38,18 @@ export default async function HomePage({ params }: LangParams) {
 
   const allProjects = t.projects.items;
   const done = allProjects.filter((item) => item.status === "completed").length;
-  const featured = FEATURED.map((id) => {
-    const index = allProjects.findIndex((item) => item.id === id);
-    const project = allProjects[index];
+  // 6 projenin tamamı: yapım aşamasındakiler (4, 5) açık "çekim devam ediyor" slotuyla görünür.
+  const featured = allProjects.map((project, index) => {
     const cover = project.images.at(-1);
     return { ...project, number: index + 1, cover, hasImage: !!cover && publicAssetExists(cover.src) };
   });
+  const slotLabel = upper(t.projects.slotLabel, locale);
 
   // Zorunlu kareler her zaman gösterilir (yoksa placeholder); opsiyoneller sadece dosya varsa.
   const frames: StripFrame[] = t.gallery.items
     .map((item) => ({ ...item, exists: publicAssetExists(item.src) }))
     .filter((item) => !item.optional || item.exists)
-    .map(({ id, src, alt, caption, exists }) => ({ id, alt, caption, src: exists ? src : null }));
+    .map(({ id, src, alt, exists }) => ({ id, alt, src: exists ? src : null }));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -92,7 +91,7 @@ export default async function HomePage({ params }: LangParams) {
             </h2>
           </div>
           <Reveal className="md:col-span-7 xl:col-span-7 xl:pt-10" delay={0.1}>
-            <p className="max-w-[34ch] text-[clamp(1.375rem,2.4vw,2rem)] leading-[1.35] text-bone">
+            <p className="max-w-[34ch] text-[clamp(1.375rem,2.4vw,2rem)] leading-[1.35] text-cream">
               {home.about.excerpt}
             </p>
             <CtaLink href={pageHref(locale, "hakkimda")} variant="ghost" className="mt-8">
@@ -119,10 +118,10 @@ export default async function HomePage({ params }: LangParams) {
               </h2>
             </div>
             <Reveal className="md:max-w-[36ch] md:text-right">
-              <p className="text-bone-muted">
+              <p className="text-cream-muted">
                 {t.projects.courseCode} · {home.projects.intro}
               </p>
-              <p className="type-timecode mt-3 text-bone-muted">
+              <p className="type-timecode mt-3 text-cream-muted">
                 {String(allProjects.length).padStart(2, "0")} {upper(home.projects.total, locale)} ·{" "}
                 {String(done).padStart(2, "0")} {upper(t.projects.status.completed, locale)} ·{" "}
                 {String(allProjects.length - done).padStart(2, "0")} {upper(t.projects.status.inProgress, locale)}
@@ -132,32 +131,38 @@ export default async function HomePage({ params }: LangParams) {
 
           <ul className="mt-16 grid gap-16 md:grid-cols-8 md:gap-x-6 xl:mt-24 xl:grid-cols-12 xl:gap-y-24">
             {featured.map((project, index) => (
-              <li key={project.id} className={LAYOUT[index]}>
+              <li key={project.id} className={LAYOUT[index % LAYOUT.length].cell}>
                 <article className="group">
                   <Link href={`${pageHref(locale, "projeler")}#${project.id}`} className="block -outline-offset-2">
-                    <Wipe className={`relative overflow-hidden ${index % 3 === 0 ? "aspect-video" : "aspect-[4/5]"}`}>
+                    <Wipe className={`relative overflow-hidden ${LAYOUT[index % LAYOUT.length].frame}`}>
                       {project.hasImage && project.cover ? (
                         <Image
                           src={project.cover.src}
                           alt={project.cover.alt}
                           fill
                           sizes="(min-width: 80rem) 50vw, 100vw"
-                          className="border border-night-line object-cover transition-transform duration-(--dur-scene) ease-credit group-hover:scale-[1.03] motion-reduce:transition-none"
+                          className="border border-seam object-cover transition-transform duration-(--dur-scene) ease-credit group-hover:scale-[1.03] motion-reduce:transition-none"
                         />
                       ) : (
-                        <FramePlaceholder alt={project.cover?.alt ?? project.title} label={pending} />
+                        <FramePlaceholder
+                          alt={project.cover?.alt ?? project.title}
+                          label={project.status === "inProgress" ? slotLabel : pending}
+                        />
                       )}
                     </Wipe>
                     <Reveal className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
-                      <p className="type-timecode pt-2 text-bone-muted">
+                      <p className="type-timecode pt-2 text-cream-muted">
                         {upper(t.projects.itemLabel, locale)} {String(project.number).padStart(2, "0")} /{" "}
                         {String(allProjects.length).padStart(2, "0")}
                       </p>
                       <div>
-                        <h3 className="type-heading transition-colors duration-(--dur-fast) group-hover:text-electric">
+                        <h3 className="type-heading transition-colors duration-(--dur-fast) group-hover:text-brass">
                           {project.title}
                         </h3>
-                        <p className="mt-2 max-w-[48ch] text-bone-muted">{project.description}</p>
+                        <p className="mt-2 max-w-[48ch] text-cream-muted">{project.description}</p>
+                        {project.status === "inProgress" && (
+                          <p className="type-timecode mt-3 text-brass">{upper(t.projects.status.inProgress, locale)}</p>
+                        )}
                       </div>
                     </Reveal>
                   </Link>
@@ -166,7 +171,7 @@ export default async function HomePage({ params }: LangParams) {
             ))}
           </ul>
 
-          <Reveal className="mt-16 border-t border-night-line pt-8 xl:mt-24">
+          <Reveal className="mt-16 border-t border-seam pt-8 xl:mt-24">
             <CtaLink href={pageHref(locale, "projeler")}>{upper(home.projects.cta, locale)}</CtaLink>
           </Reveal>
         </div>
@@ -182,7 +187,7 @@ export default async function HomePage({ params }: LangParams) {
             </h2>
           </div>
           <Reveal className="flex flex-col gap-2 md:items-end">
-            <p className="text-bone-muted">{home.gallery.intro}</p>
+            <p className="text-cream-muted">{home.gallery.intro}</p>
             <CtaLink href={pageHref(locale, "galeri")} variant="ghost">
               {upper(home.gallery.cta, locale)}
             </CtaLink>
@@ -192,7 +197,6 @@ export default async function HomePage({ params }: LangParams) {
           frames={frames}
           frameLabel={upper(home.gallery.frame, locale)}
           pendingLabel={pending}
-          cta={{ href: pageHref(locale, "galeri"), label: upper(home.gallery.cta, locale) }}
         />
       </section>
     </>

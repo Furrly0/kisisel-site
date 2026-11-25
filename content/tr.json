@@ -18,7 +18,7 @@
     },
     "gallery": {
       "title": "Galeri · Furkan Altay",
-      "description": "Furkan Altay'ı yansıtan fotoğraflar: lise mezuniyeti, üniversite şehri Antalya ve spor disiplini."
+      "description": "Furkan Altay'ı yansıtan fotoğraflar ve üniversite şehri Antalya'dan kareler."
     },
     "contact": {
       "title": "İletişim · Furkan Altay",
@@ -75,7 +75,7 @@
       "excerpt": "Akdeniz Üniversitesi TBMYO Bilgisayar Programcılığı 1. sınıf öğrencisiyim. Yapay zekâ destekli geliştirme, modern web tasarımı, görsel üretim ve dijital pazarlama otomasyonları üzerine çalışıyorum.",
       "cta": "Hakkımda sayfasına git",
       "visionKicker": "Sıradaki sahne — Vizyon",
-      "visionCta": "Vizyonumu Keşfet"
+      "visionCta": "Vizyonum"
     },
     "projects": {
       "title": "Projeler",
@@ -96,12 +96,15 @@
     "lead": "Akdeniz Üniversitesi TBMYO Bilgisayar Programcılığı 1. sınıf öğrencisi.",
     "photo": {
       "src": "/images/vesikalik.webp",
-      "alt": "Furkan Altay'ın vesikalık fotoğrafı"
+      "alt": "Furkan Altay'ın vesikalık fotoğrafı",
+      "label": "Kare 01 · Vesikalık · 4:5"
     },
+    "tabs": { "whoAmI": "Ben Kimim", "vision": "Vizyonum", "interests": "İlgi Alanlarım", "skills": "Yeteneklerim", "schedule": "Ders Programı" },
     "tabsLabel": "Hakkımda bölümleri",
     "whoAmI": {
       "title": "Ben Kimim",
-      "text": "Akdeniz Üniversitesi TBMYO Bilgisayar Programcılığı 1. sınıf öğrencisiyim. Yapay zekâ destekli geliştirme, modern web tasarımı, görsel üretim ve dijital pazarlama otomasyonları üzerine çalışıyorum."
+      "text": "Akdeniz Üniversitesi TBMYO Bilgisayar Programcılığı 1. sınıf öğrencisiyim. Yapay zekâ destekli geliştirme, modern web tasarımı, görsel üretim ve dijital pazarlama otomasyonları üzerine çalışıyorum.",
+      "detail": "Günlük iş akışımda AI araçlarıyla HTML ve CSS yazıyor, sitelerin hem klasik arama motorlarında (SEO) hem de üretken yapay zekâ yanıtlarında (GEO) bulunabilir olması için çalışıyorum. TBMYO'daki derslerde öğrendiğim temelleri, bu sitede olduğu gibi doğrudan gerçek projelere dönüştürüyorum."
     },
     "resume": {
       "title": "Özgeçmiş",
@@ -115,13 +118,21 @@
     },
     "vision": {
       "title": "Vizyonum",
-      "button": "Vizyonumu Keşfet",
+      "button": "Vizyonum",
       "quote": "Bir ağaç dikmek için en iyi zaman 20 yıl önceydi. İkinci en iyi zaman ise şimdi.",
       "text": "Danışanlarımıza yapay zekâyı günlük hayatlarının her alanına entegre edip gündelik işlerini kolaylaştırmanın yanında, profesyonel hayatlarında da yapay zekâyı etkili kullanan başarılı iş insanlarına uzanan yolu göstermek; veya doğrudan bu adımları atlayıp hazır sistemleri anlayarak hemen kullanabilecekleri çözümler geliştirmek.",
+      "kicker": "Salon — Ayakta",
+      "sceneSlate": "Sahne — Vizyon",
+      "lead": "Perdenin arkasında, yapay zekâyı insanların günlük ve profesyonel hayatına taşıma hedefim var.",
       "exit": "Çık",
-      "startNow": "Şimdi başla",
+      "startNow": "Hemen başlayalım",
+      "quoteSource": "Çin atasözü",
+      "seatHint": "Kaydır — koltuğuna otur",
+      "curtainHint": "Perde açılıyor",
+      "wizardReadingAlt": "Gözlüklü, beyaz sakallı bilge büyücünün parlayan bir kitap okuduğu illüstrasyon",
+      "wizardCastingAlt": "Bilge büyücünün ciddi bir ifadeyle asasından altın bir büyü girdabı savurduğu illüstrasyon",
       "exitHint": "Çıkmak için tekrar tıkla / ESC",
-      "dialogLabel": "Vizyon sahnesi"
+      "sceneLabel": "Vizyon sahnesi: sinema salonu"
     },
     "interests": {
       "title": "İlgi Alanlarım",
@@ -136,6 +147,7 @@
     },
     "skills": {
       "title": "Yeteneklerim",
+      "note": "Yüzdeler kendi öz değerlendirmemdir.",
       "items": [
         { "name": "Yapay Zekâ Araçları & Prompt Mühendisliği", "percent": 90 },
         { "name": "Web Tasarımı (HTML / CSS / Next.js)", "percent": 80 },
@@ -155,12 +167,15 @@
     },
     "codeSample": {
       "title": "Örnek otomasyon akışı",
+      "note": "Aşağıdaki kısa akış, formdan gelen mesajı `yapayZekaIleOzetle()` ile özetleyip `bildirimGonder()` ile iletir. Her adım `await` ile sırayla bekler.",
       "language": "javascript",
       "code": "// Örnek: iletişim formundan bildirime otomasyon akışı\nasync function akisiCalistir(form) {\n  const ozet = await yapayZekaIleOzetle(form.mesaj);\n  await bildirimGonder({ konu: form.konu, ozet });\n}"
     },
     "schedule": {
       "title": "Haftalık Ders Programı",
       "caption": "Akdeniz Üniversitesi TBMYO Bilgisayar Programcılığı 1. sınıf haftalık ders programı",
+      "scrollHint": "Tabloyu görmek için yana kaydırın",
+      "highlightNote": "Bordo kenar: bu sitenin hazırlandığı ders",
       "highlightCode": "MBIL 113",
       "headers": {
         "day": "Gün",
@@ -305,11 +320,10 @@
     "heading": "Galeri",
     "lead": "Beni yansıtan fotoğraflar.",
     "items": [
-      { "id": "mezuniyet", "src": "/images/galeri/mezuniyet.webp", "alt": "Takım elbiseli Furkan Altay, lise mezuniyetinde", "caption": "Lise mezuniyetimden takım elbiseli kare; yeni bir dönemin başlangıcı.", "optional": false },
-      { "id": "antalya", "src": "/images/galeri/antalya.webp", "alt": "Antalya manzarası", "caption": "Üniversite hayatımın geçtiği güzel şehir Antalya'dan bir manzara.", "optional": false },
-      { "id": "gym", "src": "/images/galeri/gym.webp", "alt": "Furkan Altay spor salonunda", "caption": "Spor ve disiplin: yazılım kadar fiziksel ve zihinsel güç de önemli.", "optional": false },
-      { "id": "calisma-ekrani", "src": "/images/galeri/calisma-ekrani.webp", "alt": "VS Code ve Claude Code çalışma ekranı", "caption": "VS Code ve Claude Code ile çalışma anı.", "optional": true },
-      { "id": "tasarim-sureci", "src": "/images/galeri/tasarim-sureci.webp", "alt": "Photoshop proje sürecinden ekran görüntüsü", "caption": "Photoshop proje sürecinden bir kare.", "optional": true }
+      { "id": "foto-1", "src": "/images/galeri/foto-1.webp", "alt": "Furkan Altay'ın fotoğrafı", "caption": "Kare 1.", "optional": false },
+      { "id": "antalya", "src": "/images/galeri/antalya.webp", "alt": "Antalya manzarası", "caption": "Antalya.", "optional": false },
+      { "id": "calisma-ekrani", "src": "/images/galeri/calisma-ekrani.webp", "alt": "VS Code ve Claude Code çalışma ekranı", "caption": "Çalışma ekranı.", "optional": true },
+      { "id": "tasarim-sureci", "src": "/images/galeri/tasarim-sureci.webp", "alt": "Photoshop proje sürecinden ekran görüntüsü", "caption": "Tasarım süreci.", "optional": true }
     ]
   },
   "contact": {

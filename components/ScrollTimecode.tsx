@@ -45,9 +45,9 @@ export function ScrollTimecode({ className = "" }: { className?: string }) {
   }, [pathname, update]);
 
   return (
-    <div aria-hidden="true" className={`type-timecode pointer-events-none text-bone-muted ${className}`}>
+    <div aria-hidden="true" className={`type-timecode pointer-events-none text-cream-muted ${className}`}>
       <span ref={timeRef}>00:00:00:</span>
-      <span ref={frameRef} className="text-electric">
+      <span ref={frameRef} className="text-brass">
         00
       </span>
     </div>

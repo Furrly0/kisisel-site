@@ -4,16 +4,17 @@
 @source "../components";
 
 @theme {
-  /* Varsayılan Tailwind paleti kapalı: yalnızca DESIGN.md renkleri kullanılır. */
+  /* Varsayılan Tailwind paleti kapalı: yalnızca DESIGN.md "Siyah Kadife, Bordo & Pirinç" renkleri. */
   --color-*: initial;
-  --color-night-ink: #0a0d14;
-  --color-night-raised: #111827;
-  --color-night-line: #1f2937;
-  --color-bone: #f3f4f6;
-  --color-bone-muted: #9ca3af;
-  --color-cobalt: #2563eb;
-  --color-cobalt-deep: #1d4ed8;
-  --color-electric: #38bdf8;
+  --color-velvet: #0d0a0b;
+  --color-wine: #171113;
+  --color-seam: #2d2024;
+  --color-cream: #f3ece6;
+  --color-cream-muted: #a6969a;
+  --color-bordo: #b8293d;
+  --color-bordo-deep: #8e1f30;
+  --color-brass: #c9a46c;
+  --color-brass-light: #f5d08a;
   --color-signal-error: #f87171;
   --color-signal-ok: #34d399;
 
@@ -43,6 +44,17 @@
 @media (min-width: 64rem) {
   :root {
     --header-h: 5rem;
+  }
+}
+
+/* Hakkımda sekme çubuğu (min-h-14 / xl:min-h-16 + 2px kenar): sinema sahnesi bunun altına yapışır. */
+:root {
+  --tabbar-h: calc(3.5rem + 2px);
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --tabbar-h: calc(4rem + 2px);
   }
 }
 
@@ -113,10 +125,10 @@
   padding-inline: clamp(16px, 4vw, 64px);
 }
 
-/* Metin linki: 1px electric alt çizgi, hover'da 2px */
+/* Metin linki: 1px brass alt çizgi, hover'da 2px */
 @utility link-signal {
   text-decoration-line: underline;
-  text-decoration-color: var(--color-electric);
+  text-decoration-color: var(--color-brass);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
   &:hover {
@@ -126,10 +138,10 @@
 
 @layer base {
   html {
-    background-color: var(--color-night-ink);
-    color: var(--color-bone);
+    background-color: var(--color-velvet);
+    color: var(--color-cream);
     color-scheme: dark;
-    scrollbar-color: var(--color-night-line) var(--color-night-ink);
+    scrollbar-color: var(--color-seam) var(--color-velvet);
     scroll-padding-top: var(--header-h);
   }
 
@@ -147,17 +159,17 @@
   }
 
   ::selection {
-    background-color: var(--color-cobalt);
-    color: var(--color-bone);
+    background-color: var(--color-bordo);
+    color: var(--color-cream);
   }
 
   input,
   textarea {
-    caret-color: var(--color-electric);
+    caret-color: var(--color-brass);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-electric);
+    outline: 2px solid var(--color-brass);
     outline-offset: 3px;
   }
 }

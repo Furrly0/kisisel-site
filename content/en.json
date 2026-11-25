@@ -18,7 +18,7 @@
     },
     "gallery": {
       "title": "Gallery · Furkan Altay",
-      "description": "Photos that reflect Furkan Altay: high school graduation, the university city of Antalya and the discipline of training."
+      "description": "Photos that reflect Furkan Altay and frames from Antalya, his university city."
     },
     "contact": {
       "title": "Contact · Furkan Altay",
@@ -75,7 +75,7 @@
       "excerpt": "I am a first-year Computer Programming student at Akdeniz University TBMYO. I work on AI-assisted development, modern web design, visual production and digital marketing automation.",
       "cta": "Go to the About page",
       "visionKicker": "Next scene — Vision",
-      "visionCta": "Explore My Vision"
+      "visionCta": "My Vision"
     },
     "projects": {
       "title": "Projects",
@@ -96,12 +96,15 @@
     "lead": "First-year Computer Programming student at Akdeniz University TBMYO.",
     "photo": {
       "src": "/images/vesikalik.webp",
-      "alt": "Portrait photo of Furkan Altay"
+      "alt": "Portrait photo of Furkan Altay",
+      "label": "Frame 01 · Portrait · 4:5"
     },
+    "tabs": { "whoAmI": "Who I Am", "vision": "My Vision", "interests": "My Interests", "skills": "My Skills", "schedule": "Course Schedule" },
     "tabsLabel": "About sections",
     "whoAmI": {
       "title": "Who I Am",
-      "text": "I am a first-year Computer Programming student at Akdeniz University TBMYO. I work on AI-assisted development, modern web design, visual production and digital marketing automation."
+      "text": "I am a first-year Computer Programming student at Akdeniz University TBMYO. I work on AI-assisted development, modern web design, visual production and digital marketing automation.",
+      "detail": "In my daily workflow I write HTML and CSS with AI tools, and I work to make sites findable both in classic search engines (SEO) and in generative AI answers (GEO). I turn the fundamentals I learn in my TBMYO courses straight into real projects, just like this site."
     },
     "resume": {
       "title": "Résumé",
@@ -115,13 +118,21 @@
     },
     "vision": {
       "title": "My Vision",
-      "button": "Explore My Vision",
+      "button": "My Vision",
       "quote": "The best time to plant a tree was 20 years ago. The second best time is now.",
       "text": "To help our clients bring AI into every part of their daily lives and make everyday tasks easier, and also to show them the path to becoming successful business people who use AI effectively in their professional lives; or to skip those steps altogether and build solutions on ready-made systems they can understand and use right away.",
+      "kicker": "Auditorium — Standing",
+      "sceneSlate": "Scene — Vision",
+      "lead": "Behind the curtain lies my goal: bringing AI into people's daily and professional lives.",
       "exit": "Exit",
-      "startNow": "Start now",
+      "startNow": "Let's start now",
+      "quoteSource": "Chinese proverb",
+      "seatHint": "Scroll — take your seat",
+      "curtainHint": "Curtain opening",
+      "wizardReadingAlt": "Illustration of a wise, white-bearded wizard with glasses reading a glowing book",
+      "wizardCastingAlt": "Illustration of the wise wizard, now serious, casting a golden spell swirl from his wand",
       "exitHint": "Click again to exit / ESC",
-      "dialogLabel": "Vision scene"
+      "sceneLabel": "Vision scene: cinema auditorium"
     },
     "interests": {
       "title": "My Interests",
@@ -136,6 +147,7 @@
     },
     "skills": {
       "title": "My Skills",
+      "note": "Percentages are my own self-assessment.",
       "items": [
         { "name": "AI Tools & Prompt Engineering", "percent": 90 },
         { "name": "Web Design (HTML / CSS / Next.js)", "percent": 80 },
@@ -155,12 +167,15 @@
     },
     "codeSample": {
       "title": "Sample automation flow",
+      "note": "The short flow below summarizes an incoming form message with `summarizeWithAI()` and forwards it with `sendNotification()`. Each step waits its turn with `await`.",
       "language": "javascript",
       "code": "// Sample: automation flow from contact form to notification\nasync function runFlow(form) {\n  const summary = await summarizeWithAI(form.message);\n  await sendNotification({ subject: form.subject, summary });\n}"
     },
     "schedule": {
       "title": "Weekly Course Schedule",
       "caption": "Weekly course schedule, 1st year Computer Programming, Akdeniz University TBMYO",
+      "scrollHint": "Scroll sideways to see the table",
+      "highlightNote": "Burgundy edge: the course this site was built for",
       "highlightCode": "MBIL 113",
       "headers": {
         "day": "Day",
@@ -305,11 +320,10 @@
     "heading": "Gallery",
     "lead": "Photos that reflect who I am.",
     "items": [
-      { "id": "mezuniyet", "src": "/images/galeri/mezuniyet.webp", "alt": "Furkan Altay in a suit at high school graduation", "caption": "In a suit at my high school graduation; the start of a new chapter.", "optional": false },
-      { "id": "antalya", "src": "/images/galeri/antalya.webp", "alt": "A view of Antalya", "caption": "A view from Antalya, the beautiful city where my university life takes place.", "optional": false },
-      { "id": "gym", "src": "/images/galeri/gym.webp", "alt": "Furkan Altay at the gym", "caption": "Training and discipline: physical and mental strength matter as much as software.", "optional": false },
-      { "id": "calisma-ekrani", "src": "/images/galeri/calisma-ekrani.webp", "alt": "A VS Code and Claude Code working screen", "caption": "A working moment with VS Code and Claude Code.", "optional": true },
-      { "id": "tasarim-sureci", "src": "/images/galeri/tasarim-sureci.webp", "alt": "Screenshot from a Photoshop project in progress", "caption": "A frame from a Photoshop project in progress.", "optional": true }
+      { "id": "foto-1", "src": "/images/galeri/foto-1.webp", "alt": "A photo of Furkan Altay", "caption": "Frame 1.", "optional": false },
+      { "id": "antalya", "src": "/images/galeri/antalya.webp", "alt": "A view of Antalya", "caption": "Antalya.", "optional": false },
+      { "id": "calisma-ekrani", "src": "/images/galeri/calisma-ekrani.webp", "alt": "A VS Code and Claude Code working screen", "caption": "Working screen.", "optional": true },
+      { "id": "tasarim-sureci", "src": "/images/galeri/tasarim-sureci.webp", "alt": "Screenshot from a Photoshop project in progress", "caption": "Design process.", "optional": true }
     ]
   },
   "contact": {

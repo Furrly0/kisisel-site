@@ -19,7 +19,7 @@ export function LanguageSwitcher({ locale, label }: { locale: Locale; label: str
         return (
           <span key={target} className="flex items-center">
             {index > 0 && (
-              <span aria-hidden="true" className="type-label text-bone-muted">
+              <span aria-hidden="true" className="type-label text-cream-muted">
                 /
               </span>
             )}
@@ -29,11 +29,11 @@ export function LanguageSwitcher({ locale, label }: { locale: Locale; label: str
               lang={target}
               aria-current={active ? "true" : undefined}
               aria-label={`${code} · ${languageNames[target]}`}
-              className={`type-label relative flex size-11 items-center justify-center transition-colors duration-(--dur-fast) hover:text-electric ${active ? "text-bone" : "text-bone-muted"}`}
+              className={`type-label relative flex size-11 items-center justify-center transition-colors duration-(--dur-fast) hover:text-brass ${active ? "text-cream" : "text-cream-muted"}`}
             >
               {code}
               {active && (
-                <span aria-hidden="true" className="absolute bottom-1.5 size-1 rounded-full bg-electric" />
+                <span aria-hidden="true" className="absolute bottom-1.5 size-1 rounded-full bg-brass" />
               )}
             </Link>
           </span>

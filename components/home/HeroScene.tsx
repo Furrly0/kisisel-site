@@ -16,7 +16,7 @@ type HeroProps = {
 
 /**
  * SAHNE 01: Ekran genişliğinde isim. Masaüstünde Archivo `wdth` ekseni scroll ile 62→100
- * açılır ("nefes alan başlık"); mobilde 75'te sabittir. Kobalt şerit ikinci satırın
+ * açılır ("nefes alan başlık"); mobilde 75'te sabittir. Bordo şerit ikinci satırın
  * arkasından tam genişlikte keser.
  */
 export function HeroScene({ slate, first, last, lead, meta, actions }: HeroProps) {
@@ -50,7 +50,7 @@ export function HeroScene({ slate, first, last, lead, meta, actions }: HeroProps
       aria-labelledby="sahne-acilis"
       className="relative flex min-h-[calc(100svh-var(--header-h))] flex-col overflow-x-clip pt-10 pb-16 lg:pt-14 xl:pb-24"
     >
-      <p className="frame type-timecode text-bone-muted">{slate}</p>
+      <p className="frame type-timecode text-cream-muted">{slate}</p>
 
       <h1
         id="sahne-acilis"
@@ -65,7 +65,7 @@ export function HeroScene({ slate, first, last, lead, meta, actions }: HeroProps
           <motion.span
             aria-hidden="true"
             style={reduce ? undefined : { y: stripY }}
-            className="absolute top-[0.42em] left-[calc(50%-50vw)] h-[0.3em] w-screen bg-cobalt"
+            className="absolute top-[0.42em] left-[calc(50%-50vw)] h-[0.3em] w-screen bg-bordo"
             initial={reduce ? { opacity: 0 } : { clipPath: "inset(0% 100% 0% 0%)" }}
             animate={reduce ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0%)" }}
             transition={{ duration: reduce ? duration.reduced : duration.scene, ease: ease.cut, delay: reduce ? 0 : 0.45 }}
@@ -90,7 +90,7 @@ export function HeroScene({ slate, first, last, lead, meta, actions }: HeroProps
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2">{actions}</div>
         </div>
-        <ul className="border-l border-night-line pl-6 text-bone-muted md:col-span-3 md:self-end xl:col-span-4 xl:col-start-9">
+        <ul className="border-l border-seam pl-6 text-cream-muted md:col-span-3 md:self-end xl:col-span-4 xl:col-start-9">
           {meta.map((line) => (
             <li key={line} className="py-1">
               {line}

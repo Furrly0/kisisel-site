@@ -1,15 +1,16 @@
 ---
 name: Furkan Altay — Jenerik
-description: Film açılış jeneriği gibi akan, kobalt projektör ışığıyla kesilen koyu sinematik kişisel site; blogda sakin editoryal okuma.
+description: Film açılış jeneriği gibi akan, siyah kadife zemin, klasik sinema bordosu ve antik pirinç detaylarla kesilen 35mm sinematik kişisel site; blogda sakin editoryal okuma.
 colors:
-  night-ink: "#0A0D14"
-  night-raised: "#111827"
-  night-line: "#1F2937"
-  bone: "#F3F4F6"
-  bone-muted: "#9CA3AF"
-  cobalt: "#2563EB"
-  cobalt-deep: "#1D4ED8"
-  electric: "#38BDF8"
+  velvet: "#0D0A0B"
+  wine: "#171113"
+  seam: "#2D2024"
+  cream: "#F3ECE6"
+  cream-muted: "#A6969A"
+  bordo: "#B8293D"
+  bordo-deep: "#8E1F30"
+  brass: "#C9A46C"
+  brass-light: "#F5D08A"
   signal-error: "#F87171"
   signal-ok: "#34D399"
 typography:
@@ -75,33 +76,33 @@ spacing:
   2xl: "160px"
 components:
   button-primary:
-    backgroundColor: "{colors.cobalt}"
-    textColor: "{colors.bone}"
+    backgroundColor: "{colors.bordo}"
+    textColor: "{colors.cream}"
     typography: "{typography.label}"
     rounded: "{rounded.none}"
     padding: "18px 28px"
   button-primary-hover:
-    backgroundColor: "{colors.cobalt-deep}"
+    backgroundColor: "{colors.bordo-deep}"
   button-ghost:
     backgroundColor: "transparent"
-    textColor: "{colors.bone}"
+    textColor: "{colors.cream}"
     typography: "{typography.label}"
     rounded: "{rounded.none}"
     padding: "18px 0px"
   scene-slate:
-    textColor: "{colors.bone-muted}"
+    textColor: "{colors.cream-muted}"
     typography: "{typography.timecode}"
   input-field:
     backgroundColor: "transparent"
-    textColor: "{colors.bone}"
+    textColor: "{colors.cream}"
     typography: "{typography.body}"
     rounded: "{rounded.none}"
     padding: "14px 0px"
   skill-track:
-    backgroundColor: "{colors.night-line}"
+    backgroundColor: "{colors.seam}"
     height: "2px"
   skill-fill:
-    backgroundColor: "{colors.cobalt}"
+    backgroundColor: "{colors.bordo}"
     height: "2px"
 ---
 
@@ -109,7 +110,7 @@ components:
 
 ## Overview
 
-**Kuzey yıldızı: Site bir filmin açılış jeneriği gibi oynar.** Her sayfa numaralı **sahnelerden** oluşur. Tipografi oyuncudur: dev, sıkışık Archivo harfleri scroll'la genişler. Kobalt projektör ışığıdır: ekranı yatay kesen **düz, keskin şeritler**. Asla parıltı ya da ışıma değildir. Bölümler arası geçişler film kurgusundaki gibi **sert kesmedir**.
+**Kuzey yıldızı: Site bir filmin açılış jeneriği gibi oynar.** Her sayfa numaralı **sahnelerden** oluşur. Tipografi oyuncudur: dev, sıkışık Archivo harfleri scroll'la genişler. Salon siyah kadifedir; bordo ve antik pirinç yalnızca **ince çizgi ve küçük vurgu** olarak kenar çizer. Dev renk bloğu, neon ya da glow yok. Bölümler arası geçişler film kurgusundaki gibi **sert kesmedir**.
 
 İki register var:
 - **Sahne (ana dünya):** Anasayfa, Hakkımda, Projeler, Galeri, İletişim, blog indeksi. Sinematik, cesur, hareketli.
@@ -117,28 +118,29 @@ components:
 
 **Reddedilenler:** Mor-pembe gradient, blur glassmorphism kartlar, neon glow, yuvarlak köşeli SaaS kart ızgarası, ortalanmış "Merhaba, ben…" hero, emoji ikon, her yere serpiştirilmiş hover efektleri.
 
-## Colors
+## Colors — "Siyah Kadife, Bordo & Pirinç"
 
-Strateji **Committed**. Zemin gece mürekkebidir, kobalt ise bölge sahiplenen tam genişlik şeritlerde %15–25 alan kaplar. Brief'te sabitlenen değerler kullanılır.
+Strateji **Restrained / rafine**. Zemin espresso kadife siyahıdır; bordo ve pirinç yalnızca ince çizgi, buton, künye ve küçük vurgu olarak görünür. **Ekranı kaplayan dev düz renk blokları yasaktır** (eski tam genişlik Vizyon bloğu kaldırıldı). Görünüm 35mm sinema salonu: koyu, sıcak, dokulu.
 
 ### Primary
-- **cobalt `#2563EB`:** Projektör şeridi, birincil buton, yetenek dolgusu, aktif nav çizgisi, perde iç astarı. Üzerinde sadece `bone` metin kullanılır (5.2:1). `night-ink` üzerinde **gövde metni olarak kullanılmaz** (3.8:1); sadece ≥24px başlık ve dolgu olarak.
-- **cobalt-deep `#1D4ED8`:** Hover/pressed durumu.
+- **bordo `#B8293D`:** Klasik sinema bordosu. Birincil buton dolgusu, aktif nav çizgisi, yetenek dolgusu, ders programı vurgu kenarı. Üzerinde sadece `cream` metin (5.3:1). `velvet` üzerinde gövde metni olarak kullanılmaz (3.2:1); sadece ≥24px başlık, çizgi ve dolgu.
+- **bordo-deep `#8E1F30`:** Hover/pressed durumu.
 
 ### Secondary
-- **electric `#38BDF8`:** Sadece etkileşim sinyali: metin linkleri, odak halkası, zaman kodunun çalışan karesi. `night-ink` üzerinde 9:1. Asla dolgu ya da gradient olarak kullanılmaz.
+- **brass `#C9A46C`:** Antik pirinç altın. Etkileşim sinyali (metin link alt çizgisi, odak halkası), ince çerçeveler, künye vurguları. `velvet` üzerinde 8.4:1.
+- **brass-light `#F5D08A`:** Yalnızca Vizyon sahnesindeki büyü huzmesi ve parçacıklar.
 
 ### Neutral
-- **night-ink `#0A0D14`:** Ana zemin.
-- **night-raised `#111827`:** Okuma modu zemini, tablo zebra satırı, form alanı odağı.
-- **night-line `#1F2937`:** 1px ayırıcılar, yetenek izi.
-- **bone `#F3F4F6`:** Birincil metin (17.6:1).
-- **bone-muted `#9CA3AF`:** İkincil metin, sahne künyesi, alt yazılar (7.6:1).
+- **velvet `#0D0A0B`:** Ana zemin (espresso kadife siyah).
+- **wine `#171113`:** Yüzey/kart, okuma modu zemini, tablo zebra satırı.
+- **seam `#2D2024`:** 1px ayırıcılar, çerçeveler, yetenek izi.
+- **cream `#F3ECE6`:** Birincil metin (sıcak krem).
+- **cream-muted `#A6969A`:** İkincil metin, sahne künyesi, alt yazılar.
 
 ### Named Rules
-- **Projektör Kuralı:** Kobalt bir ışık huzmesidir. Kenarı keskin, gradient yok, glow yok, blur yok. Şerit ya tam genişliktir ya hiç yoktur.
-- **Tek Sinyal Kuralı:** `electric` sadece "buraya tıklanır / burası odakta" anlamına gelir.
-- Gradient yalnızca bir yerde serbesttir: Vizyon perdesinin kumaş gölgelemesinde, `night-ink`→`#05070B` (aynı ton, mavi yok).
+- **Kadife Kuralı:** Renk alan kaplamaz, kenar çizer. Bordo ve pirinç toplamda ekranın ~%10'unu geçmez; tam genişlik renk bloğu yok.
+- **Tek Sinyal Kuralı:** `brass` metin/çizgi olarak "buraya tıklanır / burası odakta" anlamına gelir.
+- Gradient yalnızca fotoğrafik katmanlarda (salon karesi üzerindeki ton/vinyet, perde kıvrım gölgesi) serbesttir; buton veya zemin gradient'i yok.
 
 ## Typography
 
@@ -170,17 +172,17 @@ Tüm fontlar Google Fonts'tan `latin-ext` alt kümesiyle yüklenir: ğ, Ğ, ş, 
 - **Kırılımlar (mobile-first):** taban 375px · `md` 768px · `xl` 1280px. Max içerik 1440px, kenar boşluğu `clamp(16px, 4vw, 64px)`.
 - **Grid:** Mobilde 4, tablette 8, masaüstünde 12 kolon, 24px oluk. Sahne başlıkları sola dayalı ve asimetrik. Ortalanmış hero yok.
 - **Sahne yapısı:** Her bölüm `<section>` içinde başlar. Sol üstte künye (`SAHNE 02 — HAKKIMDA`, timecode font), altında display başlık, sonra içerik. Bölümler arası boşluk `2xl` (masaüstü) / `xl` (mobil).
-- **Projektör şeridi:** Tam genişlikte (`100vw`), 8–40vh yüksekliğinde kobalt bant. Bölümleri ayırır ve üzerinde tek satır dev metin taşıyabilir.
+- **Sahne şeridi:** Hero'da isim satırının arkasından geçen ince bordo bant. Başka yerde tam genişlik renk bandı kullanılmaz.
 - **Zaman kodu:** Masaüstünde sağ altta sabit (`position: fixed`), scroll ilerlemesini `SS:DD:SN:KR` olarak sayar. Mobilde header'a gömülür.
 - **Okuma modu:** Tek kolon, 68ch, ortalı. Ekran görüntüleri kolondan taşarak 90ch'e kadar genişler, altlarında `figcaption` bulunur.
 
 ## Elevation & Depth
 
-Gölge yok, blur yok. Derinlik üç yolla kurulur: **katman** (şerit içeriğin önünden geçer), **ölçek** (zoom-in/out) ve **ton** (`night-ink` → `night-raised`). Tek istisna vesikalık kartıdır: hover'da en fazla 6° 3D tilt ve fareyi izleyen yumuşak bir `bone` ışık lekesi (%8 opaklık, blur değil radial). Reduced-motion'da kapalıdır.
+Gölge yok, blur yok. Derinlik üç yolla kurulur: **katman** (parallax, koltuk sırtları önde), **ölçek** (zoom-in/out) ve **ton** (`velvet` → `wine`). Tek istisna vesikalık kartıdır: hover'da en fazla 6° 3D tilt ve fareyi izleyen yumuşak bir `cream` ışık lekesi (%8 opaklık, blur değil radial). Reduced-motion'da kapalıdır.
 
 ## Shapes
 
-Köşeler **keskin** (`0px`). Çerçeve, şerit, buton ve görsel köşeli. `rounded.full` sadece dil değiştiricideki aktif nokta ve form durum ikonu için. Görseller 1px `night-line` çerçeveli, film karesi oranlarında (16:9, 2.39:1, 4:5 portre).
+Köşeler **keskin** (`0px`). Çerçeve, şerit, buton ve görsel köşeli. `rounded.full` sadece dil değiştiricideki aktif nokta ve form durum ikonu için. Görseller 1px `seam` çerçeveli, film karesi oranlarında (16:9, 2.39:1, 4:5 portre).
 
 ## Motion
 
@@ -196,7 +198,7 @@ Framer Motion. Tek bir hareket dili: **jenerik + kurgu kesmesi**.
 | `stagger` | 60ms | Satır/kelime dizilimi |
 
 - **Jenerik girişi:** Başlıklar satır maskesinin altından yukarı kayarak girer (`y: 100%` → `0`). Sadece `transform` ve `opacity` animasyonu yapılır.
-- **Kurgu kesmesi:** Projektör şeridi ve görseller `clip-path: inset()` ile soldan sağa silinerek açılır.
+- **Kurgu kesmesi:** Hero şeridi ve görseller `clip-path: inset()` ile soldan sağa silinerek açılır.
 - **Nefes alan başlık:** Archivo `wdth` değeri `useScroll` ile 62→100 aralığında değişir (sadece masaüstü).
 - **Film şeridi:** Galeri masaüstünde sabitlenip yatay kayar. Mobilde dikey ve scroll-snap'lidir.
 - **Sayfa geçişi:** Kısa siyah kare kesmesi (120ms).
@@ -206,44 +208,46 @@ Framer Motion. Tek bir hareket dili: **jenerik + kurgu kesmesi**.
 ## Components
 
 ### Buttons
-- **Birincil:** Kobalt dolgu, köşesiz, büyük harf label, sağda Lucide `ArrowRight`. Hover'da ok 4px kayar, zemin `cobalt-deep` olur.
-- **Ghost / metin linki:** Alt çizgi `electric` 1px, hover'da çizgi kalınlaşır (2px). Min dokunma alanı 44×44.
-- Odak: 2px `electric` outline, 3px offset. Hiçbir yerde kaldırılmaz.
+- **Birincil:** Bordo dolgu, köşesiz, büyük harf label, sağda Lucide `ArrowRight`. Hover'da ok 4px kayar, zemin `bordo-deep` olur.
+- **Ghost / metin linki:** Alt çizgi `brass` 1px, hover'da çizgi kalınlaşır (2px). Min dokunma alanı 44×44.
+- Odak: 2px `brass` outline, 3px offset. Hiçbir yerde kaldırılmaz.
 
 ### Navigation
-- Header sabit, `night-ink` %92 opak (blur yok). Solda "FURKAN ALTAY" (Archivo, `wdth` 75), sağda 6 link + dil değiştirici `TR / EN`. Aktif sayfanın altında 2px kobalt çizgi bulunur.
+- Header sabit, `velvet` %92 opak (blur yok). Solda "FURKAN ALTAY" (Archivo, `wdth` 75), sağda 6 link + dil değiştirici `TR / EN`. Aktif sayfanın altında 2px bordo çizgi bulunur.
 - Mobilde menü tam ekran perde olarak açılır: linkler display-lg boyutunda, jenerik gibi alt alta dizilir.
 
 ### Scene Slate (künye)
-`SAHNE 03 — PROJELER · 00:02:10` biçiminde, timecode font, `bone-muted` renk. Her `<section>` başında yer alır.
+`SAHNE 03 — PROJELER · 00:02:10` biçiminde, timecode font, `cream-muted` renk. Her `<section>` başında yer alır.
 
 ### Proje sahnesi
-Her proje tam genişlikte bir sahnedir: sol künye (`PROJE 01 / 06`), dev başlık, kısa açıklama, durum etiketi. Proje 1'de **Before/After sürgüsü** var: dikey 2px kobalt tutamaç, klavyeyle ←/→ ile kontrol, `role="slider"`. "Yapım aşamasında" slotları çizgili `night-line` boş kare + "ÇEKİM DEVAM EDİYOR" künyesi olarak görünür, sahte görsel kullanılmaz.
+Her proje tam genişlikte bir sahnedir: sol künye (`PROJE 01 / 06`), dev başlık, kısa açıklama, durum etiketi. Proje 1'de **Before/After sürgüsü** var: dikey 2px bordo tutamaç, klavyeyle ←/→ ile kontrol, `role="slider"`. "Yapım aşamasında" slotları çizgili `seam` boş kare + "ÇEKİM DEVAM EDİYOR" künyesi olarak görünür, sahte görsel kullanılmaz.
 
 ### Yetenek göstergesi
-`<ol>` satırları: sıra no (timecode), ad, sağda yüzde. Altında 2px iz ve kobalt dolgu, görünüme girince 0'dan değere dolar. Her satırda `aria-valuenow` ile `role="meter"`.
+`<ol>` satırları: sıra no (timecode), ad, sağda yüzde. Altında 2px iz ve bordo dolgu, görünüme girince 0'dan değere dolar. Her satırda `aria-valuenow` ile `role="meter"`.
 
 ### Ders programı tablosu
-Gerçek `<table>` (`caption`, `thead`, `th scope`). Masaüstünde tam tablo, `night-raised` zebra. Mobilde yatay kaydırmalı sarmalayıcı, ilk iki sütun yapışkan. Perşembe MBIL 113 satırı sol kobalt kenarla vurgulanır (bu dersin projesi).
+Gerçek `<table>` (`caption`, `thead`, `th scope`). Masaüstünde tam tablo, `wine` zebra. Mobilde yatay kaydırmalı sarmalayıcı, ilk iki sütun yapışkan. Perşembe MBIL 113 satırı sol bordo kenarla vurgulanır (bu dersin projesi).
 
 ### Inputs / Form
-Alt çizgili alanlar (`night-line` → odakta `electric`), etiket her zaman görünür ve alanın üstünde. Hata metni alanın altında, `signal-error` renginde, ikonla. Başarı durumunda form yerine "MESAJ ALINDI" sahne kartı açılır. Formspree.
+Alt çizgili alanlar (`seam` → odakta `brass`), etiket her zaman görünür ve alanın üstünde. Hata metni alanın altında, `signal-error` renginde, ikonla. Başarı durumunda form yerine "MESAJ ALINDI" sahne kartı açılır. Formspree.
 
 ### Okuma modu (blog yazısı)
-Archivo başlık + künye girişi, ardından Source Serif 4 gövde. `figure` + `figcaption` ekran görüntüleri, `pre/code` blokları `night-raised` zemin üzerinde JetBrains Mono ile. Sonda "SON" kartı ve sonraki yazı linki.
+Archivo başlık + künye girişi, ardından Source Serif 4 gövde. `figure` + `figcaption` ekran görüntüleri, `pre/code` blokları `wine` zemin üzerinde JetBrains Mono ile. Sonda "SON" kartı ve sonraki yazı linki.
 
-### Signature: Vizyon Perdesi
-1. **Açılış:** "Vizyonumu Keşfet" butonu tetikler. İki perde paneli (`night-ink` kumaş + kobalt iç astar kenarı) `ease-cut` / `dur-scene` ile yana çekilir. Sahne `scale 1.15 → 1` zoom-in yapar.
-2. **Sahne:** Üstte `quote` tipografisiyle ağaç alıntısı (`<blockquote>`), altta vizyon metni (`reading`). Odak sahne içinde tutulur.
-3. **Birinci çıkış** (ESC / Çık / dışarı tık): Sahne zoom-out olur. SVG çizgi illüstrasyonu bir el (`bone` kontur, kobalt dolgu yok, line-art) alttan girip alıntıyı kavrar ve merkeze büyütür. "ŞİMDİ BAŞLA" vurgusu belirir. Altında ipucu görünür: "Çıkmak için tekrar tıkla / ESC". `aria-live="polite"` ile duyurulur.
-4. **İkinci çıkış:** Perde kapanır, odak tetikleyici butona döner.
-5. **Reduced-motion:** Perde anında kesmeyle açılır. El adımı statik vurgu ve ipucu olarak kalır.
+### Signature: Sinema Koltuğu & Bilge Büyücü (Hakkımda › #vizyon)
+Sticky scroll sahnesi (~320vh), `public/images/ui/` altındaki `salon`, `perde`, `dumbledore-kitap`, `dumbledore-asa` (WebP) görselleriyle. "VİZYONUM" butonu sahneyi oynatarak ekran içine kaydırır ve okumaya odaklar.
+1. **Ayakta → koltuğa otur:** Kamera yüksekten başlar (salon aşağı kaymış, koltuk sırtları görüşün altında). Scroll ile alçalır, hafifçe dibe çöküp oturur; koltuk sırtları parallax ile görüşün alt kenarına yerleşir.
+2. **Perde açılır → zoom-in:** Bordo kadife perde ortadan iki yana toplanarak açılır, kamera ekran merkezli zoom ile ekranı kadraja doldurur.
+3. **Ekran içi okuma:** Üst solda küçük, ince pirinç çerçeveli kitaplı büyücü; hemen sağında küçük italik Source Serif 4 `<blockquote>` Çin atasözü (`text-xs sm:text-sm md:text-base`). Altta ana odak vizyon metni.
+4. **Birinci çıkış (Çık / ESC):** Kamera koltuğa doğru hafif zoom-out; büyücü savurma hamlesiyle asalı kareye geçer, asanın ucundaki girdaptan atasözüne pirinç-altın huzme (`#C9A46C`→`#F5D08A`, stroke draw-on) ve 60fps parçacık patlaması. Atasözü FLIP ile merkeze büyür; altında bordo/pirinç "HEMEN BAŞLAYALIM" → `/{locale}/iletisim/`, en altta "Çıkmak için tekrar tıkla / ESC". `aria-live="polite"`.
+5. **İkinci çıkış:** Sahnenin sonrasına kaydırılır, odak sahne sonrasına taşınır; sahne görünümden çıkınca sıfırlanır.
+6. **Reduced-motion:** Sticky scroll yok; sahne doğrudan ekran içi son karede açılır, çıkış adımları kesmeyle (opaklık) ilerler, huzme/parçacık yok.
 
 ## Do's and Don'ts
 
 ### Do:
-- Her ekranda tek bir dev başlık, bol boşluk ve en fazla bir projektör şeridi kullan.
-- Kobaltı geniş, düz alanlarda kullan; `electric`'i sadece etkileşim sinyali olarak tut.
+- Her ekranda tek bir dev başlık ve bol boşluk kullan; rengi alanla değil çizgi ve küçük vurguyla ver.
+- Bordoyu buton, ince çizgi ve küçük vurguda kullan; `brass`'ı etkileşim sinyali ve ince çerçeve olarak tut.
 - Görselleri film karesi oranında ve köşesiz göster, her birine anlamlı `alt` yaz (TR/EN).
 - Türkçe büyük harfleri `toLocaleUpperCase('tr')` ile üret.
 - Her animasyonun reduced-motion karşılığını yaz.
@@ -252,6 +256,6 @@ Archivo başlık + künye girişi, ardından Source Serif 4 gövde. `figure` + `
 - Mor/pembe, gradient buton, neon glow, `backdrop-filter: blur` kart kullanma.
 - Yuvarlak köşeli kart ızgarası, ikon-kutu "özellik" satırları, ortalanmış SaaS hero yapma.
 - Blog yazı gövdesine sinematik hareket veya Archivo koyma.
-- Kobaltı küçük gövde metni rengi olarak kullanma.
+- Bordoyu küçük gövde metni rengi olarak kullanma; ekranı kaplayan düz renk bloğu yapma.
 - Eksik proje görsellerini stok görselle doldurma.
 - Space Grotesk, Inter, Syne, Playfair gibi varsayılan fontlara dönme.

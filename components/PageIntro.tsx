@@ -14,7 +14,7 @@ export function PageIntro({ locale, page }: { locale: Locale; page: PageKey }) {
       <h1 id="sayfa-basligi" className="type-display-xl mt-8 break-words">
         {upper(heading, locale)}
       </h1>
-      <p className="mt-8 max-w-[62ch] text-bone-muted">{lead}</p>
+      <p className="mt-8 max-w-[62ch] text-cream-muted">{lead}</p>
     </section>
   );
 }

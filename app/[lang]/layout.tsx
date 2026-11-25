@@ -14,7 +14,7 @@ export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
-export const viewport: Viewport = { themeColor: "#0a0d14" };
+export const viewport: Viewport = { themeColor: "#0d0a0b" };
 
 export default async function LocaleLayout({
   children,
@@ -32,7 +32,7 @@ export default async function LocaleLayout({
       <body className="flex min-h-dvh flex-col">
         <a
           href="#icerik"
-          className="type-label sr-only z-[60] bg-cobalt text-bone focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:p-4"
+          className="type-label sr-only z-[60] bg-bordo text-cream focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:p-4"
         >
           {ui.skipToContent}
         </a>
@@ -41,7 +41,7 @@ export default async function LocaleLayout({
           {children}
         </main>
         <Footer locale={locale} />
-        <ScrollTimecode className="fixed right-4 bottom-4 z-40 hidden border border-night-line bg-night-ink px-3 py-2 lg:block" />
+        <ScrollTimecode className="fixed right-4 bottom-4 z-40 hidden border border-seam bg-velvet px-3 py-2 lg:block" />
       </body>
     </html>
   );

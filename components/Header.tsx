@@ -74,7 +74,7 @@ export function Header({ locale, name, links, labels }: HeaderProps) {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-night-line bg-night-ink/92">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-seam bg-velvet/92">
       <div className="frame flex h-[calc(var(--header-h)-1px)] items-center justify-between gap-4">
         <div className="flex min-w-0 flex-col justify-center">
           <Link
@@ -98,11 +98,11 @@ export function Header({ locale, name, links, labels }: HeaderProps) {
                     <Link
                       href={link.href}
                       aria-current={active ? "page" : undefined}
-                      className={`type-label relative flex min-h-11 min-w-11 items-center justify-center transition-colors duration-(--dur-fast) hover:text-electric ${active ? "text-bone" : "text-bone-muted"}`}
+                      className={`type-label relative flex min-h-11 min-w-11 items-center justify-center transition-colors duration-(--dur-fast) hover:text-brass ${active ? "text-cream" : "text-cream-muted"}`}
                     >
                       {upper(link.label, locale)}
                       {active && (
-                        <span aria-hidden="true" className="absolute inset-x-0 bottom-1 h-0.5 bg-cobalt" />
+                        <span aria-hidden="true" className="absolute inset-x-0 bottom-1 h-0.5 bg-bordo" />
                       )}
                     </Link>
                   </li>
@@ -120,7 +120,7 @@ export function Header({ locale, name, links, labels }: HeaderProps) {
             aria-controls="mobil-menu"
             aria-label={open ? labels.closeMenu : labels.openMenu}
             onClick={() => setOpenedOn(open ? null : pathname)}
-            className="-mr-2 flex size-11 cursor-pointer items-center justify-center transition-colors duration-(--dur-fast) hover:text-electric lg:hidden"
+            className="-mr-2 flex size-11 cursor-pointer items-center justify-center transition-colors duration-(--dur-fast) hover:text-brass lg:hidden"
           >
             {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
@@ -132,7 +132,7 @@ export function Header({ locale, name, links, labels }: HeaderProps) {
           {open && (
             <motion.nav
               aria-label={labels.menu}
-              className="fixed inset-x-0 top-(--header-h) h-[calc(100dvh-var(--header-h))] overflow-y-auto bg-night-ink"
+              className="fixed inset-x-0 top-(--header-h) h-[calc(100dvh-var(--header-h))] overflow-y-auto bg-velvet"
               initial={reduceMotion ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
               animate={reduceMotion ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0%)" }}
               exit={reduceMotion ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
@@ -153,9 +153,9 @@ export function Header({ locale, name, links, labels }: HeaderProps) {
                           href={link.href}
                           aria-current={active ? "page" : undefined}
                           onClick={close}
-                          className={`type-display-lg inline-block pt-[0.18em] pb-[0.2em] -outline-offset-2 ${active ? "text-bone" : "text-bone-muted"}`}
+                          className={`type-display-lg inline-block pt-[0.18em] pb-[0.2em] -outline-offset-2 ${active ? "text-cream" : "text-cream-muted"}`}
                         >
-                          <span className={active ? "border-b-4 border-cobalt" : undefined}>
+                          <span className={active ? "border-b-4 border-bordo" : undefined}>
                             {upper(link.label, locale)}
                           </span>
                         </Link>
