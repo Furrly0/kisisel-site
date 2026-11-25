@@ -15,7 +15,8 @@ import {
 import { ArrowDown, ArrowRight, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { MagicSpellCanvas, type MagicSpellHandle } from "@/components/motion/MagicSpellCanvas";
 import { ease } from "@/lib/motion";
 
 export type CinemaLabels = {
@@ -64,9 +65,10 @@ const IMG = {
 };
 
 type Phase = "reading" | "cast";
-/** cast adımları: 1 savurma + zoom-out · 2 huzme · 3 çarpma + alıntı büyür · 4 buton + ipucu */
+/** cast adımları: 1 savurma + zoom-out · 2 toz bulutu · 3 çarpma + alıntı büyür · 4 buton + ipucu */
 type Step = 0 | 1 | 2 | 3 | 4;
 type Point = { x: number; y: number };
+/** tip/hit: viewport koordinatı (MagicSpellCanvas kendi kutusuna çevirir). */
 type Fx = { tip: Point; hit: Point; from: DOMRect };
 
 const pct = (v: number) => `${v}%`;
@@ -76,9 +78,9 @@ const pct = (v: number) => `${v}%`;
  * 1) Ayakta başlar, scroll ile kamera alçalıp koltuğa oturur (salon + koltuk sırtı parallax).
  * 2) Bordo perde iki yana açılır, kamera ekrana zoom-in yapar.
  * 3) Ekran içi: küçük kitaplı büyücü + atasözü, altta vizyon metni.
- * 4) 1. çıkış: zoom-out, büyücü asasını savurur, altın huzme atasözünü merkeze büyütür,
+ * 4) 1. çıkış: zoom-out, büyücü asasını savurur, altın toz bulutu atasözünü merkeze büyütür,
  *    "Hemen başlayalım" çıkar. 2. çıkış: sahnenin sonrasına geçilir.
- * Sadece transform/opacity animasyonu. Reduced-motion: sabit son kare, adımlar kesmeyle.
+ * Reduced-motion: sabit son kare, adımlar kesmeyle, toz bulutu yok.
  */
 export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
   const reduce = useReducedMotion() ?? false;
@@ -89,6 +91,7 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
   const readRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLAnchorElement>(null);
   const afterRef = useRef<HTMLDivElement>(null);
+  const spellRef = useRef<MagicSpellHandle>(null);
 
   const [phase, setPhaseState] = useState<Phase>("reading");
   const phaseRef = useRef<Phase>("reading");
@@ -184,13 +187,12 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
     animate(exitZoom, cast ? EXIT_ZOOM : 1, { duration: reduce ? 0 : 0.7, ease: ease.credit });
     if (!cast) return;
     const measure = () => {
-      const stage = stageRef.current?.getBoundingClientRect();
       const asa = asaRef.current?.getBoundingClientRect();
       const quote = smallQuoteRef.current?.getBoundingClientRect();
-      if (!stage || !asa || !quote) return;
+      if (!asa || !quote) return;
       setFx({
-        tip: { x: asa.left + asa.width * WAND_TIP.x - stage.left, y: asa.top + asa.height * WAND_TIP.y - stage.top },
-        hit: { x: quote.left + quote.width * 0.5 - stage.left, y: quote.top + quote.height * 0.5 - stage.top },
+        tip: { x: asa.left + asa.width * WAND_TIP.x, y: asa.top + asa.height * WAND_TIP.y },
+        hit: { x: quote.left + quote.width * 0.5, y: quote.top + quote.height * 0.5 },
         from: quote,
       });
     };
@@ -206,11 +208,32 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
         measure();
         setStep(2);
       });
-      at(1080, () => setStep(3));
-      at(1900, () => setStep(4));
     }
     return () => timers.forEach(clearTimeout);
   }, [cast, reduce, exitZoom]);
+
+  /* 2 → 3: asadan atasözüne toz bulutu; çarpınca alıntı büyür, ardından buton. */
+  useEffect(() => {
+    if (reduce || !fx) return;
+    let cancelled = false;
+    let timer = 0;
+    if (step === 2) {
+      const spell = spellRef.current;
+      if (spell) {
+        spell.cast(fx.tip, fx.hit, { duration: 680 }).then(() => {
+          if (!cancelled) setStep(3);
+        });
+      } else {
+        setStep(3);
+      }
+    } else if (step === 3) {
+      timer = window.setTimeout(() => setStep(4), 820);
+    }
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [step, fx, reduce]);
 
   useEffect(() => {
     if (step === 4) ctaRef.current?.focus({ preventScroll: true });
@@ -406,7 +429,7 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
             </div>
           </motion.div>
 
-          {/* BÜYÜ: huzme, parçacıklar, büyüyen atasözü ve "Hemen başlayalım". Her tık = ikinci çıkış. */}
+          {/* BÜYÜ: toz bulutu (MagicSpellCanvas), büyüyen atasözü ve "Hemen başlayalım". Her tık = ikinci çıkış. */}
           {cast && (
             <div className="absolute inset-0 z-30 cursor-pointer" onClick={leave}>
               <motion.div
@@ -416,8 +439,7 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
                 animate={{ opacity: step >= 3 ? 0.7 : 0 }}
                 transition={{ duration: reduce ? 0 : 0.6 }}
               />
-              {!reduce && fx && step >= 2 && <Beam tip={fx.tip} hit={fx.hit} fading={step >= 3} />}
-              {!reduce && fx && step >= 3 && <Burst at={fx.hit} />}
+              {!reduce && <MagicSpellCanvas ref={spellRef} className="absolute inset-0 z-10 size-full" />}
               <div className="relative flex h-full flex-col items-center justify-center gap-8 px-4 text-center md:gap-10">
                 {fx && step >= 3 ? <BigQuote from={fx.from} quote={labels.quote} source={labels.quoteSource} reduce={reduce} /> : null}
                 {step >= 4 && (
@@ -466,86 +488,6 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
         {outro}
       </div>
     </>
-  );
-}
-
-/** Asanın ucundan atasözüne kavisli altın huzme (stroke draw-on, pathLength). */
-function Beam({ tip, hit, fading }: { tip: Point; hit: Point; fading: boolean }) {
-  const id = useId();
-  const cx = (tip.x + hit.x) / 2;
-  const cy = Math.min(tip.y, hit.y) - Math.max(36, Math.abs(hit.x - tip.x) * 0.35);
-  const d = `M ${tip.x} ${tip.y} Q ${cx} ${cy} ${hit.x} ${hit.y}`;
-  const draw = { initial: { pathLength: 0 }, animate: { pathLength: 1 }, transition: { duration: 0.32, ease: ease.cut } };
-
-  return (
-    <motion.svg
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 size-full overflow-visible"
-      animate={{ opacity: fading ? 0 : 1 }}
-      transition={{ duration: 0.45, delay: fading ? 0.25 : 0 }}
-    >
-      <defs>
-        <linearGradient id={id} gradientUnits="userSpaceOnUse" x1={tip.x} y1={tip.y} x2={hit.x} y2={hit.y}>
-          <stop offset="0" stopColor="#C9A46C" />
-          <stop offset="1" stopColor="#F5D08A" />
-        </linearGradient>
-      </defs>
-      <motion.path d={d} fill="none" stroke="#F5D08A" strokeOpacity={0.18} strokeWidth={10} strokeLinecap="round" {...draw} />
-      <motion.path d={d} fill="none" stroke={`url(#${id})`} strokeWidth={2.5} strokeLinecap="round" {...draw} />
-      <motion.circle
-        cx={tip.x}
-        cy={tip.y}
-        r={10}
-        fill="none"
-        stroke="#F5D08A"
-        strokeWidth={1.5}
-        initial={{ scale: 0.4, opacity: 1 }}
-        animate={{ scale: 2.4, opacity: 0 }}
-        transition={{ duration: 0.6, ease: ease.credit }}
-        style={{ transformBox: "fill-box", transformOrigin: "center" }}
-      />
-    </motion.svg>
-  );
-}
-
-/* Deterministik parçacık dağılımı (SSR/CSR aynı, Math.random yok). */
-const SPARKS = Array.from({ length: 30 }, (_, i) => {
-  const r = (n: number) => {
-    const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453;
-    return x - Math.floor(x);
-  };
-  const angle = (i / 30) * Math.PI * 2 + r(1) * 0.5;
-  const dist = 44 + r(2) * 120;
-  return {
-    x: Math.cos(angle) * dist,
-    y: Math.sin(angle) * dist * 0.75 + 18 * r(3),
-    size: 2 + Math.round(r(4) * 3),
-    color: i % 3 === 0 ? "#F3ECE6" : i % 3 === 1 ? "#F5D08A" : "#C9A46C",
-    duration: 0.7 + r(5) * 0.5,
-  };
-});
-
-/** Çarpma noktasında 60fps parçacık patlaması: yalnızca transform + opacity. */
-function Burst({ at }: { at: Point }) {
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute z-10" style={{ left: at.x, top: at.y }}>
-      <motion.span
-        className="absolute -top-8 -left-8 size-16 rounded-full border border-brass-light"
-        initial={{ scale: 0.2, opacity: 1 }}
-        animate={{ scale: 3, opacity: 0 }}
-        transition={{ duration: 0.7, ease: ease.credit }}
-      />
-      {SPARKS.map((spark, index) => (
-        <motion.span
-          key={index}
-          className="absolute rounded-full will-change-transform"
-          style={{ width: spark.size, height: spark.size, background: spark.color, left: -spark.size / 2, top: -spark.size / 2 }}
-          initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
-          animate={{ x: spark.x, y: spark.y, opacity: 0, scale: 0.3 }}
-          transition={{ duration: spark.duration, ease: ease.credit }}
-        />
-      ))}
-    </div>
   );
 }
 

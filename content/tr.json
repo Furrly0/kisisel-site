@@ -216,6 +216,26 @@
       "inProgress": "Yapım Aşamasında"
     },
     "slotLabel": "Çekim devam ediyor",
+    "stage": {
+      "sceneLabel": "Büyü sahnesi: altı proje ve koşan büyücü",
+      "kicker": "Büyü Sahnesi",
+      "hint": "İmleci gezdir, büyücü peşinden koşar · Bir projeye tıkla",
+      "touchHint": "Bir projeye dokun, büyücü koşup büyüyü atsın",
+      "castAll": "Hepsine sırayla büyü yap",
+      "casting": "Büyü yapılıyor",
+      "castOne": "Büyü yap",
+      "revert": "Öncesine dön",
+      "inspect": "Büyüt / İncele",
+      "close": "Kapat",
+      "sketch": "Eskiz",
+      "final": "Final",
+      "castOn": "{title}: büyü yap",
+      "revealed": "{title}: sonrası gösteriliyor",
+      "reverted": "{title}: öncesi gösteriliyor",
+      "wizardIdleAlt": "Asasını tutan atkılı, gözlüklü chibi büyücü",
+      "wizardCastAlt": "Asasından altın büyü tozu fırlatan chibi büyücü",
+      "slotNote": "Görsel yüklendiğinde bu kare kendiliğinden gerçek çalışmaya dönüşür."
+    },
     "compare": {
       "before": "Öncesi",
       "after": "Sonrası",
@@ -255,15 +275,13 @@
         "title": "Smart Object",
         "description": "Akıllı nesneler ile kayıpsız düzenleme ve mockup çalışması.",
         "status": "inProgress",
-        "images": []
-      },
+        "images": [{ "src": "/images/projeler/proje4.webp", "alt": "Smart Object çalışması: akıllı nesneyle hazırlanmış mockup" }]      },
       {
         "id": "image-stack",
         "title": "Image Stack",
         "description": "Çoklu fotoğraf katmanlarıyla gürültü azaltma / hareket efekti çalışması.",
         "status": "inProgress",
-        "images": []
-      },
+        "images": [{ "src": "/images/projeler/proje5.webp", "alt": "Image Stack çalışması: çoklu katmanla gürültü azaltma / hareket efekti" }]      },
       {
         "id": "web-arayuzu",
         "title": "Web Arayüzü Hazırlama",

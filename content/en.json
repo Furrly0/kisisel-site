@@ -216,6 +216,26 @@
       "inProgress": "In Production"
     },
     "slotLabel": "Still shooting",
+    "stage": {
+      "sceneLabel": "Spell stage: six projects and a running wizard",
+      "kicker": "Spell Stage",
+      "hint": "Move the cursor, the wizard runs after it · Click a project",
+      "touchHint": "Tap a project and the wizard runs over to cast",
+      "castAll": "Cast on all, one by one",
+      "casting": "Casting",
+      "castOne": "Cast spell",
+      "revert": "Back to before",
+      "inspect": "Enlarge / Inspect",
+      "close": "Close",
+      "sketch": "Sketch",
+      "final": "Final",
+      "castOn": "{title}: cast spell",
+      "revealed": "{title}: showing after",
+      "reverted": "{title}: showing before",
+      "wizardIdleAlt": "Chibi wizard with glasses and a striped scarf holding a wand",
+      "wizardCastAlt": "Chibi wizard casting golden magic dust from the wand",
+      "slotNote": "Once the image is added, this frame turns into the real work automatically."
+    },
     "compare": {
       "before": "Before",
       "after": "After",
@@ -255,15 +275,13 @@
         "title": "Smart Object",
         "description": "Non-destructive editing and mockup work with smart objects.",
         "status": "inProgress",
-        "images": []
-      },
+        "images": [{ "src": "/images/projeler/proje4.webp", "alt": "Smart Object project: a mockup built with smart objects" }]      },
       {
         "id": "image-stack",
         "title": "Image Stack",
         "description": "Noise reduction and motion effects using multiple photo layers.",
         "status": "inProgress",
-        "images": []
-      },
+        "images": [{ "src": "/images/projeler/proje5.webp", "alt": "Image Stack project: noise reduction / motion effect from multiple layers" }]      },
       {
         "id": "web-arayuzu",
         "title": "Web Interface Design",
