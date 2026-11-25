@@ -57,8 +57,13 @@ const BODY_X = 0.65;
 const FEET_Y = 0.946;
 const TIP = { x: 0.253, y: 0.426 };
 
-const MAX_SPEED = 620;
-const STRIDE = 24;
+/** Yürüyüş (imleç takibi) ve koşu (yalnızca "Hepsine sırayla") yürüyüş parametreleri. */
+const GAIT = {
+  walk: { speed: 150, gain: 2.4, accel: 3.5, stride: 34, bob: 1.4, lean: 2, puff: false },
+  sprint: { speed: 620, gain: 5.5, accel: 9, stride: 24, bob: 7, lean: 7, puff: true },
+} as const;
+/** Hedefe bu mesafeden yakınsa hareket ve yön kilitlenir: mikro salınım/titreme olmaz. */
+const DEADZONE = 16;
 const pad = (n: number) => String(n).padStart(2, "0");
 const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
 const fill = (text: string, title: string) => text.replace("{title}", title);
@@ -109,6 +114,8 @@ export function ProjectsStage({ items, labels, locale }: Props) {
     wizH: 0,
     ready: false,
     follow: true,
+    /** true yalnızca "Hepsine sırayla" sırasında: hızlı koşu + ayak tozu. */
+    sprint: false,
     arrive: null as null | (() => void),
   });
 
@@ -128,9 +135,10 @@ export function ProjectsStage({ items, labels, locale }: Props) {
     const wizard = wizardRef.current;
     const body = bodyRef.current;
     if (!wizard || !body) return;
-    const run = Math.min(1, Math.abs(s.vel) / 260);
-    const bob = -Math.abs(Math.sin(s.phase)) * 7 * run;
-    const lean = -7 * run;
+    const gait = s.sprint ? GAIT.sprint : GAIT.walk;
+    const run = Math.min(1, Math.abs(s.vel) / (gait.speed * 0.6));
+    const bob = -Math.abs(Math.sin(s.phase)) * gait.bob * run;
+    const lean = -gait.lean * run;
     const breath = reduceRef.current ? 1 : 1 + 0.016 * Math.sin(time / 420) * (1 - run);
     wizard.style.transform = `translate3d(${s.x - s.wizW * BODY_X}px, ${(1 - FEET_Y) * 100}%, 0)`;
     // Görsel sola bakar: sağa koşarken scaleX(-1). face yumuşak geçer (çizgi film dönüşü).
@@ -185,30 +193,32 @@ export function ProjectsStage({ items, labels, locale }: Props) {
         s.x = s.target;
         s.vel = 0;
       } else {
+        const gait = s.sprint ? GAIT.sprint : GAIT.walk;
         const dx = s.target - s.x;
-        const desired = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, dx * 5.5));
-        s.vel += (desired - s.vel) * Math.min(1, dt * 9);
-        if (Math.abs(dx) < 0.6 && Math.abs(s.vel) < 12) {
-          s.x = s.target;
+        if (Math.abs(dx) < DEADZONE) {
+          // Kilit: hız sıfır, yön sabit; hedef ölü bölgedeyken hiçbir şey kıpırdamaz.
           s.vel = 0;
         } else {
+          const desired = Math.max(-gait.speed, Math.min(gait.speed, dx * gait.gain));
+          s.vel += (desired - s.vel) * Math.min(1, dt * gait.accel);
           s.x += s.vel * dt;
+          if (Math.abs(s.vel) > 20) s.dir = Math.sign(dx);
         }
-        if (Math.abs(s.vel) > 45) s.dir = Math.sign(s.vel);
         s.face += (s.dir - s.face) * Math.min(1, dt * 16);
-        if (Math.abs(s.vel) > 60) {
-          s.phase += (Math.abs(s.vel) * dt * Math.PI) / STRIDE;
+        if (Math.abs(s.face - s.dir) < 0.01) s.face = s.dir;
+        if (s.vel !== 0) {
+          s.phase += (Math.abs(s.vel) * dt * Math.PI) / gait.stride;
           const step = Math.floor(s.phase / Math.PI);
           if (step !== s.step) {
             s.step = step;
-            footPuff();
+            if (gait.puff) footPuff();
           }
         } else {
           // Durunca adım yumuşakça yere iner
           s.phase += (Math.round(s.phase / Math.PI) * Math.PI - s.phase) * Math.min(1, dt * 12);
         }
       }
-      if (s.arrive && Math.abs(s.target - s.x) < 2 && Math.abs(s.vel) < 30) {
+      if (s.arrive && Math.abs(s.target - s.x) < DEADZONE) {
         const done = s.arrive;
         s.arrive = null;
         done();
@@ -243,8 +253,8 @@ export function ProjectsStage({ items, labels, locale }: Props) {
     new Promise<void>((resolve) => {
       const s = sim.current;
       s.target = clampX(x);
-      if (reduceRef.current || Math.abs(s.target - s.x) < 2) {
-        s.x = s.target;
+      if (reduceRef.current || Math.abs(s.target - s.x) < DEADZONE) {
+        if (reduceRef.current) s.x = s.target;
         render(performance.now());
         resolve();
         return;
@@ -291,7 +301,7 @@ export function ProjectsStage({ items, labels, locale }: Props) {
     const stripBox = strip.getBoundingClientRect();
     const aim = target();
     const dx = aim.x - (stripBox.left + s.x);
-    if (Math.abs(dx) > 14) s.dir = Math.sign(dx);
+    if (Math.abs(dx) >= DEADZONE) s.dir = Math.sign(dx);
     if (r) s.face = s.dir;
 
     // Yeniden büyü: önce anında öncesine dön
@@ -342,10 +352,15 @@ export function ProjectsStage({ items, labels, locale }: Props) {
 
   const castAll = () =>
     run(async () => {
-      for (let i = 0; i < items.length; i++) {
-        setChain(i);
-        await castOn(i, true);
-        await wait(reduceRef.current ? 80 : 160);
+      sim.current.sprint = true;
+      try {
+        for (let i = 0; i < items.length; i++) {
+          setChain(i);
+          await castOn(i, true);
+          await wait(reduceRef.current ? 80 : 160);
+        }
+      } finally {
+        sim.current.sprint = false;
       }
     });
 
