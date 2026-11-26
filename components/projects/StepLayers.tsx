@@ -16,15 +16,15 @@ export const initialStep = (): StepState => ({ step: 0, prev: 0, wave: 0 });
 /** Döngüsel sonraki aşama: son aşamadan sonra başa döner. Hiçbir zaman önce 0'a sıfırlamaz. */
 export const nextStep = (step: number, total: number) => (step + 1) % total;
 
-/** Aşama adları (büyük harf, yerelleştirilmiş): 2 aşamada Öncesi/Sonrası, 3 aşamada Giriş/Gelişme/Sonuç. */
-export type StepNames = { steps2: string[]; steps3: string[]; slotPhases2: string[]; slotPhases3: string[] };
+/** Görsel yokken eskiz önizleme etiketleri (büyük harf, yerelleştirilmiş). Aşama adları her adımın `label`'ında. */
+export type StepNames = { slotPhases2: string[]; slotPhases3: string[] };
 
-export const stepName = (names: StepNames, total: number, index: number) =>
-  (total === 3 ? names.steps3 : names.steps2)[index] ?? "";
+/** Projeye özgü aşama adı: 2 aşamada ÖNCESİ/SONRASI, Proje 4'te ÖNCESİ/TASARIM 1/TASARIM 2 vb. */
+export const stepName = (steps: StageStep[], index: number) => steps[index]?.label ?? "";
 
-/** Etiket: 3 aşamada "GELİŞME · 2/3", 2 aşamada "SONRASI". */
-export const stepBadge = (names: StepNames, total: number, index: number) =>
-  total === 3 ? `${stepName(names, total, index)} · ${index + 1}/${total}` : stepName(names, total, index);
+/** Etiket: 3 aşamada "TASARIM 1 · 2/3", 2 aşamada "SONRASI". */
+export const stepBadge = (steps: StageStep[], index: number) =>
+  steps.length === 3 ? `${stepName(steps, index)} · ${index + 1}/${steps.length}` : stepName(steps, index);
 
 const fill = (text: string, values: Record<string, string>) =>
   Object.entries(values).reduce((out, [key, value]) => out.replace(`{${key}}`, value), text);
@@ -101,7 +101,7 @@ function StepArt({
   sizes: string;
   contain?: boolean;
 }) {
-  const label = stepName(names, total, index);
+  const label = item.label;
   if (!item.src) {
     const phases = total === 3 ? names.slotPhases3 : names.slotPhases2;
     return <SlotArt id={id} level={total > 1 ? index / (total - 1) : 1} label={phases[index] ?? ""} alt={`${item.alt} (${label})`} />;
@@ -232,9 +232,8 @@ export function SlotArt({ id, level, label, alt }: { id: string; level: number; 
 
 type DotsProps = {
   title: string;
-  total: number;
+  steps: StageStep[];
   step: number;
-  names: StepNames;
   labels: { stepsLabel: string; stepGo: string };
   disabled?: boolean;
   onSelect: (index: number) => void;
@@ -242,13 +241,14 @@ type DotsProps = {
 };
 
 /** Kartın altındaki tıklanabilir aşama yuvarlakları (● ○ ○) + aktif aşama etiketi. */
-export function StepDots({ title, total, step, names, labels, disabled, onSelect, className = "" }: DotsProps) {
+export function StepDots({ title, steps, step, labels, disabled, onSelect, className = "" }: DotsProps) {
+  const total = steps.length;
   return (
     <div className={`flex items-center gap-3 ${className}`}>
       <div role="group" aria-label={fill(labels.stepsLabel, { title })} className="-ml-2.5 flex">
         {Array.from({ length: total }, (_, index) => {
           const active = index === step;
-          const name = stepName(names, total, index);
+          const name = stepName(steps, index);
           return (
             <button
               key={index}
@@ -273,7 +273,7 @@ export function StepDots({ title, total, step, names, labels, disabled, onSelect
         })}
       </div>
       <p aria-hidden="true" className="type-timecode text-brass">
-        {stepBadge(names, total, step)}
+        {stepBadge(steps, step)}
       </p>
     </div>
   );

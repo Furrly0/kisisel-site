@@ -281,7 +281,7 @@ export function ProjectsStage({ items, labels, locale }: Props) {
     cardsRef.current = cardsRef.current.map((card, i) => (i === index ? next : card));
     setCards(cardsRef.current);
     const project = items[index];
-    setAnnounce(fill(labels.stepShown, { title: project.title, step: stepName(labels, project.steps.length, to) }));
+    setAnnounce(fill(labels.stepShown, { title: project.title, step: stepName(project.steps, to) }));
   };
 
   /** Büyü: hedef verilmezse mevcut aşamadan döngüsel olarak sonrakine. Asla önce 0'a sıfırlamaz. */
@@ -547,8 +547,6 @@ type CardProps = {
 };
 
 function ProjectCard({ project, total, state, labels, reduce, busy, frameRef, onCast, onInspect }: CardProps) {
-  const steps = project.steps.length;
-
   return (
     <article id={project.id} className="group flex h-full scroll-mt-[calc(var(--header-h)+15rem)] flex-col p-4 md:p-6">
       <div className="flex items-center justify-between gap-3">
@@ -576,7 +574,7 @@ function ProjectCard({ project, total, state, labels, reduce, busy, frameRef, on
         />
         {!reduce && state.wave > 0 && <WaveRing key={state.wave} />}
         <span className="type-timecode absolute top-3 left-3 z-20 bg-velvet/85 px-2 py-1 text-cream">
-          {stepBadge(labels, steps, state.step)}
+          {stepBadge(project.steps, state.step)}
         </span>
       </button>
 
@@ -584,9 +582,8 @@ function ProjectCard({ project, total, state, labels, reduce, busy, frameRef, on
       <StepDots
         className="mt-2"
         title={project.title}
-        total={steps}
+        steps={project.steps}
         step={state.step}
-        names={labels}
         labels={labels}
         disabled={busy}
         onSelect={(index) => onCast(index)}
@@ -639,7 +636,6 @@ function Lightbox({
   const ref = useRef<HTMLDialogElement>(null);
   const reduce = useReducedMotion() ?? false;
   const [state, setState] = useState<StepState>({ step: startStep, prev: startStep, wave: 0 });
-  const total = project.steps.length;
 
   useEffect(() => {
     const dialog = ref.current;
@@ -708,7 +704,7 @@ function Lightbox({
                   state.step === index ? "bg-bordo text-cream" : "text-cream-muted hover:text-cream"
                 }`}
               >
-                {stepName(labels, total, index)}
+                {stepName(project.steps, index)}
               </button>
             ))}
           </div>

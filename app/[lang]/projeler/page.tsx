@@ -20,7 +20,7 @@ export default async function ProjectsPage({ params }: LangParams) {
 
   // Aşamalar build sırasında public/images/projeler/ taranarak algılanır (bkz. lib/project-steps.ts).
   const items: StageProject[] = projects.items.map((project, index) => {
-    const steps = resolveProjectSteps(index + 1, project);
+    const steps = resolveProjectSteps(index + 1, project, locale);
     return {
       id: project.id,
       number: index + 1,

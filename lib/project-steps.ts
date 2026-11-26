@@ -5,60 +5,71 @@ import { upper, type Locale } from "./i18n";
 /**
  * Bir proje aşaması. `src` null ise görsel henüz yok → istemci ESKİZ / ARA AŞAMA / FİNAL önizlemesi çizer.
  * look: plain = görsel olduğu gibi · sketch = S/B eskiz filtresi · mid = yarı renkli ara aşama filtresi.
+ * label: projeye özgü aşama adı (yerel büyük harf), örn. ÖNCESİ / TASARIM 1.
  */
-export type StageStep = { src: string | null; alt: string; look: "plain" | "sketch" | "mid" };
+export type StageStep = { src: string | null; alt: string; look: "plain" | "sketch" | "mid"; label: string };
 
-type ProjectSource = { images: { src: string; alt: string }[]; stages?: number };
+type ProjectSource = { images: { src: string; alt: string }[]; stepCount: number; stepLabels: string[] };
 
 const DIR = join(process.cwd(), "public", "images", "projeler");
-const RANK: Record<string, number> = { "1": 0, oncesi: 0, giris: 0, "2": 1, gelisme: 1, ara: 1, "3": 2, sonrasi: 2, sonuc: 2 };
+
+/** Dosya son ekinin aşama sırası. 2 aşamada 0 = öncesi, 1 = sonrası; 3 aşamada 0 / 1 / 2. */
+const RANK2: Record<string, number> = { "1": 0, oncesi: 0, "2": 1, sonrasi: 1 };
+const RANK3: Record<string, Record<string, number>> = {
+  base: { "1": 0, "2": 1, "3": 2 },
+  "4": { oncesi: 0, tasarim1: 1, tasarim2: 2 },
+  "6": { giris: 0, gelisme: 1, sonuc: 2 },
+};
 
 /** Build sırasında bir kez okunur: projeler klasöründeki görsel dosyaları. */
 const files = existsSync(DIR) ? readdirSync(DIR).filter((name) => /\.(webp|avif|png|jpe?g)$/i.test(name)) : [];
 
 /**
- * `public/images/projeler/` içinde `projeN`, `projeN-1/2/3` veya `projeN-oncesi/gelisme/sonrasi` (giris/sonuc) dosyalarını
- * tarar ve 2 ya da 3 aşamayı otomatik algılar:
- * - 2+ dosya → gerçek aşamalar (en fazla 3)
- * - 1 dosya → aynı görselin eskiz → (ara) → final filtreleri; aşama sayısı içerikteki `stages` (varsayılan 2)
- * - 0 dosya → `stages` kadar ESKİZ → ARA AŞAMA → FİNAL önizlemesi; dosya konup build alınınca kendiliğinden dolar
+ * Her projenin aşama sayısı içerikteki `stepCount` (2 veya 3) ile sabittir; görseller eklense de değişmez.
+ * `public/images/projeler/` taranır:
+ * - 2 aşama: `projeN-1/2` veya `projeN-oncesi/sonrasi`
+ * - 3 aşama: `projeN-1/2/3` (+ Proje 4: `oncesi/tasarim1/tasarim2`, Proje 6: `giris/gelisme/sonuc`)
+ * - tek `projeN` → aynı görselin eskiz → (ara) → final filtreleri
+ * - hiç dosya yok (veya eksik aşama) → ESKİZ → (ARA AŞAMA) → FİNAL önizlemesi; dosya konup build alınınca dolar
  */
-export function resolveProjectSteps(number: number, project: ProjectSource): StageStep[] {
-  const pattern = new RegExp(`^proje${number}(?:-(1|2|3|oncesi|giris|gelisme|ara|sonrasi|sonuc))?\\.[a-z]+$`, "i");
+export function resolveProjectSteps(number: number, project: ProjectSource, locale: Locale): StageStep[] {
+  const count = project.stepCount === 3 ? 3 : 2;
+  const ranks = count === 3 ? { ...RANK3.base, ...(RANK3[String(number)] ?? {}) } : RANK2;
+  const labels = Array.from({ length: count }, (_, i) => upper(project.stepLabels[i] ?? "", locale));
   const altFor = (src: string) => project.images.find((image) => image.src === src)?.alt ?? project.images.at(-1)?.alt ?? "";
   const fallbackAlt = project.images.at(-1)?.alt ?? "";
 
-  const found = files
-    .map((name) => ({ name, match: name.match(pattern) }))
-    .filter((entry): entry is { name: string; match: RegExpMatchArray } => entry.match !== null)
-    .map(({ name, match }) => ({ src: `/images/projeler/${name}`, rank: match[1] ? RANK[match[1].toLowerCase()] : 3 }))
-    .sort((a, b) => a.rank - b.rank)
-    // Aynı aşama için birden çok uzantı varsa ilki yeter
-    .filter((entry, index, list) => index === 0 || list[index - 1].rank !== entry.rank)
-    .slice(0, 3);
-
-  const count = project.stages === 3 ? 3 : 2;
-
-  if (found.length >= 2) return found.map(({ src }) => ({ src, alt: altFor(src), look: "plain" }));
-  if (found.length === 1) {
-    const { src } = found[0];
-    const alt = altFor(src);
-    return count === 3
-      ? [{ src, alt, look: "sketch" }, { src, alt, look: "mid" }, { src, alt, look: "plain" }]
-      : [{ src, alt, look: "sketch" }, { src, alt, look: "plain" }];
+  const staged: (string | null)[] = Array(count).fill(null);
+  let single: string | null = null;
+  for (const name of files) {
+    const match = name.match(new RegExp(`^proje${number}(?:-([a-z0-9]+))?\.[a-z]+$`, "i"));
+    if (!match) continue;
+    const src = `/images/projeler/${name}`;
+    if (!match[1]) {
+      single ??= src;
+      continue;
+    }
+    const rank = ranks[match[1].toLowerCase()];
+    if (rank !== undefined) staged[rank] ??= src;
   }
-  return Array.from({ length: count }, () => ({ src: null, alt: fallbackAlt, look: "plain" as const }));
+
+  const real = staged.filter((src) => src !== null).length;
+  if (real >= 2 || (real === 1 && !single)) {
+    return staged.map((src, i) => ({ src, alt: src ? altFor(src) : fallbackAlt, look: "plain", label: labels[i] }));
+  }
+  const src = single ?? staged.find((entry) => entry !== null) ?? null;
+  if (src) {
+    const alt = altFor(src);
+    const looks: StageStep["look"][] = count === 3 ? ["sketch", "mid", "plain"] : ["sketch", "plain"];
+    return looks.map((look, i) => ({ src, alt, look, label: labels[i] }));
+  }
+  return labels.map((label) => ({ src: null, alt: fallbackAlt, look: "plain", label }));
 }
 
-type StageNameSource = { steps2: string[]; steps3: string[]; slotPhases2: string[]; slotPhases3: string[] };
+type StageNameSource = { slotPhases2: string[]; slotPhases3: string[] };
 
-/** Aşama adlarını künye stilinde (yerel büyük harf) hazırlar: istemciye hazır StepNames. */
+/** Görsel yokken eskiz önizleme etiketleri (yerel büyük harf): istemciye hazır StepNames. */
 export function stepNames(stage: StageNameSource, locale: Locale) {
   const caps = (list: string[]) => list.map((item) => upper(item, locale));
-  return {
-    steps2: caps(stage.steps2),
-    steps3: caps(stage.steps3),
-    slotPhases2: caps(stage.slotPhases2),
-    slotPhases3: caps(stage.slotPhases3),
-  };
+  return { slotPhases2: caps(stage.slotPhases2), slotPhases3: caps(stage.slotPhases3) };
 }

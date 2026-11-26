@@ -48,7 +48,7 @@ export default async function HomePage({ params }: LangParams) {
     title: project.title,
     description: project.description,
     inProgress: project.status === "inProgress",
-    steps: resolveProjectSteps(index + 1, project),
+    steps: resolveProjectSteps(index + 1, project, locale),
     href: `${pageHref(locale, "projeler")}#${project.id}`,
   }));
   const wandLabels = {

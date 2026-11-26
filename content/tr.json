@@ -119,7 +119,14 @@
       "alt": "Furkan Altay'ın vesikalık fotoğrafı",
       "label": "Kare 01 · Vesikalık · 4:5"
     },
-    "tabs": { "whoAmI": "Ben Kimim", "vision": "Vizyonum", "whyMe": "Neden Ben?", "interests": "İlgi Alanlarım", "skills": "Yeteneklerim", "schedule": "Ders Programı" },
+    "tabs": {
+      "whoAmI": "Ben Kimim",
+      "vision": "Vizyonum",
+      "whyMe": "Neden Ben?",
+      "interests": "İlgi Alanlarım",
+      "skills": "Yeteneklerim",
+      "schedule": "Ders Programı"
+    },
     "tabsLabel": "Hakkımda bölümleri",
     "whoAmI": {
       "title": "Ben Kimim",
@@ -129,11 +136,26 @@
     "resume": {
       "title": "Özgeçmiş",
       "items": [
-        { "label": "Ad Soyad", "value": "Furkan Altay" },
-        { "label": "Öğrenci No", "value": "20261129006" },
-        { "label": "Üniversite / Birim", "value": "Akdeniz Üniversitesi, Teknik Bilimler Meslek Yüksekokulu (TBMYO)" },
-        { "label": "Bölüm / Sınıf", "value": "Bilgisayar Programcılığı, 1. Sınıf" },
-        { "label": "Çalışma Alanları", "value": "Yapay zekâ destekli geliştirme, modern web tasarımı, görsel üretim ve dijital pazarlama otomasyonları" }
+        {
+          "label": "Ad Soyad",
+          "value": "Furkan Altay"
+        },
+        {
+          "label": "Öğrenci No",
+          "value": "20261129006"
+        },
+        {
+          "label": "Üniversite / Birim",
+          "value": "Akdeniz Üniversitesi, Teknik Bilimler Meslek Yüksekokulu (TBMYO)"
+        },
+        {
+          "label": "Bölüm / Sınıf",
+          "value": "Bilgisayar Programcılığı, 1. Sınıf"
+        },
+        {
+          "label": "Çalışma Alanları",
+          "value": "Yapay zekâ destekli geliştirme, modern web tasarımı, görsel üretim ve dijital pazarlama otomasyonları"
+        }
       ]
     },
     "vision": {
@@ -145,16 +167,15 @@
       "sceneSlate": "Sahne — Vizyon",
       "lead": "Perdenin arkasında, yapay zekâyı insanların günlük ve profesyonel hayatına taşıma hedefim var.",
       "exit": "Çık",
-      "startNow": "Hemen başlayalım",
       "quoteSource": "Çin atasözü",
       "seatHint": "Kaydır — koltuğuna otur",
       "curtainHint": "Perde açılıyor",
       "wizardReadingAlt": "Gözlüklü, beyaz sakallı bilge büyücünün parlayan bir kitap okuduğu illüstrasyon",
       "wizardCastingAlt": "Bilge büyücünün ciddi bir ifadeyle asasından altın bir büyü girdabı savurduğu illüstrasyon",
-      "exitHint": "Çıkmak için tekrar tıkla / ESC",
-      "exitHintTarget": "Sıradaki durak: {target} · gitmek için tekrar tıkla / ESC",
       "invite": "Koltuğuna otur; perde açılınca vizyonumu birlikte izleyelim.",
-      "sceneLabel": "Vizyon sahnesi: sinema salonu"
+      "sceneLabel": "Vizyon sahnesi: sinema salonu",
+      "cta": "Benimle İletişime Geç",
+      "scrollHint": "Devam etmek için kaydırın ↓"
     },
     "whyMe": {
       "title": "Neden Ben?",
@@ -214,7 +235,7 @@
         "title": "Rakiplerin yürürken sen uçmak istemez misin?",
         "sceneLabel": "Uçuş sahnesi: büyücü ve Şahgaga",
         "slate": "Sahne — Uçuş",
-        "petHint": "Sevmek için Şahgaga'ya tıkla",
+        "petHint": "Sevmek için tıkla",
         "petButton": "Şahgaga'yı sev",
         "flyHint": "İmlecini gezdir, Şahgaga peşinden süzülsün",
         "flyHintTouch": "Bir noktaya dokun, Şahgaga oraya süzülsün",
@@ -227,7 +248,10 @@
         "wizardAlt": "Asası elinde sakin bekleyen chibi büyücü illüstrasyonu",
         "idleAlt": "Kanatlarını hafifçe açmış, sakin bekleyen şirin Şahgaga illüstrasyonu",
         "happyAlt": "Gözlerini kısıp mutlulukla gülümseyen Şahgaga, başının üstünde küçük kalpler",
-        "flyAlt": "Sırtında asasını kaldırmış gülen büyücüyle süzülen Şahgaga"
+        "flyAlt": "Sırtında asasını kaldırmış gülen büyücüyle süzülen Şahgaga",
+        "call": "Uçmak için Şahgaga'yı sev",
+        "exitHint": "Animasyondan çıkmak için kaydırın ↓",
+        "titleHint": "Kaydır"
       }
     },
     "interests": {
@@ -245,12 +269,30 @@
       "title": "Yeteneklerim",
       "note": "Yüzdeler kendi öz değerlendirmemdir.",
       "items": [
-        { "name": "Yapay Zekâ Araçları & Prompt Mühendisliği", "percent": 90 },
-        { "name": "Web Tasarımı (HTML / CSS / Next.js)", "percent": 80 },
-        { "name": "Adobe Photoshop & Grafik Düzenleme", "percent": 80 },
-        { "name": "Meta Reklamları & Dijital Pazarlama", "percent": 75 },
-        { "name": "Programlamanın Temelleri & Algoritma", "percent": 70 },
-        { "name": "Veri Tabanı Temelleri (SQL)", "percent": 65 }
+        {
+          "name": "Yapay Zekâ Araçları & Prompt Mühendisliği",
+          "percent": 90
+        },
+        {
+          "name": "Web Tasarımı (HTML / CSS / Next.js)",
+          "percent": 80
+        },
+        {
+          "name": "Adobe Photoshop & Grafik Düzenleme",
+          "percent": 80
+        },
+        {
+          "name": "Meta Reklamları & Dijital Pazarlama",
+          "percent": 75
+        },
+        {
+          "name": "Programlamanın Temelleri & Algoritma",
+          "percent": 70
+        },
+        {
+          "name": "Veri Tabanı Temelleri (SQL)",
+          "percent": 65
+        }
       ]
     },
     "abbreviations": {
@@ -419,21 +461,126 @@
         "instructor": "Öğretim Elemanı"
       },
       "rows": [
-        { "day": "Pazartesi", "time": "13:30–15:20", "code": "MBIL 101", "course": "Programlamanın Temelleri", "room": "303", "instructor": "Öğr. Gör. Hasan Özalp" },
-        { "day": "Pazartesi", "time": "15:30–17:20", "code": "MBIL 101", "course": "Programlamanın Temelleri (Lab)", "room": "Lab L23", "instructor": "Öğr. Gör. Hasan Özalp" },
-        { "day": "Salı", "time": "08:30–10:20", "code": "TDB 101", "course": "Türk Dili I", "room": "Sanal Sınıf TDB 18", "instructor": "Öğr. Gör. Talha Tunç" },
-        { "day": "Salı", "time": "13:30–15:20", "code": "ATA 101", "course": "Atatürk İlkeleri ve İnkılap Tarihi I", "room": "Uzaktan Eğitim", "instructor": "Öğr. Gör. Dr. Koray Ergün" },
-        { "day": "Salı", "time": "15:30–17:20", "code": "YBD 121", "course": "İngilizce I", "room": "Uzaktan Eğitim", "instructor": "Öğr. Gör. Bengü Şahin Kimyon" },
-        { "day": "Çarşamba", "time": "08:30–10:20", "code": "MYO 123", "course": "Fizik I", "room": "Z05", "instructor": "Öğr. Gör. Dr. Reyhan Özaydın Özkara" },
-        { "day": "Çarşamba", "time": "10:30–12:20", "code": "MYO 131", "course": "Temel Matematik", "room": "Z03", "instructor": "Prof. Dr. Harun Barış Çolakoğlu" },
-        { "day": "Çarşamba", "time": "13:30–15:20", "code": "MBIL 103", "course": "Veri Tabanı I", "room": "303", "instructor": "Öğr. Gör. Hasan Özalp" },
-        { "day": "Çarşamba", "time": "15:30–17:20", "code": "MBIL 103", "course": "Veri Tabanı I (Lab)", "room": "Lab L23", "instructor": "Öğr. Gör. Hasan Özalp" },
-        { "day": "Perşembe", "time": "08:30–10:20", "code": "MBIL 105", "course": "Grafik Animasyon I (Lab)", "room": "Lab L23", "instructor": "Öğr. Gör. Dr. Erokan Canbazoğlu" },
-        { "day": "Perşembe", "time": "10:30–12:20", "code": "MBIL 105", "course": "Grafik Animasyon I", "room": "303", "instructor": "Öğr. Gör. Dr. Erokan Canbazoğlu" },
-        { "day": "Perşembe", "time": "13:30–14:20", "code": "MBIL 113", "course": "Web Tasarımının Temelleri", "room": "303", "instructor": "Öğr. Gör. Dr. Erokan Canbazoğlu" },
-        { "day": "Perşembe", "time": "14:30–15:20", "code": "MBIL 113", "course": "Web Tasarımının Temelleri (Lab)", "room": "Lab L23", "instructor": "Öğr. Gör. Dr. Erokan Canbazoğlu" },
-        { "day": "Cuma", "time": "13:30–14:20", "code": "MBIL 111", "course": "Ofis Yazılımları", "room": "303", "instructor": "Öğr. Gör. Hasan Özalp" },
-        { "day": "Cuma", "time": "14:30–15:20", "code": "MBIL 111", "course": "Ofis Yazılımları (Lab)", "room": "Lab L23", "instructor": "Öğr. Gör. Hasan Özalp" }
+        {
+          "day": "Pazartesi",
+          "time": "13:30–15:20",
+          "code": "MBIL 101",
+          "course": "Programlamanın Temelleri",
+          "room": "303",
+          "instructor": "Öğr. Gör. Hasan Özalp"
+        },
+        {
+          "day": "Pazartesi",
+          "time": "15:30–17:20",
+          "code": "MBIL 101",
+          "course": "Programlamanın Temelleri (Lab)",
+          "room": "Lab L23",
+          "instructor": "Öğr. Gör. Hasan Özalp"
+        },
+        {
+          "day": "Salı",
+          "time": "08:30–10:20",
+          "code": "TDB 101",
+          "course": "Türk Dili I",
+          "room": "Sanal Sınıf TDB 18",
+          "instructor": "Öğr. Gör. Talha Tunç"
+        },
+        {
+          "day": "Salı",
+          "time": "13:30–15:20",
+          "code": "ATA 101",
+          "course": "Atatürk İlkeleri ve İnkılap Tarihi I",
+          "room": "Uzaktan Eğitim",
+          "instructor": "Öğr. Gör. Dr. Koray Ergün"
+        },
+        {
+          "day": "Salı",
+          "time": "15:30–17:20",
+          "code": "YBD 121",
+          "course": "İngilizce I",
+          "room": "Uzaktan Eğitim",
+          "instructor": "Öğr. Gör. Bengü Şahin Kimyon"
+        },
+        {
+          "day": "Çarşamba",
+          "time": "08:30–10:20",
+          "code": "MYO 123",
+          "course": "Fizik I",
+          "room": "Z05",
+          "instructor": "Öğr. Gör. Dr. Reyhan Özaydın Özkara"
+        },
+        {
+          "day": "Çarşamba",
+          "time": "10:30–12:20",
+          "code": "MYO 131",
+          "course": "Temel Matematik",
+          "room": "Z03",
+          "instructor": "Prof. Dr. Harun Barış Çolakoğlu"
+        },
+        {
+          "day": "Çarşamba",
+          "time": "13:30–15:20",
+          "code": "MBIL 103",
+          "course": "Veri Tabanı I",
+          "room": "303",
+          "instructor": "Öğr. Gör. Hasan Özalp"
+        },
+        {
+          "day": "Çarşamba",
+          "time": "15:30–17:20",
+          "code": "MBIL 103",
+          "course": "Veri Tabanı I (Lab)",
+          "room": "Lab L23",
+          "instructor": "Öğr. Gör. Hasan Özalp"
+        },
+        {
+          "day": "Perşembe",
+          "time": "08:30–10:20",
+          "code": "MBIL 105",
+          "course": "Grafik Animasyon I (Lab)",
+          "room": "Lab L23",
+          "instructor": "Öğr. Gör. Dr. Erokan Canbazoğlu"
+        },
+        {
+          "day": "Perşembe",
+          "time": "10:30–12:20",
+          "code": "MBIL 105",
+          "course": "Grafik Animasyon I",
+          "room": "303",
+          "instructor": "Öğr. Gör. Dr. Erokan Canbazoğlu"
+        },
+        {
+          "day": "Perşembe",
+          "time": "13:30–14:20",
+          "code": "MBIL 113",
+          "course": "Web Tasarımının Temelleri",
+          "room": "303",
+          "instructor": "Öğr. Gör. Dr. Erokan Canbazoğlu"
+        },
+        {
+          "day": "Perşembe",
+          "time": "14:30–15:20",
+          "code": "MBIL 113",
+          "course": "Web Tasarımının Temelleri (Lab)",
+          "room": "Lab L23",
+          "instructor": "Öğr. Gör. Dr. Erokan Canbazoğlu"
+        },
+        {
+          "day": "Cuma",
+          "time": "13:30–14:20",
+          "code": "MBIL 111",
+          "course": "Ofis Yazılımları",
+          "room": "303",
+          "instructor": "Öğr. Gör. Hasan Özalp"
+        },
+        {
+          "day": "Cuma",
+          "time": "14:30–15:20",
+          "code": "MBIL 111",
+          "course": "Ofis Yazılımları (Lab)",
+          "room": "Lab L23",
+          "instructor": "Öğr. Gör. Hasan Özalp"
+        }
       ]
     }
   },
@@ -461,10 +608,15 @@
       "stepsLabel": "{title} aşamaları",
       "stepGo": "{title}: {step} aşamasına geç",
       "stepShown": "{title}: {step} gösteriliyor",
-      "steps2": ["Öncesi", "Sonrası"],
-      "steps3": ["Giriş", "Gelişme", "Sonuç"],
-      "slotPhases2": ["Eskiz", "Final"],
-      "slotPhases3": ["Eskiz", "Ara aşama", "Final"],
+      "slotPhases2": [
+        "Eskiz",
+        "Final"
+      ],
+      "slotPhases3": [
+        "Eskiz",
+        "Ara aşama",
+        "Final"
+      ],
       "inspect": "Büyüt / İncele",
       "close": "Kapat",
       "sketch": "Eskiz",
@@ -485,10 +637,20 @@
         "title": "History Brush",
         "description": "Photoshop History Brush tekniğiyle fotoğraf restorasyonu ve bölgesel efekt uygulaması.",
         "status": "completed",
-        "stages": 2,
+        "stepCount": 2,
+        "stepLabels": [
+          "Öncesi",
+          "Sonrası"
+        ],
         "images": [
-          { "src": "/images/projeler/proje1-oncesi.webp", "alt": "History Brush çalışması: fotoğrafın işlem öncesi hâli" },
-          { "src": "/images/projeler/proje1-sonrasi.webp", "alt": "History Brush çalışması: restorasyon ve bölgesel efekt sonrası hâl" }
+          {
+            "src": "/images/projeler/proje1-oncesi.webp",
+            "alt": "History Brush çalışması: fotoğrafın işlem öncesi hâli"
+          },
+          {
+            "src": "/images/projeler/proje1-sonrasi.webp",
+            "alt": "History Brush çalışması: restorasyon ve bölgesel efekt sonrası hâl"
+          }
         ]
       },
       {
@@ -496,9 +658,16 @@
         "title": "Ürün Tanıtımı",
         "description": "Ticari ürün odaklı görsel kompozisyon, ışıklandırma ve tipografi tasarımı.",
         "status": "completed",
-        "stages": 3,
+        "stepCount": 2,
+        "stepLabels": [
+          "Öncesi",
+          "Sonrası"
+        ],
         "images": [
-          { "src": "/images/projeler/proje2.webp", "alt": "Ürün tanıtımı çalışması: ticari ürün kompozisyonu" }
+          {
+            "src": "/images/projeler/proje2.webp",
+            "alt": "Ürün tanıtımı çalışması: ticari ürün kompozisyonu"
+          }
         ]
       },
       {
@@ -506,9 +675,16 @@
         "title": "Karakalem Renklendirme",
         "description": "Siyah-beyaz karakalem çizimin Photoshop katman ve karışım modlarıyla dijital renklendirilmesi.",
         "status": "completed",
-        "stages": 3,
+        "stepCount": 2,
+        "stepLabels": [
+          "Öncesi",
+          "Sonrası"
+        ],
         "images": [
-          { "src": "/images/projeler/proje3.webp", "alt": "Dijital olarak renklendirilmiş karakalem çizim" }
+          {
+            "src": "/images/projeler/proje3.webp",
+            "alt": "Dijital olarak renklendirilmiş karakalem çizim"
+          }
         ]
       },
       {
@@ -516,23 +692,52 @@
         "title": "Smart Object",
         "description": "Akıllı nesneler ile kayıpsız düzenleme ve mockup çalışması.",
         "status": "inProgress",
-        "stages": 2,
-        "images": [{ "src": "/images/projeler/proje4.webp", "alt": "Smart Object çalışması: akıllı nesneyle hazırlanmış mockup" }]      },
+        "stepCount": 3,
+        "stepLabels": [
+          "Öncesi",
+          "Tasarım 1",
+          "Tasarım 2"
+        ],
+        "images": [
+          {
+            "src": "/images/projeler/proje4.webp",
+            "alt": "Smart Object çalışması: akıllı nesneyle hazırlanmış mockup"
+          }
+        ]
+      },
       {
         "id": "image-stack",
         "title": "Image Stack",
         "description": "Çoklu fotoğraf katmanlarıyla gürültü azaltma / hareket efekti çalışması.",
         "status": "inProgress",
-        "stages": 3,
-        "images": [{ "src": "/images/projeler/proje5.webp", "alt": "Image Stack çalışması: çoklu katmanla gürültü azaltma / hareket efekti" }]      },
+        "stepCount": 2,
+        "stepLabels": [
+          "Öncesi",
+          "Sonrası"
+        ],
+        "images": [
+          {
+            "src": "/images/projeler/proje5.webp",
+            "alt": "Image Stack çalışması: çoklu katmanla gürültü azaltma / hareket efekti"
+          }
+        ]
+      },
       {
         "id": "web-arayuzu",
         "title": "Web Arayüzü Hazırlama",
         "description": "Modern web sitesi arayüz (UI) konsept tasarımı.",
         "status": "completed",
-        "stages": 2,
+        "stepCount": 3,
+        "stepLabels": [
+          "Giriş",
+          "Gelişme",
+          "Sonuç"
+        ],
         "images": [
-          { "src": "/images/projeler/proje6.webp", "alt": "Modern web sitesi arayüz konsept tasarımı" }
+          {
+            "src": "/images/projeler/proje6.webp",
+            "alt": "Modern web sitesi arayüz konsept tasarımı"
+          }
         ]
       }
     ]
@@ -704,10 +909,34 @@
     "lightboxLabel": "Sinema gösterimi",
     "hint": "← → ile gez · ESC ile çık",
     "items": [
-      { "id": "foto-1", "src": "/images/galeri/foto-1.webp", "alt": "Furkan Altay'ın fotoğrafı", "caption": "Kare 1.", "optional": false },
-      { "id": "antalya", "src": "/images/galeri/antalya.webp", "alt": "Antalya manzarası", "caption": "Antalya.", "optional": false },
-      { "id": "calisma-ekrani", "src": "/images/galeri/calisma-ekrani.webp", "alt": "VS Code ve Claude Code çalışma ekranı", "caption": "Çalışma ekranı.", "optional": true },
-      { "id": "tasarim-sureci", "src": "/images/galeri/tasarim-sureci.webp", "alt": "Photoshop proje sürecinden ekran görüntüsü", "caption": "Tasarım süreci.", "optional": true }
+      {
+        "id": "foto-1",
+        "src": "/images/galeri/foto-1.webp",
+        "alt": "Furkan Altay'ın fotoğrafı",
+        "caption": "Kare 1.",
+        "optional": false
+      },
+      {
+        "id": "antalya",
+        "src": "/images/galeri/antalya.webp",
+        "alt": "Antalya manzarası",
+        "caption": "Antalya.",
+        "optional": false
+      },
+      {
+        "id": "calisma-ekrani",
+        "src": "/images/galeri/calisma-ekrani.webp",
+        "alt": "VS Code ve Claude Code çalışma ekranı",
+        "caption": "Çalışma ekranı.",
+        "optional": true
+      },
+      {
+        "id": "tasarim-sureci",
+        "src": "/images/galeri/tasarim-sureci.webp",
+        "alt": "Photoshop proje sürecinden ekran görüntüsü",
+        "caption": "Tasarım süreci.",
+        "optional": true
+      }
     ]
   },
   "contact": {

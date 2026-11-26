@@ -47,7 +47,7 @@
   }
 }
 
-/* Hakkımda sekme çubuğu (min-h-14 / xl:min-h-16 + 2px kenar): sinema sahnesi bunun altına yapışır. */
+/* Hakkımda bölüm çubuğu (min-h-14 / xl:min-h-16 + 2px kenar): sinema ve uçuş sahneleri bunun altına yapışır. */
 :root {
   --tabbar-h: calc(3.5rem + 2px);
 }
@@ -260,6 +260,26 @@
 @utility breathe {
   transform-origin: 50% 100%;
   animation: breathe 3.2s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Hakkımda › sahne altı "kaydırın ↓" ipucu: ok nazikçe aşağı salınır. */
+@keyframes scroll-cue {
+  0%,
+  100% {
+    transform: translateY(-2px);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(3px);
+    opacity: 1;
+  }
+}
+
+@utility scroll-cue-arrow {
+  animation: scroll-cue 1.8s ease-in-out infinite;
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }

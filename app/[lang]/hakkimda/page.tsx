@@ -1,13 +1,13 @@
 import { JsonLd } from "@/components/JsonLd";
 import { bcp47, ids, personNode } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-url";
-import { AboutTabs, type AboutTab } from "@/components/about/AboutTabs";
 import { Portrait } from "@/components/about/Portrait";
 import { RichText } from "@/components/about/RichText";
 import { ScheduleTable } from "@/components/about/ScheduleTable";
 import { SkillMeter } from "@/components/about/SkillMeter";
 import { CinemaVision } from "@/components/about/CinemaVision";
-import { FlightStage } from "@/components/about/FlightStage";
+import { SectionNav } from "@/components/about/SectionNav";
+import { WhyScene } from "@/components/about/WhyScene";
 import { RailMap } from "@/components/about/RailMap";
 import { LineRise, Reveal } from "@/components/motion/Reveal";
 import { SceneSlate } from "@/components/SceneSlate";
@@ -21,6 +21,8 @@ export function generateMetadata({ params }: LangParams) {
 }
 
 const panelGap = "frame py-20 xl:py-32";
+/** Bölüm başı yapışkan header + bölüm çubuğunun altına hizalanır (doğrudan #id ile açılışta da). */
+const anchor = "scroll-mt-[calc(var(--header-h)+var(--tabbar-h))]";
 
 export default async function AboutPage({ params }: LangParams) {
   const locale = await resolveLocale(params);
@@ -48,17 +50,43 @@ export default async function AboutPage({ params }: LangParams) {
 
   const codeLines = about.codeSample.code.split("\n");
 
-  const tabs: AboutTab[] = [
+  const sections: { id: string; label: string; labelledBy: string; panel: React.ReactNode }[] = [
     {
       id: "ben-kimim",
       label: U(about.tabs.whoAmI),
+      labelledBy: "baslik-ben-kimim",
       panel: (
         <div className={`${panelGap} grid gap-12 md:grid-cols-8 md:gap-x-6 xl:grid-cols-12`}>
-          <div className="md:col-span-8 xl:col-span-5">
+          <div className="md:col-span-8 xl:col-span-12">
             {kunye(1, about.whoAmI.title)}
             {panelTitle("baslik-ben-kimim", about.whoAmI.title)}
           </div>
-          <div className="md:col-span-8 xl:col-span-7 xl:pt-10">
+          <Reveal className="px-3 md:col-span-4 xl:col-span-4">
+            <Portrait
+              src={photoSrc}
+              alt={about.photo.alt}
+              label={U(about.photo.label)}
+              pendingLabel={U(home.framePending)}
+              name={U(site.name)}
+            />
+          </Reveal>
+          <Reveal className="md:col-span-4 xl:col-span-7 xl:col-start-6" delay={0.1}>
+            <p className="max-w-[30ch] font-display text-[clamp(1.375rem,2.6vw,2rem)] leading-[1.15] font-semibold [font-stretch:87.5%]">
+              <RichText text={about.lead} abbr={abbr} />
+            </p>
+            <h3 className="type-timecode mt-12 text-cream-muted">{U(about.resume.title)}</h3>
+            <dl className="mt-4 border-t border-seam">
+              {about.resume.items.map((item) => (
+                <div key={item.label} className="grid gap-1 border-b border-seam py-4 xl:grid-cols-[12rem_1fr] xl:gap-6">
+                  <dt className="type-timecode pt-1 text-cream-muted">{U(item.label)}</dt>
+                  <dd>
+                    <RichText text={item.value} abbr={abbr} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+          <div className="md:col-span-8 xl:col-span-7 xl:col-start-6 xl:pt-6">
             <Reveal>
               <p className="max-w-[34ch] text-[clamp(1.375rem,2.4vw,2rem)] leading-[1.35]">
                 <RichText text={about.whoAmI.text} abbr={abbr} />
@@ -96,6 +124,7 @@ export default async function AboutPage({ params }: LangParams) {
     {
       id: "vizyon",
       label: U(about.tabs.vision),
+      labelledBy: "baslik-vizyon",
       panel: (
         <CinemaVision
           contactHref={`${contactHref}?sahne=vizyon`}
@@ -110,9 +139,8 @@ export default async function AboutPage({ params }: LangParams) {
             quoteSource: about.vision.quoteSource,
             text: about.vision.text,
             exit: U(about.vision.exit),
-            startNow: U(about.vision.startNow),
-            exitHint: U(about.vision.exitHint),
-            exitHintTarget: U(about.vision.exitHintTarget),
+            cta: U(about.vision.cta),
+            scrollHint: U(about.vision.scrollHint),
             sceneLabel: about.vision.sceneLabel,
             wizardReadingAlt: about.vision.wizardReadingAlt,
             wizardCastingAlt: about.vision.wizardCastingAlt,
@@ -145,9 +173,10 @@ export default async function AboutPage({ params }: LangParams) {
     {
       id: "neden-ben",
       label: U(about.tabs.whyMe),
+      labelledBy: "baslik-neden-ben",
       panel: (
-        <div className={panelGap}>
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <>
+          <div className="frame flex flex-col gap-6 pt-20 pb-14 md:flex-row md:items-end md:justify-between xl:pt-32 xl:pb-20">
             <div>
               {kunye(3, why.title)}
               {panelTitle("baslik-neden-ben", why.title)}
@@ -155,11 +184,31 @@ export default async function AboutPage({ params }: LangParams) {
             <p className="max-w-[40ch] text-cream-muted md:text-right">{why.lead}</p>
           </div>
 
-          <section aria-labelledby="baslik-dogru-yol" className="mt-16 xl:mt-24">
+          <WhyScene
+            title={U(why.flight.title)}
+            titleId="baslik-ucus"
+            titleHint={U(why.flight.titleHint)}
+            contactHref={contactHref}
+            labels={{
+              ...why.flight,
+              slate: U(why.flight.slate),
+              petHint: U(why.flight.petHint),
+              flyHint: U(why.flight.flyHint),
+              flyHintTouch: U(why.flight.flyHintTouch),
+              keysHint: U(why.flight.keysHint),
+              land: U(why.flight.land),
+              startNow: U(why.flight.startNow),
+              call: U(why.flight.call),
+              exitHint: U(why.flight.exitHint),
+            }}
+          />
+
+          {/* Doğru Yol Şeması: uçuştan sonra kompakt geçiş bloğu */}
+          <section aria-labelledby="baslik-dogru-yol" className="frame py-20 xl:py-28">
             <h3 id="baslik-dogru-yol" className="type-heading">
               {why.rails.title}
             </h3>
-            <div className="mt-8">
+            <Reveal className="mt-8">
               <RailMap
                 labels={{
                   figureLabel: why.rails.figureLabel,
@@ -174,37 +223,17 @@ export default async function AboutPage({ params }: LangParams) {
                   right: { ...why.rails.right, label: why.rails.right.label, end: U(why.rails.right.end) },
                 }}
               />
-            </div>
-          </section>
-
-          <section aria-labelledby="baslik-ucus" className="mt-24 border-t border-seam pt-16 xl:mt-32 xl:pt-24">
-            <h3 id="baslik-ucus" className="max-w-[18ch] font-display text-[clamp(2rem,5.6vw,4.5rem)] leading-[0.98] font-bold tracking-[-0.015em] [font-stretch:87.5%]">
-              <LineRise>{U(why.flight.title)}</LineRise>
-            </h3>
-            <Reveal className="mt-10 xl:mt-14">
-              <FlightStage
-                contactHref={contactHref}
-                labels={{
-                  ...why.flight,
-                  slate: U(why.flight.slate),
-                  petHint: U(why.flight.petHint),
-                  flyHint: U(why.flight.flyHint),
-                  flyHintTouch: U(why.flight.flyHintTouch),
-                  keysHint: U(why.flight.keysHint),
-                  land: U(why.flight.land),
-                  startNow: U(why.flight.startNow),
-                }}
-              />
             </Reveal>
           </section>
-        </div>
+        </>
       ),
     },
     {
-      id: "ilgi-alanlari",
+      id: "ilgi-alanlarim",
       label: U(about.tabs.interests),
+      labelledBy: "baslik-ilgi",
       panel: (
-        <div className={panelGap}>
+        <div className={`${panelGap} border-t border-seam`}>
           {kunye(4, about.interests.title)}
           {panelTitle("baslik-ilgi", about.interests.title)}
           <ul className="mt-14 grid border-t border-seam md:grid-cols-2 md:gap-x-6 xl:mt-20">
@@ -223,10 +252,11 @@ export default async function AboutPage({ params }: LangParams) {
       ),
     },
     {
-      id: "yetenekler",
+      id: "yeteneklerim",
       label: U(about.tabs.skills),
+      labelledBy: "baslik-yetenekler",
       panel: (
-        <div className={panelGap}>
+        <div className={`${panelGap} border-t border-seam`}>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               {kunye(5, about.skills.title)}
@@ -252,8 +282,9 @@ export default async function AboutPage({ params }: LangParams) {
     {
       id: "ders-programi",
       label: U(about.tabs.schedule),
+      labelledBy: "baslik-ders-programi",
       panel: (
-        <div className={panelGap}>
+        <div className={`${panelGap} border-t border-seam`}>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               {kunye(6, about.tabs.schedule)}
@@ -293,45 +324,23 @@ export default async function AboutPage({ params }: LangParams) {
       <JsonLd nodes={jsonLd} />
 
       {/* SAHNE 02 — HAKKIMDA */}
-      <section aria-labelledby="sayfa-basligi" className="frame pt-16 pb-20 xl:pt-24 xl:pb-32">
+      <section aria-labelledby="sayfa-basligi" className="frame pt-16 pb-14 xl:pt-24 xl:pb-20">
         <SceneSlate locale={locale} sceneLabel={ui.scene} number={2} title={about.slate} />
         <h1 id="sayfa-basligi" className="type-display-xl mt-8 break-words">
           <LineRise>{U(about.heading)}</LineRise>
         </h1>
 
-        <div className="mt-14 grid gap-14 md:grid-cols-8 md:gap-x-6 xl:mt-20 xl:grid-cols-12">
-          <Reveal className="px-3 md:col-span-4 xl:col-span-4">
-            <Portrait
-              src={photoSrc}
-              alt={about.photo.alt}
-              label={U(about.photo.label)}
-              pendingLabel={U(home.framePending)}
-              name={U(site.name)}
-            />
-          </Reveal>
-
-          <Reveal className="md:col-span-4 xl:col-span-7 xl:col-start-6" delay={0.1}>
-            <p className="max-w-[30ch] font-display text-[clamp(1.375rem,2.6vw,2rem)] leading-[1.15] font-semibold [font-stretch:87.5%]">
-              <RichText text={about.lead} abbr={abbr} />
-            </p>
-            <h2 className="type-timecode mt-12 text-cream-muted">{U(about.resume.title)}</h2>
-            <dl className="mt-4 border-t border-seam">
-              {about.resume.items.map((item) => (
-                <div key={item.label} className="grid gap-1 border-b border-seam py-4 xl:grid-cols-[12rem_1fr] xl:gap-6">
-                  <dt className="type-timecode pt-1 text-cream-muted">{U(item.label)}</dt>
-                  <dd>
-                    <RichText text={item.value} abbr={abbr} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-        </div>
       </section>
 
-      <section aria-label={about.tabsLabel}>
-        <AboutTabs tabs={tabs} label={about.tabsLabel} />
-      </section>
+      {/* Tek sürekli dikey akış: yapışkan çubuk yalnızca hızlı geçiş + scroll-spy */}
+      <div>
+        <SectionNav links={sections.map(({ id, label }) => ({ id, label }))} label={about.tabsLabel} />
+        {sections.map((section) => (
+          <section key={section.id} id={section.id} aria-labelledby={section.labelledBy} className={anchor}>
+            {section.panel}
+          </section>
+        ))}
+      </div>
     </>
   );
 }

@@ -15,11 +15,10 @@ import {
 import { ArrowDown, ArrowRight, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MagicSpellCanvas, type MagicSpellHandle } from "@/components/motion/MagicSpellCanvas";
 import { ease } from "@/lib/motion";
-import { NAV_CAUGHT_EVENT, NAV_TARGET_ATTR } from "@/lib/scene-nav";
+import { ScrollCue } from "@/components/about/ScrollCue";
 
 export type CinemaLabels = {
   button: string;
@@ -32,10 +31,10 @@ export type CinemaLabels = {
   quoteSource: string;
   text: string;
   exit: string;
-  startNow: string;
-  exitHint: string;
-  /** "{target}" yer tutuculu: yakalanan sayfa/sekme adı. */
-  exitHintTarget: string;
+  /** Büyüden sonra çıkan çağrı: "Benimle İletişime Geç". */
+  cta: string;
+  /** "Devam etmek için kaydırın ↓" */
+  scrollHint: string;
   sceneLabel: string;
   wizardReadingAlt: string;
   wizardCastingAlt: string;
@@ -60,6 +59,10 @@ const COVER = 1.16;
 const WAND_TIP = { x: 0.85, y: 0.49 };
 /** Birinci çıkışta kamera koltuğa doğru geri çekilir. */
 const EXIT_ZOOM = 0.82;
+/** Kaydırma ilerlemesinin okuma sahnesine (oturma → perde → zoom → okuma) ayrılan kısmı; kalanı çıkış evresi. */
+const READ_END = 0.62;
+/** Bu eşiğe inilince çıkış büyüsü kendiliğinden bir kez ateşlenir. */
+const CAST_AT = 0.7;
 
 const IMG = {
   salon: "/images/ui/salon.webp",
@@ -79,26 +82,23 @@ const pct = (v: number) => `${v}%`;
 
 
 /**
- * Hakkımda › Vizyon: sinema koltuğuna oturma sahnesi (sticky, ~320vh).
+ * Hakkımda › Vizyon: sinema koltuğuna oturma sahnesi (sticky, ~440vh). Kaydırma asla kilitlenmez.
  * 1) Ayakta başlar, scroll ile kamera alçalıp koltuğa oturur (salon + koltuk sırtı parallax).
  * 2) Bordo perde iki yana açılır, kamera ekrana zoom-in yapar.
  * 3) Ekran içi: küçük kitaplı büyücü + atasözü, altta vizyon metni.
- * 4) 1. çıkış: zoom-out, büyücü asasını savurur, altın toz bulutu atasözünü merkeze büyütür,
- *    "Hemen başlayalım" çıkar. 2. çıkış: sahnenin sonrasına geçilir.
- * Vizyon ekrandayken Header'daki sayfa linkleri ve diğer Hakkımda sekmeleri de 1. çıkış sayılır:
- * ilk tık yakalanır, hedef hatırlanır ve ipucunda yazar; 2. çıkış doğrudan o hedefe götürür.
- * Dil değiştirici ve sahnedeki "Hemen başlayalım" asla yakalanmaz.
- * Reduced-motion: sabit son kare, adımlar kesmeyle, toz bulutu yok.
+ * 4) Çıkış eşiği (CAST_AT): büyü kendiliğinden bir kez ateşlenir (ref korumalı): zoom-out, büyücü asasını
+ *    savurur, altın toz bulutu atasözünü merkeze büyütür, "Benimle İletişime Geç" + "kaydırın ↓" çıkar.
+ *    Kaydırma sürdükçe sticky sahne biter ve sayfa doğal akışla Neden Ben?'e geçer.
+ * "Çık" butonu / ESC büyüyü elle başlatır; büyüden sonra ESC sahnenin sonrasına kaydırır.
+ * Reduced-motion: sabit son kare, adımlar kesmeyle, toz bulutu yok; çağrı sahnenin altında durur.
  */
 export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
   const reduce = useReducedMotion() ?? false;
-  const router = useRouter();
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const asaRef = useRef<HTMLDivElement>(null);
   const smallQuoteRef = useRef<HTMLQuoteElement>(null);
   const readRef = useRef<HTMLDivElement>(null);
-  const ctaRef = useRef<HTMLAnchorElement>(null);
   const afterRef = useRef<HTMLDivElement>(null);
   const spellRef = useRef<MagicSpellHandle>(null);
 
@@ -108,9 +108,8 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
   const [fx, setFx] = useState<Fx | null>(null);
   const [onScreen, setOnScreen] = useState(false);
   const [inView, setInView] = useState(false);
-  /** Yakalanan gezinme hedefi: 2. çıkışta tıklanır (bağlantı DOM'dan düştüyse href'e gidilir). */
-  const pendingRef = useRef<{ el: HTMLElement; href: string | null } | null>(null);
-  const [pending, setPending] = useState<string | null>(null);
+  /** Bu geçişte büyü ateşlendi mi: eşik çevresinde gidip gelmek tekrar ateşlemez. Sahne sıfırlanınca açılır. */
+  const firedRef = useRef(false);
   const active = reduce || onScreen;
   const cast = phase === "cast";
 
@@ -120,19 +119,28 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
   }, []);
 
   const resetScene = useCallback(() => {
-    pendingRef.current = null;
-    setPending(null);
+    firedRef.current = false;
     if (phaseRef.current === "reading") return;
     setPhase("reading");
     setStep(0);
     setFx(null);
   }, [setPhase]);
 
+  /** Çıkış büyüsü: geçiş başına tek sefer (firedRef). Eşik, "Çık" butonu ya da ESC tetikler. */
+  const castSpell = useCallback(() => {
+    if (firedRef.current || phaseRef.current !== "reading") return;
+    firedRef.current = true;
+    setPhase("cast");
+    setStep(1);
+  }, [setPhase]);
+
   /* ---------- Scroll → kamera ---------- */
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.6, restDelta: 0.0005 });
   const still = useMotionValue(1);
-  const p = reduce ? still : smooth;
+  /** Okuma evresi ilerlemesi (0–1): sahnenin ilk READ_END kısmı; sonrası çıkış evresinde 1'de kalır. */
+  const reading = useTransform(smooth, (v) => Math.min(1, v / READ_END));
+  const p = reduce ? still : reading;
 
   const zoomMax = useMotionValue(2.4);
   const exitZoom = useMotionValue(1);
@@ -159,9 +167,12 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
   const curtainHintOpacity = useTransform(p, [0.28, 0.33, 0.5, 0.56], [0, 1, 1, 0]);
   const slateOpacity = useTransform(p, [0.6, 0.7], [1, 0]);
 
-  useMotionValueEvent(p, "change", (v) => {
-    setOnScreen(v >= 0.74);
-    if (v < 0.6) resetScene();
+  useMotionValueEvent(smooth, "change", (v) => {
+    if (reduce) return;
+    const r = v / READ_END;
+    setOnScreen(r >= 0.74);
+    if (r < 0.6) resetScene();
+    else if (v >= CAST_AT) castSpell();
   });
 
   /* Ekran ölçüsüne göre zoom-in katsayısı: ekran sahneyi tamamen kaplasın. */
@@ -249,19 +260,8 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
     };
   }, [step, fx, reduce]);
 
-  useEffect(() => {
-    if (step === 4) ctaRef.current?.focus({ preventScroll: true });
-  }, [step]);
-
   /* Çıkışlar */
   const leave = useCallback(() => {
-    const target = pendingRef.current;
-    if (target) {
-      pendingRef.current = null;
-      if (target.el.isConnected) target.el.click();
-      else if (target.href) router.push(target.href);
-      return;
-    }
     const section = sectionRef.current;
     const stage = stageRef.current;
     if (!section || !stage) return;
@@ -269,16 +269,12 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
     const top = window.scrollY + section.getBoundingClientRect().bottom - stuckTop;
     window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
     afterRef.current?.focus({ preventScroll: true });
-  }, [reduce, router]);
+  }, [reduce]);
 
   const requestExit = useCallback(() => {
-    if (phaseRef.current === "reading") {
-      setPhase("cast");
-      setStep(1);
-    } else {
-      leave();
-    }
-  }, [leave, setPhase]);
+    if (phaseRef.current === "reading") castSpell();
+    else leave();
+  }, [leave, castSpell]);
 
   useEffect(() => {
     if (!active || !inView) return;
@@ -290,24 +286,6 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [active, inView, requestExit]);
-
-  /* Vizyon okunurken üst menü / sekme tıklamasını 1. çıkışa çevir (window capture: React'tan önce). */
-  useEffect(() => {
-    if (!active || !inView || cast) return;
-    const onClick = (event: MouseEvent) => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const el = (event.target as Element | null)?.closest<HTMLElement>(`[${NAV_TARGET_ATTR}]`);
-      if (!el || el.getAttribute("aria-selected") === "true" || el.getAttribute("aria-current") === "page") return;
-      event.preventDefault();
-      event.stopPropagation();
-      pendingRef.current = { el, href: el.getAttribute("href") };
-      setPending(el.getAttribute(NAV_TARGET_ATTR) || el.textContent?.trim() || "");
-      window.dispatchEvent(new Event(NAV_CAUGHT_EVENT));
-      requestExit();
-    };
-    window.addEventListener("click", onClick, true);
-    return () => window.removeEventListener("click", onClick, true);
-  }, [active, inView, cast, requestExit]);
 
   /* VİZYONUM: sahneyi baştan oynatarak ekran içine kaydırır ve okumaya odaklar. */
   const focusVision = () => {
@@ -322,8 +300,6 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
     readRef.current?.focus({ preventScroll: true });
   };
 
-  const hintText = pending ? labels.exitHintTarget.replace("{target}", pending) : labels.exitHint;
-  const hint = hintText.split(/(ESC)/);
 
   return (
     <>
@@ -342,7 +318,7 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
         </button>
       </div>
 
-      <section ref={sectionRef} aria-label={labels.sceneLabel} className={reduce ? "relative" : "relative h-[320vh]"}>
+      <section ref={sectionRef} aria-label={labels.sceneLabel} className={reduce ? "relative" : "relative h-[440vh]"}>
         <div
           ref={stageRef}
           className={`${
@@ -469,9 +445,9 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
             </div>
           </motion.div>
 
-          {/* BÜYÜ: toz bulutu (MagicSpellCanvas), büyüyen atasözü ve "Hemen başlayalım". Her tık = ikinci çıkış. */}
+          {/* BÜYÜ: toz bulutu (MagicSpellCanvas), büyüyen atasözü, "Benimle İletişime Geç" ve kaydırma ipucu. */}
           {cast && (
-            <div className="absolute inset-0 z-30 cursor-pointer" onClick={leave}>
+            <div className="absolute inset-0 z-30">
               <motion.div
                 aria-hidden="true"
                 className="absolute inset-0 bg-velvet"
@@ -490,28 +466,16 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
                     transition={{ duration: reduce ? 0.2 : 0.6, ease: ease.credit }}
                   >
                     <Link
-                      ref={ctaRef}
                       href={contactHref}
-                      onClick={(event) => event.stopPropagation()}
                       className="group type-label inline-flex min-h-11 items-center gap-3 border border-brass/70 bg-bordo px-7 py-[18px] text-cream transition-colors duration-(--dur-fast) hover:bg-bordo-deep"
                     >
-                      {labels.startNow}
+                      {labels.cta}
                       <ArrowRight
                         aria-hidden="true"
                         className="size-4 transition-transform duration-(--dur-fast) group-hover:translate-x-1 motion-reduce:transition-none"
                       />
                     </Link>
-                    <p className="type-timecode text-cream-muted">
-                      {hint.map((part, index) =>
-                        part === "ESC" ? (
-                          <kbd key={index} className="border border-seam px-1.5 py-0.5 font-mono text-cream">
-                            ESC
-                          </kbd>
-                        ) : (
-                          part
-                        ),
-                      )}
-                    </p>
+                    <ScrollCue text={labels.scrollHint} />
                   </motion.div>
                 )}
               </div>
@@ -519,12 +483,24 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
           )}
 
           <p aria-live="polite" className="sr-only">
-            {cast && step >= 4 ? `${labels.quote} ${labels.startNow}. ${hintText}` : ""}
+            {cast && step >= 4 ? `${labels.quote} ${labels.cta}.` : ""}
           </p>
         </div>
       </section>
 
       <div ref={afterRef} tabIndex={-1} className="frame py-16 -outline-offset-4 xl:py-24">
+        {reduce && (
+          <div className="mb-12 flex flex-col items-start gap-5">
+            <Link
+              href={contactHref}
+              className="type-label inline-flex min-h-11 items-center gap-3 border border-brass/70 bg-bordo px-7 py-[18px] text-cream transition-colors duration-(--dur-fast) hover:bg-bordo-deep"
+            >
+              {labels.cta}
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+            <ScrollCue text={labels.scrollHint} className="justify-start" />
+          </div>
+        )}
         {outro}
       </div>
     </>

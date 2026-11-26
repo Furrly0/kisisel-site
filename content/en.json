@@ -119,7 +119,14 @@
       "alt": "Portrait photo of Furkan Altay",
       "label": "Frame 01 · Portrait · 4:5"
     },
-    "tabs": { "whoAmI": "Who I Am", "vision": "My Vision", "whyMe": "Why Me?", "interests": "My Interests", "skills": "My Skills", "schedule": "Course Schedule" },
+    "tabs": {
+      "whoAmI": "Who I Am",
+      "vision": "My Vision",
+      "whyMe": "Why Me?",
+      "interests": "My Interests",
+      "skills": "My Skills",
+      "schedule": "Course Schedule"
+    },
     "tabsLabel": "About sections",
     "whoAmI": {
       "title": "Who I Am",
@@ -129,11 +136,26 @@
     "resume": {
       "title": "Résumé",
       "items": [
-        { "label": "Full Name", "value": "Furkan Altay" },
-        { "label": "Student No", "value": "20261129006" },
-        { "label": "University / School", "value": "Akdeniz University, Vocational School of Technical Sciences (TBMYO)" },
-        { "label": "Programme / Year", "value": "Computer Programming, 1st Year" },
-        { "label": "Focus Areas", "value": "AI-assisted development, modern web design, visual production and digital marketing automation" }
+        {
+          "label": "Full Name",
+          "value": "Furkan Altay"
+        },
+        {
+          "label": "Student No",
+          "value": "20261129006"
+        },
+        {
+          "label": "University / School",
+          "value": "Akdeniz University, Vocational School of Technical Sciences (TBMYO)"
+        },
+        {
+          "label": "Programme / Year",
+          "value": "Computer Programming, 1st Year"
+        },
+        {
+          "label": "Focus Areas",
+          "value": "AI-assisted development, modern web design, visual production and digital marketing automation"
+        }
       ]
     },
     "vision": {
@@ -145,16 +167,15 @@
       "sceneSlate": "Scene — Vision",
       "lead": "Behind the curtain lies my goal: bringing AI into people's daily and professional lives.",
       "exit": "Exit",
-      "startNow": "Let's start now",
       "quoteSource": "Chinese proverb",
       "seatHint": "Scroll — take your seat",
       "curtainHint": "Curtain opening",
       "wizardReadingAlt": "Illustration of a wise, white-bearded wizard with glasses reading a glowing book",
       "wizardCastingAlt": "Illustration of the wise wizard, now serious, casting a golden spell swirl from his wand",
-      "exitHint": "Click again to exit / ESC",
-      "exitHintTarget": "Next stop: {target} · click again to go / ESC",
       "invite": "Take your seat; when the curtain opens, let's watch my vision together.",
-      "sceneLabel": "Vision scene: cinema auditorium"
+      "sceneLabel": "Vision scene: cinema auditorium",
+      "cta": "Get in Touch",
+      "scrollHint": "Scroll to continue ↓"
     },
     "whyMe": {
       "title": "Why Me?",
@@ -211,23 +232,26 @@
         }
       },
       "flight": {
-        "title": "While your competitors walk, wouldn't you rather fly?",
-        "sceneLabel": "Flight scene: the wizard and Şahgaga",
+        "title": "While competitors walk, wouldn't you rather fly?",
+        "sceneLabel": "Flight scene: the wizard and Skybeak",
         "slate": "Scene — Flight",
-        "petHint": "Click Şahgaga to pet it",
-        "petButton": "Pet Şahgaga",
-        "flyHint": "Move your cursor and Şahgaga glides after it",
-        "flyHintTouch": "Tap a spot and Şahgaga glides there",
+        "petHint": "Click to pet",
+        "petButton": "Pet Skybeak",
+        "flyHint": "Move your cursor and Skybeak glides after it",
+        "flyHintTouch": "Tap a spot and Skybeak glides there",
         "keysHint": "Arrow keys steer it too",
-        "petted": "Şahgaga is happy! The wizard climbs on its back.",
+        "petted": "Skybeak is happy! The wizard climbs on its back.",
         "flying": "Flight started.",
-        "landed": "Şahgaga has landed.",
+        "landed": "Skybeak has landed.",
         "land": "Land",
         "startNow": "Let's start now",
         "wizardAlt": "Illustration of a chibi wizard waiting calmly with his wand",
-        "idleAlt": "Illustration of a cute Şahgaga waiting calmly with its wings slightly open",
-        "happyAlt": "Şahgaga smiling happily with closed eyes, small hearts above its head",
-        "flyAlt": "Şahgaga gliding with a laughing wizard raising his wand on its back"
+        "idleAlt": "Illustration of a cute Skybeak waiting calmly with its wings slightly open",
+        "happyAlt": "Skybeak smiling happily with closed eyes, small hearts above its head",
+        "flyAlt": "Skybeak gliding with a laughing wizard raising his wand on its back",
+        "call": "Pet Skybeak to fly",
+        "exitHint": "Scroll to exit animation ↓",
+        "titleHint": "Scroll"
       }
     },
     "interests": {
@@ -245,12 +269,30 @@
       "title": "My Skills",
       "note": "Percentages are my own self-assessment.",
       "items": [
-        { "name": "AI Tools & Prompt Engineering", "percent": 90 },
-        { "name": "Web Design (HTML / CSS / Next.js)", "percent": 80 },
-        { "name": "Adobe Photoshop & Graphic Editing", "percent": 80 },
-        { "name": "Meta Ads & Digital Marketing", "percent": 75 },
-        { "name": "Programming Fundamentals & Algorithms", "percent": 70 },
-        { "name": "Database Fundamentals (SQL)", "percent": 65 }
+        {
+          "name": "AI Tools & Prompt Engineering",
+          "percent": 90
+        },
+        {
+          "name": "Web Design (HTML / CSS / Next.js)",
+          "percent": 80
+        },
+        {
+          "name": "Adobe Photoshop & Graphic Editing",
+          "percent": 80
+        },
+        {
+          "name": "Meta Ads & Digital Marketing",
+          "percent": 75
+        },
+        {
+          "name": "Programming Fundamentals & Algorithms",
+          "percent": 70
+        },
+        {
+          "name": "Database Fundamentals (SQL)",
+          "percent": 65
+        }
       ]
     },
     "abbreviations": {
@@ -419,21 +461,126 @@
         "instructor": "Instructor"
       },
       "rows": [
-        { "day": "Monday", "time": "13:30–15:20", "code": "MBIL 101", "course": "Programming Fundamentals", "room": "303", "instructor": "Lecturer Hasan Özalp" },
-        { "day": "Monday", "time": "15:30–17:20", "code": "MBIL 101", "course": "Programming Fundamentals (Lab)", "room": "Lab L23", "instructor": "Lecturer Hasan Özalp" },
-        { "day": "Tuesday", "time": "08:30–10:20", "code": "TDB 101", "course": "Turkish Language I", "room": "Virtual Classroom TDB 18", "instructor": "Lecturer Talha Tunç" },
-        { "day": "Tuesday", "time": "13:30–15:20", "code": "ATA 101", "course": "Atatürk's Principles and History of the Turkish Revolution I", "room": "Distance Learning", "instructor": "Lecturer Dr. Koray Ergün" },
-        { "day": "Tuesday", "time": "15:30–17:20", "code": "YBD 121", "course": "English I", "room": "Distance Learning", "instructor": "Lecturer Bengü Şahin Kimyon" },
-        { "day": "Wednesday", "time": "08:30–10:20", "code": "MYO 123", "course": "Physics I", "room": "Z05", "instructor": "Lecturer Dr. Reyhan Özaydın Özkara" },
-        { "day": "Wednesday", "time": "10:30–12:20", "code": "MYO 131", "course": "Basic Mathematics", "room": "Z03", "instructor": "Prof. Dr. Harun Barış Çolakoğlu" },
-        { "day": "Wednesday", "time": "13:30–15:20", "code": "MBIL 103", "course": "Database I", "room": "303", "instructor": "Lecturer Hasan Özalp" },
-        { "day": "Wednesday", "time": "15:30–17:20", "code": "MBIL 103", "course": "Database I (Lab)", "room": "Lab L23", "instructor": "Lecturer Hasan Özalp" },
-        { "day": "Thursday", "time": "08:30–10:20", "code": "MBIL 105", "course": "Graphic Animation I (Lab)", "room": "Lab L23", "instructor": "Lecturer Dr. Erokan Canbazoğlu" },
-        { "day": "Thursday", "time": "10:30–12:20", "code": "MBIL 105", "course": "Graphic Animation I", "room": "303", "instructor": "Lecturer Dr. Erokan Canbazoğlu" },
-        { "day": "Thursday", "time": "13:30–14:20", "code": "MBIL 113", "course": "Fundamentals of Web Design", "room": "303", "instructor": "Lecturer Dr. Erokan Canbazoğlu" },
-        { "day": "Thursday", "time": "14:30–15:20", "code": "MBIL 113", "course": "Fundamentals of Web Design (Lab)", "room": "Lab L23", "instructor": "Lecturer Dr. Erokan Canbazoğlu" },
-        { "day": "Friday", "time": "13:30–14:20", "code": "MBIL 111", "course": "Office Software", "room": "303", "instructor": "Lecturer Hasan Özalp" },
-        { "day": "Friday", "time": "14:30–15:20", "code": "MBIL 111", "course": "Office Software (Lab)", "room": "Lab L23", "instructor": "Lecturer Hasan Özalp" }
+        {
+          "day": "Monday",
+          "time": "13:30–15:20",
+          "code": "MBIL 101",
+          "course": "Programming Fundamentals",
+          "room": "303",
+          "instructor": "Lecturer Hasan Özalp"
+        },
+        {
+          "day": "Monday",
+          "time": "15:30–17:20",
+          "code": "MBIL 101",
+          "course": "Programming Fundamentals (Lab)",
+          "room": "Lab L23",
+          "instructor": "Lecturer Hasan Özalp"
+        },
+        {
+          "day": "Tuesday",
+          "time": "08:30–10:20",
+          "code": "TDB 101",
+          "course": "Turkish Language I",
+          "room": "Virtual Classroom TDB 18",
+          "instructor": "Lecturer Talha Tunç"
+        },
+        {
+          "day": "Tuesday",
+          "time": "13:30–15:20",
+          "code": "ATA 101",
+          "course": "Atatürk's Principles and History of the Turkish Revolution I",
+          "room": "Distance Learning",
+          "instructor": "Lecturer Dr. Koray Ergün"
+        },
+        {
+          "day": "Tuesday",
+          "time": "15:30–17:20",
+          "code": "YBD 121",
+          "course": "English I",
+          "room": "Distance Learning",
+          "instructor": "Lecturer Bengü Şahin Kimyon"
+        },
+        {
+          "day": "Wednesday",
+          "time": "08:30–10:20",
+          "code": "MYO 123",
+          "course": "Physics I",
+          "room": "Z05",
+          "instructor": "Lecturer Dr. Reyhan Özaydın Özkara"
+        },
+        {
+          "day": "Wednesday",
+          "time": "10:30–12:20",
+          "code": "MYO 131",
+          "course": "Basic Mathematics",
+          "room": "Z03",
+          "instructor": "Prof. Dr. Harun Barış Çolakoğlu"
+        },
+        {
+          "day": "Wednesday",
+          "time": "13:30–15:20",
+          "code": "MBIL 103",
+          "course": "Database I",
+          "room": "303",
+          "instructor": "Lecturer Hasan Özalp"
+        },
+        {
+          "day": "Wednesday",
+          "time": "15:30–17:20",
+          "code": "MBIL 103",
+          "course": "Database I (Lab)",
+          "room": "Lab L23",
+          "instructor": "Lecturer Hasan Özalp"
+        },
+        {
+          "day": "Thursday",
+          "time": "08:30–10:20",
+          "code": "MBIL 105",
+          "course": "Graphic Animation I (Lab)",
+          "room": "Lab L23",
+          "instructor": "Lecturer Dr. Erokan Canbazoğlu"
+        },
+        {
+          "day": "Thursday",
+          "time": "10:30–12:20",
+          "code": "MBIL 105",
+          "course": "Graphic Animation I",
+          "room": "303",
+          "instructor": "Lecturer Dr. Erokan Canbazoğlu"
+        },
+        {
+          "day": "Thursday",
+          "time": "13:30–14:20",
+          "code": "MBIL 113",
+          "course": "Fundamentals of Web Design",
+          "room": "303",
+          "instructor": "Lecturer Dr. Erokan Canbazoğlu"
+        },
+        {
+          "day": "Thursday",
+          "time": "14:30–15:20",
+          "code": "MBIL 113",
+          "course": "Fundamentals of Web Design (Lab)",
+          "room": "Lab L23",
+          "instructor": "Lecturer Dr. Erokan Canbazoğlu"
+        },
+        {
+          "day": "Friday",
+          "time": "13:30–14:20",
+          "code": "MBIL 111",
+          "course": "Office Software",
+          "room": "303",
+          "instructor": "Lecturer Hasan Özalp"
+        },
+        {
+          "day": "Friday",
+          "time": "14:30–15:20",
+          "code": "MBIL 111",
+          "course": "Office Software (Lab)",
+          "room": "Lab L23",
+          "instructor": "Lecturer Hasan Özalp"
+        }
       ]
     }
   },
@@ -461,10 +608,15 @@
       "stepsLabel": "{title} stages",
       "stepGo": "{title}: go to {step}",
       "stepShown": "{title}: showing {step}",
-      "steps2": ["Before", "After"],
-      "steps3": ["Intro", "Development", "Result"],
-      "slotPhases2": ["Sketch", "Final"],
-      "slotPhases3": ["Sketch", "Midway", "Final"],
+      "slotPhases2": [
+        "Sketch",
+        "Final"
+      ],
+      "slotPhases3": [
+        "Sketch",
+        "Midway",
+        "Final"
+      ],
       "inspect": "Enlarge / Inspect",
       "close": "Close",
       "sketch": "Sketch",
@@ -485,10 +637,20 @@
         "title": "History Brush",
         "description": "Photo restoration and selective effects using the Photoshop History Brush technique.",
         "status": "completed",
-        "stages": 2,
+        "stepCount": 2,
+        "stepLabels": [
+          "Before",
+          "After"
+        ],
         "images": [
-          { "src": "/images/projeler/proje1-oncesi.webp", "alt": "History Brush project: the photo before editing" },
-          { "src": "/images/projeler/proje1-sonrasi.webp", "alt": "History Brush project: the photo after restoration and selective effects" }
+          {
+            "src": "/images/projeler/proje1-oncesi.webp",
+            "alt": "History Brush project: the photo before editing"
+          },
+          {
+            "src": "/images/projeler/proje1-sonrasi.webp",
+            "alt": "History Brush project: the photo after restoration and selective effects"
+          }
         ]
       },
       {
@@ -496,9 +658,16 @@
         "title": "Product Promotion",
         "description": "Visual composition, lighting and typography design built around a commercial product.",
         "status": "completed",
-        "stages": 3,
+        "stepCount": 2,
+        "stepLabels": [
+          "Before",
+          "After"
+        ],
         "images": [
-          { "src": "/images/projeler/proje2.webp", "alt": "Product promotion project: commercial product composition" }
+          {
+            "src": "/images/projeler/proje2.webp",
+            "alt": "Product promotion project: commercial product composition"
+          }
         ]
       },
       {
@@ -506,9 +675,16 @@
         "title": "Charcoal Colorization",
         "description": "Digital colorization of a black-and-white charcoal drawing with Photoshop layers and blend modes.",
         "status": "completed",
-        "stages": 3,
+        "stepCount": 2,
+        "stepLabels": [
+          "Before",
+          "After"
+        ],
         "images": [
-          { "src": "/images/projeler/proje3.webp", "alt": "Digitally colorized charcoal drawing" }
+          {
+            "src": "/images/projeler/proje3.webp",
+            "alt": "Digitally colorized charcoal drawing"
+          }
         ]
       },
       {
@@ -516,23 +692,52 @@
         "title": "Smart Object",
         "description": "Non-destructive editing and mockup work with smart objects.",
         "status": "inProgress",
-        "stages": 2,
-        "images": [{ "src": "/images/projeler/proje4.webp", "alt": "Smart Object project: a mockup built with smart objects" }]      },
+        "stepCount": 3,
+        "stepLabels": [
+          "Before",
+          "Design 1",
+          "Design 2"
+        ],
+        "images": [
+          {
+            "src": "/images/projeler/proje4.webp",
+            "alt": "Smart Object project: a mockup built with smart objects"
+          }
+        ]
+      },
       {
         "id": "image-stack",
         "title": "Image Stack",
         "description": "Noise reduction and motion effects using multiple photo layers.",
         "status": "inProgress",
-        "stages": 3,
-        "images": [{ "src": "/images/projeler/proje5.webp", "alt": "Image Stack project: noise reduction / motion effect from multiple layers" }]      },
+        "stepCount": 2,
+        "stepLabels": [
+          "Before",
+          "After"
+        ],
+        "images": [
+          {
+            "src": "/images/projeler/proje5.webp",
+            "alt": "Image Stack project: noise reduction / motion effect from multiple layers"
+          }
+        ]
+      },
       {
         "id": "web-arayuzu",
         "title": "Web Interface Design",
         "description": "A concept user interface (UI) design for a modern website.",
         "status": "completed",
-        "stages": 2,
+        "stepCount": 3,
+        "stepLabels": [
+          "Start",
+          "Progress",
+          "Final"
+        ],
         "images": [
-          { "src": "/images/projeler/proje6.webp", "alt": "Concept interface design for a modern website" }
+          {
+            "src": "/images/projeler/proje6.webp",
+            "alt": "Concept interface design for a modern website"
+          }
         ]
       }
     ]
@@ -704,10 +909,34 @@
     "lightboxLabel": "Screening",
     "hint": "← → to browse · ESC to exit",
     "items": [
-      { "id": "foto-1", "src": "/images/galeri/foto-1.webp", "alt": "A photo of Furkan Altay", "caption": "Frame 1.", "optional": false },
-      { "id": "antalya", "src": "/images/galeri/antalya.webp", "alt": "A view of Antalya", "caption": "Antalya.", "optional": false },
-      { "id": "calisma-ekrani", "src": "/images/galeri/calisma-ekrani.webp", "alt": "A VS Code and Claude Code working screen", "caption": "Working screen.", "optional": true },
-      { "id": "tasarim-sureci", "src": "/images/galeri/tasarim-sureci.webp", "alt": "Screenshot from a Photoshop project in progress", "caption": "Design process.", "optional": true }
+      {
+        "id": "foto-1",
+        "src": "/images/galeri/foto-1.webp",
+        "alt": "A photo of Furkan Altay",
+        "caption": "Frame 1.",
+        "optional": false
+      },
+      {
+        "id": "antalya",
+        "src": "/images/galeri/antalya.webp",
+        "alt": "A view of Antalya",
+        "caption": "Antalya.",
+        "optional": false
+      },
+      {
+        "id": "calisma-ekrani",
+        "src": "/images/galeri/calisma-ekrani.webp",
+        "alt": "A VS Code and Claude Code working screen",
+        "caption": "Working screen.",
+        "optional": true
+      },
+      {
+        "id": "tasarim-sureci",
+        "src": "/images/galeri/tasarim-sureci.webp",
+        "alt": "Screenshot from a Photoshop project in progress",
+        "caption": "Design process.",
+        "optional": true
+      }
     ]
   },
   "contact": {

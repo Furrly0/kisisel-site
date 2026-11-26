@@ -67,7 +67,7 @@ export function HomeProjects({ items, layout, labels }: Props) {
     );
     setCards(cardsRef.current);
     const project = items[index];
-    setAnnounce(fill(labels.stepShown, { title: project.title, step: stepName(labels, project.steps.length, to) }));
+    setAnnounce(fill(labels.stepShown, { title: project.title, step: stepName(project.steps, to) }));
   };
 
   /** target yoksa döngüsel sonraki aşama; asa eldeyse önce büyü uçar, çarpmada aşama değişir. */
@@ -125,9 +125,8 @@ export function HomeProjects({ items, layout, labels }: Props) {
                 <StepDots
                   className="mt-2"
                   title={project.title}
-                  total={project.steps.length}
+                  steps={project.steps}
                   step={state.step}
-                  names={labels}
                   labels={labels}
                   onSelect={(target) => void select(index, target)}
                 />

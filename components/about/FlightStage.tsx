@@ -5,6 +5,7 @@ import { ArrowRight, PlaneLanding } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ScrollCue } from "@/components/about/ScrollCue";
 import { ease } from "@/lib/motion";
 
 export type FlightLabels = {
@@ -21,6 +22,10 @@ export type FlightLabels = {
   landed: string;
   land: string;
   startNow: string;
+  /** Sahnenin net çağrısı: "Uçmak için Şahgaga'yı sev". */
+  call: string;
+  /** Sahne altı yönlendirme: "Animasyondan çıkmak için kaydırın ↓". */
+  exitHint: string;
   wizardAlt: string;
   idleAlt: string;
   happyAlt: string;
@@ -72,6 +77,8 @@ const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min)
  * 1) Bekleme: büyücü solda, Şahgaga sakin nefes alır. 2) Sevme (~1.3 sn): büyücü yanına yürür,
  * Şahgaga mutlu karesiyle zıplar, kalpler yükselir. 3) Uçuş: imlece (dokunmatikte dokunulan noktaya)
  * yumuşak hız sınırlı süzülme; tek RAF döngüsü yalnızca transform yazar, arkada altın toz izi.
+ * Ebeveyninin yüksekliğini doldurur (Neden Ben? sticky sahnesi); altta kontroller + kaydırma ipucu.
+ * Sıfırlamak için ebeveyn `key` değiştirir (sahneden çıkınca uçuş temizce biter).
  * Reduced-motion: kesme geçişler, uçuş noktaya anında konar, iz ve salınım yok.
  */
 export function FlightStage({ labels, contactHref }: { labels: FlightLabels; contactHref: string }) {
@@ -320,7 +327,7 @@ export function FlightStage({ labels, contactHref }: { labels: FlightLabels; con
   const hint = phase === "idle" ? null : phase === "fly" ? (touch ? labels.flyHintTouch : labels.flyHint) : null;
 
   return (
-    <div>
+    <div className="flex h-full flex-col">
       <div
         ref={stageRef}
         role="group"
@@ -332,7 +339,7 @@ export function FlightStage({ labels, contactHref }: { labels: FlightLabels; con
           if (event.pointerType !== "touch") aimClient(event);
         }}
         onPointerDown={aimClient}
-        className={`relative h-[clamp(22rem,64vw,34rem)] touch-pan-y overflow-hidden border border-brass/45 bg-velvet -outline-offset-4 select-none ${
+        className={`relative min-h-0 flex-1 touch-pan-y overflow-hidden bg-velvet -outline-offset-4 select-none ${
           phase === "fly" ? "cursor-crosshair" : ""
         }`}
       >
@@ -368,6 +375,16 @@ export function FlightStage({ labels, contactHref }: { labels: FlightLabels; con
             </motion.p>
           )}
         </AnimatePresence>
+
+        {/* Net çağrı: bekleme ve sevme sırasında sahnenin tepesinde */}
+        <motion.p
+          className="pointer-events-none absolute inset-x-0 top-12 z-30 px-4 text-center font-display text-[clamp(1.75rem,5vw,4rem)] leading-[0.98] font-bold tracking-[-0.01em] text-cream uppercase [font-stretch:87.5%] md:top-16"
+          initial={false}
+          animate={{ opacity: airborne ? 0 : 1, y: airborne && !reduce ? -12 : 0 }}
+          transition={{ duration: reduce ? 0.15 : 0.45, ease: ease.credit }}
+        >
+          {labels.call}
+        </motion.p>
 
         <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 size-full" />
 
@@ -495,19 +512,20 @@ export function FlightStage({ labels, contactHref }: { labels: FlightLabels; con
         </p>
       </div>
 
-      <div className="mt-6 flex flex-col items-start gap-4">
+      <div className="frame flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-seam py-3 md:py-4">
+        <div className="flex flex-wrap gap-3">
         <button
           type="button"
           onClick={land}
           disabled={phase !== "fly"}
-          className="type-label inline-flex min-h-11 items-center gap-3 border border-seam px-6 text-cream transition-colors duration-(--dur-fast) hover:border-brass disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-seam"
+          className="type-label inline-flex min-h-11 items-center gap-3 border border-seam px-5 text-cream transition-colors duration-(--dur-fast) hover:border-brass disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-seam"
         >
           <PlaneLanding aria-hidden="true" className="size-4 text-brass" />
           {labels.land}
         </button>
         <Link
           href={contactHref}
-          className="group type-label inline-flex min-h-11 items-center gap-3 border border-brass/70 bg-bordo px-7 py-[18px] text-cream transition-colors duration-(--dur-fast) hover:bg-bordo-deep"
+          className="group type-label inline-flex min-h-11 items-center gap-3 border border-brass/70 bg-bordo px-5 text-cream transition-colors duration-(--dur-fast) hover:bg-bordo-deep"
         >
           {labels.startNow}
           <ArrowRight
@@ -515,6 +533,8 @@ export function FlightStage({ labels, contactHref }: { labels: FlightLabels; con
             className="size-4 transition-transform duration-(--dur-fast) group-hover:translate-x-1 motion-reduce:transition-none"
           />
         </Link>
+        </div>
+        <ScrollCue text={labels.exitHint} />
       </div>
     </div>
   );
