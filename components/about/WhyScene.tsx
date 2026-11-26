@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { FlightStage, type FlightLabels } from "@/components/about/FlightStage";
 import { ScrollCue } from "@/components/about/ScrollCue";
 import { ease } from "@/lib/motion";
+import { useSceneHold } from "@/lib/use-scene-hold";
 
 type Props = {
   title: string;
@@ -19,11 +20,15 @@ type Props = {
 const FLIGHT_AT = 0.3;
 /** Yukarı dönüp bu eşiğin altına inilince uçuş sıfırlanır. */
 const RESET_BELOW = 0.24;
+/** Okuma kapıları: başlık ekrana oturunca ve Şahgaga sahnesi tam görününce 3 sn bekleme. */
+const TITLE_HOLD_AT = 0.02;
+const FLIGHT_HOLD_AT = 0.42;
 
 const stageBox = "h-[calc(100svh-var(--header-h)-var(--tabbar-h))]";
 
 /**
- * Hakkımda › Neden Ben? sinematik sahnesi (sticky, ~300vh). Kaydırma asla kilitlenmez.
+ * Hakkımda › Neden Ben? sinematik sahnesi (sticky, ~300vh). Başlık ve Şahgaga sahnesi aşağı geçişte
+ * birer kez 3 sn okuma beklemesi alır (useSceneHold); yukarı kaydırma ve bölüm çubuğu her zaman serbest.
  * 1. evre: ekranı kaplayan başlık "Rakiplerin yürürken sen uçmak istemez misin?" + kaydırma ipucu.
  * 2. evre: başlık zarifçe büyüyüp çekilir, Şahgaga sahnesi (FlightStage) ekranı doldurur.
  * Sahneden çıkınca (aşağı ya da yukarı) uçuş `key` ile temizce sıfırlanır.
@@ -42,6 +47,9 @@ export function WhyScene({ title, titleId, titleHint, labels, contactHref }: Pro
     armed.current = false;
     setTake((n) => n + 1);
   }, []);
+
+  const titleHold = useSceneHold({ sectionRef, at: TITLE_HOLD_AT });
+  const flightHold = useSceneHold({ sectionRef, at: FLIGHT_HOLD_AT });
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   const p = useSpring(scrollYProgress, { stiffness: 160, damping: 32, mass: 0.6, restDelta: 0.0005 });
@@ -90,7 +98,7 @@ export function WhyScene({ title, titleId, titleHint, labels, contactHref }: Pro
       <span className="h-px w-14 bg-brass/70 md:w-24" />
     </span>
   );
-  const flight = <FlightStage key={take} labels={labels} contactHref={contactHref} />;
+  const flight = <FlightStage key={take} labels={labels} contactHref={contactHref} hold={flightHold} />;
 
   if (reduce) {
     return (
@@ -129,7 +137,7 @@ export function WhyScene({ title, titleId, titleHint, labels, contactHref }: Pro
             {heading}
             {rule}
           </motion.div>
-          <ScrollCue text={`${titleHint} ↓`} className="absolute inset-x-0 bottom-6 md:bottom-8" />
+          <ScrollCue text={`${titleHint} ↓`} hold={titleHold} className="absolute inset-x-0 bottom-6 md:bottom-8" />
         </motion.div>
       </div>
     </section>

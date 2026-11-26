@@ -285,6 +285,16 @@
   }
 }
 
+/* Hakkımda › sahne okuma beklemesi: ince pirinç çizgi soldan sağa dolar. */
+@keyframes hold-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Projeler › büyü çarpması: karttan dışa açılan ince pirinç halka. */
 @keyframes wave-ring {
   from {

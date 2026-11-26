@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ease } from "@/lib/motion";
+import { bypassSceneHolds } from "@/lib/scene-hold";
 
 export type SectionLink = { id: string; label: string };
 
@@ -81,6 +82,8 @@ export function SectionNav({ links, label }: { links: SectionLink[]; label: stri
     const el = document.getElementById(links[index].id);
     if (!el) return;
     event.preventDefault();
+    // Programatik geçiş: sahne beklemeleri anında iptal.
+    bypassSceneHolds();
     const top = window.scrollY + el.getBoundingClientRect().top - stickyOffset() + 1;
     window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
     window.history.replaceState(null, "", `#${links[index].id}`);

@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ScrollCue } from "@/components/about/ScrollCue";
 import { ease } from "@/lib/motion";
+import type { HoldState } from "@/lib/use-scene-hold";
 
 export type FlightLabels = {
   title: string;
@@ -81,7 +82,7 @@ const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min)
  * Sıfırlamak için ebeveyn `key` değiştirir (sahneden çıkınca uçuş temizce biter).
  * Reduced-motion: kesme geçişler, uçuş noktaya anında konar, iz ve salınım yok.
  */
-export function FlightStage({ labels, contactHref }: { labels: FlightLabels; contactHref: string }) {
+export function FlightStage({ labels, contactHref, hold }: { labels: FlightLabels; contactHref: string; hold?: HoldState }) {
   const reduce = useReducedMotion() ?? false;
   const reduceRef = useRef(reduce);
   reduceRef.current = reduce;
@@ -534,7 +535,7 @@ export function FlightStage({ labels, contactHref }: { labels: FlightLabels; con
           />
         </Link>
         </div>
-        <ScrollCue text={labels.exitHint} />
+        <ScrollCue text={labels.exitHint} hold={hold} />
       </div>
     </div>
   );

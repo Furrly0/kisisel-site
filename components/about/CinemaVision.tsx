@@ -19,6 +19,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { MagicSpellCanvas, type MagicSpellHandle } from "@/components/motion/MagicSpellCanvas";
 import { ease } from "@/lib/motion";
 import { ScrollCue } from "@/components/about/ScrollCue";
+import { bypassSceneHolds } from "@/lib/scene-hold";
+import { useSceneHold } from "@/lib/use-scene-hold";
 
 export type CinemaLabels = {
   button: string;
@@ -63,6 +65,8 @@ const EXIT_ZOOM = 0.82;
 const READ_END = 0.62;
 /** Bu eşiğe inilince çıkış büyüsü kendiliğinden bir kez ateşlenir. */
 const CAST_AT = 0.7;
+/** Sahne kapısı: hızlı kaydırmada bile kamera burada durur; büyü finali oturunca 3 sn okuma süresi. */
+const HOLD_AT = CAST_AT + 0.01;
 
 const IMG = {
   salon: "/images/ui/salon.webp",
@@ -112,6 +116,7 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
   const firedRef = useRef(false);
   const active = reduce || onScreen;
   const cast = phase === "cast";
+  const hold = useSceneHold({ sectionRef, at: HOLD_AT, ready: cast && step >= 4 });
 
   const setPhase = useCallback((next: Phase) => {
     phaseRef.current = next;
@@ -267,6 +272,7 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
     if (!section || !stage) return;
     const stuckTop = parseFloat(getComputedStyle(stage).top) || 0;
     const top = window.scrollY + section.getBoundingClientRect().bottom - stuckTop;
+    bypassSceneHolds();
     window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
     afterRef.current?.focus({ preventScroll: true });
   }, [reduce]);
@@ -475,7 +481,7 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
                         className="size-4 transition-transform duration-(--dur-fast) group-hover:translate-x-1 motion-reduce:transition-none"
                       />
                     </Link>
-                    <ScrollCue text={labels.scrollHint} />
+                    <ScrollCue text={labels.scrollHint} hold={hold} />
                   </motion.div>
                 )}
               </div>

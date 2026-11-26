@@ -184,27 +184,8 @@ export default async function AboutPage({ params }: LangParams) {
             <p className="max-w-[40ch] text-cream-muted md:text-right">{why.lead}</p>
           </div>
 
-          <WhyScene
-            title={U(why.flight.title)}
-            titleId="baslik-ucus"
-            titleHint={U(why.flight.titleHint)}
-            contactHref={contactHref}
-            labels={{
-              ...why.flight,
-              slate: U(why.flight.slate),
-              petHint: U(why.flight.petHint),
-              flyHint: U(why.flight.flyHint),
-              flyHintTouch: U(why.flight.flyHintTouch),
-              keysHint: U(why.flight.keysHint),
-              land: U(why.flight.land),
-              startNow: U(why.flight.startNow),
-              call: U(why.flight.call),
-              exitHint: U(why.flight.exitHint),
-            }}
-          />
-
-          {/* Doğru Yol Şeması: uçuştan sonra kompakt geçiş bloğu */}
-          <section aria-labelledby="baslik-dogru-yol" className="frame py-20 xl:py-28">
+          {/* 1) Doğru Yol Şeması → 2) tam ekran başlık → 3) Şahgaga uçuşu (WhyScene) */}
+          <section aria-labelledby="baslik-dogru-yol" className="frame pb-20 xl:pb-28">
             <h3 id="baslik-dogru-yol" className="type-heading">
               {why.rails.title}
             </h3>
@@ -225,6 +206,25 @@ export default async function AboutPage({ params }: LangParams) {
               />
             </Reveal>
           </section>
+
+          <WhyScene
+            title={U(why.flight.title)}
+            titleId="baslik-ucus"
+            titleHint={U(why.flight.titleHint)}
+            contactHref={contactHref}
+            labels={{
+              ...why.flight,
+              slate: U(why.flight.slate),
+              petHint: U(why.flight.petHint),
+              flyHint: U(why.flight.flyHint),
+              flyHintTouch: U(why.flight.flyHintTouch),
+              keysHint: U(why.flight.keysHint),
+              land: U(why.flight.land),
+              startNow: U(why.flight.startNow),
+              call: U(why.flight.call),
+              exitHint: U(why.flight.exitHint),
+            }}
+          />
         </>
       ),
     },
