@@ -75,7 +75,7 @@ export default async function HomePage({ params }: LangParams) {
   const frames: StripFrame[] = t.gallery.items
     .map((item) => ({ ...item, exists: publicAssetExists(item.src) }))
     .filter((item) => !item.optional || item.exists)
-    .map(({ id, src, alt, aspect, exists }) => ({ id, alt, ratio: toRatio(aspect), src: exists ? src : null }));
+    .map(({ id, src, title, alt, aspect, exists }) => ({ id, title, alt, ratio: toRatio(aspect), src: exists ? src : null }));
 
   const jsonLd = [
     websiteNode(locale),
@@ -203,10 +203,6 @@ export default async function HomePage({ params }: LangParams) {
               }}
             />
           </Reveal>
-
-          <Reveal className="mt-10 border-t border-seam pt-8 xl:mt-14">
-            <CtaLink href={`${pageHref(locale, "hakkimda")}#neden-ben`}>{upper(home.about.whyCta, locale)}</CtaLink>
-          </Reveal>
         </div>
       </section>
 
@@ -273,7 +269,7 @@ export default async function HomePage({ params }: LangParams) {
         </div>
         <FilmStrip
           frames={frames}
-          frameLabel={upper(home.gallery.frame, locale)}
+          href={pageHref(locale, "galeri")}
           pendingLabel={pending}
         />
       </section>
