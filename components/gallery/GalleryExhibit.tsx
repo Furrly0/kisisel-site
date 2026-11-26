@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { FramePlaceholder } from "@/components/home/FramePlaceholder";
 import { Reveal, Wipe } from "@/components/motion/Reveal";
 import type { GalleryFrame } from "@/lib/assets";
+import { isPortrait, RATIO_CLASS } from "@/lib/frame-ratio";
 import { duration, ease } from "@/lib/motion";
 
 export type GalleryLabels = {
@@ -21,12 +22,15 @@ export type GalleryLabels = {
   hint: string;
 };
 
-/** Sergi duvarı ritmi: portre / yatay / geniş kareler asimetrik kolonlarda, dikey kaydırmalı. */
+/**
+ * Sergi duvarı ritmi: 2 sütunlu dergi düzeni, sağ sütun aşağı kaydırılmış. Yalnızca hücre yerleşimi burada;
+ * çerçeve oranı her karenin gerçek yönünden gelir (content › gallery.items[].aspect).
+ */
 const LAYOUT = [
-  { cell: "md:col-span-5 xl:col-span-6", frame: "aspect-[4/5]", ratio: "4:5" },
-  { cell: "md:col-span-3 md:mt-32 xl:col-span-5 xl:col-start-8 xl:mt-48", frame: "aspect-[3/2]", ratio: "3:2" },
-  { cell: "md:col-span-4 xl:col-span-5 xl:col-start-2 xl:-mt-16", frame: "aspect-[16/10]", ratio: "16:10" },
-  { cell: "md:col-span-4 md:mt-20 xl:col-span-5 xl:col-start-8 xl:mt-24", frame: "aspect-video", ratio: "16:9" },
+  "md:col-span-4 xl:col-span-5",
+  "md:col-span-4 md:mt-24 xl:col-span-5 xl:col-start-8 xl:mt-40",
+  "md:col-span-4 xl:col-span-6 xl:-mt-16",
+  "md:col-span-4 md:mt-24 xl:col-span-4 xl:col-start-8 xl:mt-8",
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -51,13 +55,13 @@ export function GalleryExhibit({ frames, labels }: { frames: GalleryFrame[]; lab
     <>
       <ul aria-label={labels.list} className="grid gap-16 md:grid-cols-8 md:gap-x-6 xl:grid-cols-12 xl:gap-y-20">
         {frames.map((frame, index) => {
-          const layout = LAYOUT[index % LAYOUT.length];
+          const cell = LAYOUT[index % LAYOUT.length];
           return (
-            <li key={frame.id} className={layout.cell}>
+            <li key={frame.id} className={cell}>
               <figure className="group">
                 <Reveal className="type-timecode mb-3 flex items-baseline justify-between text-cream-muted">
                   <span className="text-brass">{code(labels.frame, index)}</span>
-                  <span aria-hidden="true">{layout.ratio}</span>
+                  <span aria-hidden="true">{frame.ratio}</span>
                 </Reveal>
                 <Wipe delay={0.08 * (index % 2)}>
                   <button
@@ -68,7 +72,7 @@ export function GalleryExhibit({ frames, labels }: { frames: GalleryFrame[]; lab
                     aria-haspopup="dialog"
                     aria-label={`${labels.open}: ${code(labels.frame, index)}, ${frame.alt}`}
                     onClick={() => setActive(index)}
-                    className={`relative block w-full cursor-zoom-in overflow-hidden border border-seam bg-velvet p-0 transition-colors duration-(--dur-fast) group-hover:border-brass focus-visible:border-brass ${layout.frame}`}
+                    className={`relative block w-full cursor-zoom-in overflow-hidden border border-seam bg-velvet p-0 transition-colors duration-(--dur-fast) group-hover:border-brass focus-visible:border-brass ${RATIO_CLASS[frame.ratio]}`}
                   >
                     <span className="absolute inset-0 block transition-transform duration-(--dur-scene) ease-credit group-hover:scale-[1.035] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                       {frame.src ? (
@@ -76,8 +80,8 @@ export function GalleryExhibit({ frames, labels }: { frames: GalleryFrame[]; lab
                           src={frame.src}
                           alt={frame.alt}
                           fill
-                          sizes="(min-width: 80rem) 46vw, (min-width: 48rem) 60vw, 100vw"
-                          className="object-cover"
+                          sizes="(min-width: 80rem) 46vw, (min-width: 48rem) 50vw, 100vw"
+                          className={`object-cover ${isPortrait(frame.ratio) ? "object-top" : "object-center"}`}
                         />
                       ) : (
                         <FramePlaceholder alt={frame.alt} label={labels.pending} />

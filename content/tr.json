@@ -922,6 +922,7 @@
         "title": "Küçüklük Fotoğrafım",
         "alt": "Furkan Altay'ın küçüklük fotoğrafı",
         "caption": "O zamandan belliymiş iş adamı olacağım :)",
+        "aspect": "3:4",
         "optional": false
       },
       {
@@ -930,6 +931,7 @@
         "title": "Fotoğraf Çekimi",
         "alt": "Furkan Altay fotoğraf çekimi hatırası",
         "caption": "Fotoğraf çekimi hatırası.",
+        "aspect": "3:4",
         "optional": false
       },
       {
@@ -938,6 +940,7 @@
         "title": "Komik Küçüklük Fotoğrafı",
         "alt": "Furkan Altay'ın çizgili pijamalı komik küçüklük fotoğrafı",
         "caption": "Çizgili pijamalı çocuk bendim.",
+        "aspect": "4:3",
         "optional": false
       },
       {
@@ -946,6 +949,7 @@
         "title": "Mezuniyet",
         "alt": "Furkan Altay'ın lise mezuniyetinden hatıra fotoğrafı",
         "caption": "Lise mezuniyetinden hatıra.",
+        "aspect": "3:4",
         "optional": false
       }
     ]

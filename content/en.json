@@ -922,6 +922,7 @@
         "title": "Childhood Photo",
         "alt": "Childhood photo of Furkan Altay",
         "caption": "Even back then it was clear I'd become a businessman :)",
+        "aspect": "3:4",
         "optional": false
       },
       {
@@ -930,6 +931,7 @@
         "title": "Photo Shoot",
         "alt": "Photo shoot keepsake of Furkan Altay",
         "caption": "A keepsake from a photo shoot.",
+        "aspect": "3:4",
         "optional": false
       },
       {
@@ -938,6 +940,7 @@
         "title": "Funny Childhood Photo",
         "alt": "Funny childhood photo of Furkan Altay in striped pajamas",
         "caption": "The kid in striped pajamas was me.",
+        "aspect": "4:3",
         "optional": false
       },
       {
@@ -946,6 +949,7 @@
         "title": "Graduation",
         "alt": "High school graduation keepsake photo of Furkan Altay",
         "caption": "A keepsake from high school graduation.",
+        "aspect": "3:4",
         "optional": false
       }
     ]

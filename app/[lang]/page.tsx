@@ -12,6 +12,7 @@ import { VisionTeaser } from "@/components/home/VisionTeaser";
 import { LineRise, Reveal } from "@/components/motion/Reveal";
 import { SceneSlate } from "@/components/SceneSlate";
 import { publicAssetExists } from "@/lib/assets";
+import { toRatio } from "@/lib/frame-ratio";
 import { getDictionary, upper } from "@/lib/i18n";
 import { pageMetadata, resolveLocale, type LangParams } from "@/lib/page";
 import { resolveProjectSteps, stepNames } from "@/lib/project-steps";
@@ -74,7 +75,7 @@ export default async function HomePage({ params }: LangParams) {
   const frames: StripFrame[] = t.gallery.items
     .map((item) => ({ ...item, exists: publicAssetExists(item.src) }))
     .filter((item) => !item.optional || item.exists)
-    .map(({ id, src, alt, exists }) => ({ id, alt, src: exists ? src : null }));
+    .map(({ id, src, alt, aspect, exists }) => ({ id, alt, ratio: toRatio(aspect), src: exists ? src : null }));
 
   const jsonLd = [
     websiteNode(locale),

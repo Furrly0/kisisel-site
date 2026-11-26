@@ -2,6 +2,7 @@
 
 @source "../app";
 @source "../components";
+@source "../lib/frame-ratio.ts";
 
 @theme {
   /* Varsayılan Tailwind paleti kapalı: yalnızca DESIGN.md "Siyah Kadife, Bordo & Pirinç" renkleri. */

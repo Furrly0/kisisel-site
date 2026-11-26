@@ -3,10 +3,11 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import { useRef } from "react";
+import { isPortrait, RATIO_CLASS, type FrameRatio } from "@/lib/frame-ratio";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { FramePlaceholder } from "./FramePlaceholder";
 
-export type StripFrame = { id: string; src: string | null; alt: string };
+export type StripFrame = { id: string; src: string | null; alt: string; ratio: FrameRatio };
 
 type Props = {
   frames: StripFrame[];
@@ -18,7 +19,12 @@ type Props = {
 const sprockets =
   "h-5 bg-[repeating-linear-gradient(90deg,transparent_0_10px,var(--color-velvet)_10px_22px,transparent_22px_32px)] bg-[length:32px_10px] bg-center bg-repeat-x";
 
-const cell = "w-[72vw] shrink-0 snap-start md:w-[40vw] lg:w-[min(26vw,24rem)]";
+/**
+ * Şerit yüksekliği sabit, genişlik her karenin gerçek oranından gelir: dikey 3:4 dar, yatay 4:3 geniş durur,
+ * hiçbiri başka bir kutuya sıkıştırılmaz. 375px'te yatay kare de ekrana sığar (72vw × 4/3 = 96vw).
+ */
+const cell = "shrink-0 snap-start";
+const frameHeight = "h-[72vw] md:h-[44vw] lg:h-[min(30vw,28rem)]";
 
 /**
  * Kontakt baskı stilinde sade film şeridi (yalnızca kare ve numara). Masaüstünde scroll ile yatay kayar; mobilde ve
@@ -41,9 +47,15 @@ export function FilmStrip({ frames, frameLabel, pendingLabel }: Props) {
           <li key={frame.id} className={cell}>
             <div className={sprockets} aria-hidden="true" />
             <figure className="px-3">
-              <div className="relative aspect-[4/5] overflow-hidden bg-velvet">
+              <div className={`relative overflow-hidden bg-velvet ${frameHeight} ${RATIO_CLASS[frame.ratio]}`}>
                 {frame.src ? (
-                  <Image src={frame.src} alt={frame.alt} fill sizes="(min-width: 64rem) 24rem, 72vw" className="object-cover" />
+                  <Image
+                    src={frame.src}
+                    alt={frame.alt}
+                    fill
+                    sizes="(min-width: 64rem) 38rem, 96vw"
+                    className={`object-cover ${isPortrait(frame.ratio) ? "object-top" : "object-center"}`}
+                  />
                 ) : (
                   <FramePlaceholder alt={frame.alt} label={pendingLabel} />
                 )}
