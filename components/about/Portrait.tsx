@@ -51,7 +51,7 @@ export function Portrait({ src, alt, label, pendingLabel, name }: Props) {
           className="relative aspect-[4/5] overflow-hidden border border-seam bg-wine [transform-style:preserve-3d]"
         >
           {src ? (
-            <Image src={src} alt={alt} fill priority sizes="(min-width: 80rem) 32vw, (min-width: 48rem) 45vw, 100vw" className="object-cover" />
+            <Image src={src} alt={alt} fill priority sizes="(min-width: 80rem) 32vw, (min-width: 48rem) 45vw, 100vw" className="object-cover object-top" />
           ) : (
             <FramePlaceholder alt={alt} label={pendingLabel} />
           )}

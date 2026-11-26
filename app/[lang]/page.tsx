@@ -2,6 +2,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { bcp47, ids, personNode, websiteNode } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-url";
 import { CtaLink } from "@/components/CtaLink";
+import { Portrait } from "@/components/about/Portrait";
+import { RailMap } from "@/components/about/RailMap";
 import { FilmStrip, type StripFrame } from "@/components/home/FilmStrip";
 import { HeroScene } from "@/components/home/HeroScene";
 import { HomeProjects } from "@/components/home/HomeProjects";
@@ -38,6 +40,8 @@ export default async function HomePage({ params }: LangParams) {
   const [first, ...rest] = upper(home.heading, locale).split(" ");
   const slate = (number: number, title: string) => ({ locale, sceneLabel: ui.scene, number, title });
   const pending = upper(home.framePending, locale);
+  const why = t.about.whyMe;
+  const photoSrc = publicAssetExists(t.about.photo.src) ? t.about.photo.src : null;
 
   const allProjects = t.projects.items;
   const done = allProjects.filter((item) => item.status === "completed").length;
@@ -111,13 +115,22 @@ export default async function HomePage({ params }: LangParams) {
       {/* SAHNE 02 — BEN KİMİM */}
       <section aria-labelledby="sahne-hakkimda" className={sceneGap}>
         <div className="frame grid gap-10 md:grid-cols-8 md:gap-x-6 xl:grid-cols-12">
-          <div className="md:col-span-8 xl:col-span-5">
+          <div className="md:col-span-8 xl:col-span-12">
             <SceneSlate {...slate(2, home.about.title)} />
             <h2 id="sahne-hakkimda" className="type-display-lg mt-6">
               <LineRise>{upper(home.about.title, locale)}</LineRise>
             </h2>
           </div>
-          <Reveal className="md:col-span-7 xl:col-span-7 xl:pt-10" delay={0.1}>
+          <Reveal className="mx-auto w-full max-w-[20rem] px-3 md:col-span-3 md:mx-0 md:max-w-none xl:col-span-4">
+            <Portrait
+              src={photoSrc}
+              alt={t.about.photo.alt}
+              label={upper(t.about.photo.label, locale)}
+              pendingLabel={pending}
+              name={upper(site.name, locale)}
+            />
+          </Reveal>
+          <Reveal className="md:col-span-5 md:pt-4 xl:col-span-7 xl:col-start-6 xl:pt-10" delay={0.1}>
             <p className="max-w-[34ch] text-[clamp(1.375rem,2.4vw,2rem)] leading-[1.35] text-cream">
               {home.about.excerpt}
             </p>
@@ -133,6 +146,54 @@ export default async function HomePage({ params }: LangParams) {
         kicker={upper(home.about.visionKicker, locale)}
         label={upper(home.about.visionCta, locale)}
       />
+
+      {/* NEDEN BEN? — Sürgülü Karşılaştırma Perdesi (normal akış, kilit yok) */}
+      <section aria-labelledby="sahne-neden-ben" className={sceneGap}>
+        <div className="frame">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="type-timecode text-brass">{upper(why.rails.title, locale)}</p>
+              <h2 id="sahne-neden-ben" className="type-display-lg mt-6">
+                <LineRise>{upper(why.title, locale)}</LineRise>
+              </h2>
+            </div>
+            <Reveal className="md:max-w-[40ch] md:text-right">
+              <p className="text-cream-muted">{why.lead}</p>
+            </Reveal>
+          </div>
+
+          <Reveal className="mt-10 xl:mt-14">
+            <RailMap
+              labels={{
+                figureLabel: why.rails.figureLabel,
+                hint: upper(why.rails.curtain.hint, locale),
+                presetsLabel: why.rails.curtain.presetsLabel,
+                presets: {
+                  classic: upper(why.rails.curtain.presets.classic, locale),
+                  middle: upper(why.rails.curtain.presets.middle, locale),
+                  right: upper(why.rails.curtain.presets.right, locale),
+                },
+                rangeLabel: why.rails.curtain.rangeLabel,
+                classic: {
+                  label: why.rails.classic.label,
+                  end: upper(why.rails.classic.end, locale),
+                  stops: why.rails.classic.stops,
+                },
+                right: {
+                  label: why.rails.right.label,
+                  badge: upper(why.rails.curtain.badge, locale),
+                  summary: why.rails.curtain.summary,
+                  stops: why.rails.right.stops,
+                },
+              }}
+            />
+          </Reveal>
+
+          <Reveal className="mt-10 border-t border-seam pt-8 xl:mt-14">
+            <CtaLink href={`${pageHref(locale, "hakkimda")}#neden-ben`}>{upper(home.about.whyCta, locale)}</CtaLink>
+          </Reveal>
+        </div>
+      </section>
 
       {/* SAHNE 03 — PROJELER */}
       <section aria-labelledby="sahne-projeler" className={sceneGap}>
