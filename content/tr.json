@@ -183,13 +183,6 @@
       "rails": {
         "title": "Doğru Yol Şeması",
         "figureLabel": "İki raylı süreç karşılaştırması: klasik dağınık yöntem ve yapay zekâ ile doğru yol",
-        "focusLabel": "Odak",
-        "focus": {
-          "both": "İkisi",
-          "classic": "Klasik",
-          "right": "Doğru Yol"
-        },
-        "start": "Başlangıç · İhtiyaç",
         "classic": {
           "label": "Ray A · Klasik Dağınık Yöntem",
           "end": "Dağınık sonuç",
@@ -229,6 +222,18 @@
               "text": "Sistemin mantığını kavrayıp hemen kendi işinde kullanmak."
             }
           ]
+        },
+        "curtain": {
+          "hint": "Perdeyi sürükle · İki dünyayı karşılaştır",
+          "presets": {
+            "classic": "Klasik",
+            "middle": "Orta",
+            "right": "Doğru Yol"
+          },
+          "presetsLabel": "Perde konumu",
+          "rangeLabel": "Karşılaştırma perdesi: sola çektikçe Doğru Yol açılır",
+          "badge": "Net & Kontrollü",
+          "summary": "Tek bir hat: ihtiyaçtan net sonuca, arayışa değil sonuca giden yol."
         }
       },
       "flight": {

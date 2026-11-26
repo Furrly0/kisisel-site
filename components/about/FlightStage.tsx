@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ScrollCue } from "@/components/about/ScrollCue";
 import { ease } from "@/lib/motion";
-import type { HoldState } from "@/lib/use-scene-hold";
+import { HOLD_MS, type HoldState } from "@/lib/use-scene-hold";
 
 export type FlightLabels = {
   title: string;
@@ -535,7 +535,7 @@ export function FlightStage({ labels, contactHref, hold }: { labels: FlightLabel
           />
         </Link>
         </div>
-        <ScrollCue text={labels.exitHint} hold={hold} />
+        <ScrollCue text={labels.exitHint} hold={hold} holdMs={HOLD_MS.flight} />
       </div>
     </div>
   );

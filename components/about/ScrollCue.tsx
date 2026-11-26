@@ -1,4 +1,5 @@
-import type { HoldState } from "@/lib/use-scene-hold";
+import type { CSSProperties } from "react";
+import { HOLD_MS, type HoldState } from "@/lib/use-scene-hold";
 
 /**
  * Sinematik sahnelerin altındaki ortak yönlendirme: "Devam etmek için kaydırın ↓".
@@ -9,7 +10,7 @@ export function ScrollCue({
   text,
   className = "",
   hold,
-  holdMs = 3000,
+  holdMs = HOLD_MS.flight,
 }: {
   text: string;
   className?: string;
@@ -45,7 +46,7 @@ export function ScrollCue({
           className="absolute inset-0 origin-left bg-brass shadow-[0_0_8px_rgb(245_208_138/0.55)]"
           style={
             hold === "holding"
-              ? { transform: "scaleX(0)", animation: `hold-fill ${holdMs}ms linear forwards` }
+              ? ({ "--hold-ms": `${holdMs}ms`, transform: "scaleX(0)", animation: "hold-fill var(--hold-ms) linear forwards" } as CSSProperties)
               : { transform: hold === "done" ? "scaleX(1)" : "scaleX(0)" }
           }
         />

@@ -20,7 +20,7 @@ import { MagicSpellCanvas, type MagicSpellHandle } from "@/components/motion/Mag
 import { ease } from "@/lib/motion";
 import { ScrollCue } from "@/components/about/ScrollCue";
 import { bypassSceneHolds } from "@/lib/scene-hold";
-import { useSceneHold } from "@/lib/use-scene-hold";
+import { HOLD_MS, useSceneHold } from "@/lib/use-scene-hold";
 
 export type CinemaLabels = {
   button: string;
@@ -116,7 +116,7 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
   const firedRef = useRef(false);
   const active = reduce || onScreen;
   const cast = phase === "cast";
-  const hold = useSceneHold({ sectionRef, at: HOLD_AT, ready: cast && step >= 4 });
+  const hold = useSceneHold({ sectionRef, at: HOLD_AT, ready: cast && step >= 4, duration: HOLD_MS.vision });
 
   const setPhase = useCallback((next: Phase) => {
     phaseRef.current = next;
@@ -481,7 +481,7 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
                         className="size-4 transition-transform duration-(--dur-fast) group-hover:translate-x-1 motion-reduce:transition-none"
                       />
                     </Link>
-                    <ScrollCue text={labels.scrollHint} hold={hold} />
+                    <ScrollCue text={labels.scrollHint} hold={hold} holdMs={HOLD_MS.vision} />
                   </motion.div>
                 )}
               </div>

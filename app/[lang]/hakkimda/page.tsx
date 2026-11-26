@@ -193,15 +193,21 @@ export default async function AboutPage({ params }: LangParams) {
               <RailMap
                 labels={{
                   figureLabel: why.rails.figureLabel,
-                  focusLabel: why.rails.focusLabel,
-                  focus: {
-                    both: U(why.rails.focus.both),
-                    classic: U(why.rails.focus.classic),
-                    right: U(why.rails.focus.right),
+                  hint: U(why.rails.curtain.hint),
+                  presetsLabel: why.rails.curtain.presetsLabel,
+                  presets: {
+                    classic: U(why.rails.curtain.presets.classic),
+                    middle: U(why.rails.curtain.presets.middle),
+                    right: U(why.rails.curtain.presets.right),
                   },
-                  start: U(why.rails.start),
-                  classic: { ...why.rails.classic, label: why.rails.classic.label, end: U(why.rails.classic.end) },
-                  right: { ...why.rails.right, label: why.rails.right.label, end: U(why.rails.right.end) },
+                  rangeLabel: why.rails.curtain.rangeLabel,
+                  classic: { label: why.rails.classic.label, end: U(why.rails.classic.end), stops: why.rails.classic.stops },
+                  right: {
+                    label: why.rails.right.label,
+                    badge: U(why.rails.curtain.badge),
+                    summary: why.rails.curtain.summary,
+                    stops: why.rails.right.stops,
+                  },
                 }}
               />
             </Reveal>

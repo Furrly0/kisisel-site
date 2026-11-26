@@ -183,13 +183,6 @@
       "rails": {
         "title": "The Right Path Map",
         "figureLabel": "Two-rail process comparison: the classic scattered method and the right path with AI",
-        "focusLabel": "Focus",
-        "focus": {
-          "both": "Both",
-          "classic": "Classic",
-          "right": "Right Path"
-        },
-        "start": "Start · The need",
         "classic": {
           "label": "Rail A · Classic Scattered Method",
           "end": "Scattered result",
@@ -229,6 +222,18 @@
               "text": "Grasp how the system works and use it in your own work right away."
             }
           ]
+        },
+        "curtain": {
+          "hint": "Drag the curtain · Compare both ways",
+          "presets": {
+            "classic": "Classic",
+            "middle": "Middle",
+            "right": "Right Path"
+          },
+          "presetsLabel": "Curtain position",
+          "rangeLabel": "Comparison curtain: drag left to reveal the Right Path",
+          "badge": "Clear & Structured",
+          "summary": "One clear line: from the need to a clear result, not to endless searching."
         }
       },
       "flight": {

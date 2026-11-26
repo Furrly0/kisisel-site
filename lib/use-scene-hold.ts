@@ -19,6 +19,9 @@ type Options = {
   enabled?: boolean;
 };
 
+/** Sahne başına okuma beklemesi (ms); ScrollCue çizgisi de aynı süreyle dolar. */
+export const HOLD_MS = { vision: 2000, whyTitle: 1500, flight: 1500 } as const;
+
 /** Hazır olmayan sahnede bile kilit en geç bu kadar ek süre sonra kalkar. */
 const MAX_WAIT = 5000;
 /** Kapıyı geçişin "kullanıcı kaydırması" sayılması için son girdiden bu yana en fazla süre. */
@@ -39,7 +42,7 @@ const isEditable = (target: EventTarget | null) =>
  * - zamanlayıcı süre sonunda (hazır değilse MAX_WAIT ile) kilidi garantili kaldırır,
  * - prefers-reduced-motion: hiç çalışmaz.
  */
-export function useSceneHold({ sectionRef, at, ready = true, duration = 3000, enabled = true }: Options): HoldState {
+export function useSceneHold({ sectionRef, at, ready = true, duration = 1500, enabled = true }: Options): HoldState {
   const reduce = useReducedMotion() ?? false;
   const on = enabled && !reduce;
   const [status, setStatusState] = useState<Status>("armed");

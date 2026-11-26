@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { FlightStage, type FlightLabels } from "@/components/about/FlightStage";
 import { ScrollCue } from "@/components/about/ScrollCue";
 import { ease } from "@/lib/motion";
-import { useSceneHold } from "@/lib/use-scene-hold";
+import { HOLD_MS, useSceneHold } from "@/lib/use-scene-hold";
 
 type Props = {
   title: string;
@@ -48,8 +48,8 @@ export function WhyScene({ title, titleId, titleHint, labels, contactHref }: Pro
     setTake((n) => n + 1);
   }, []);
 
-  const titleHold = useSceneHold({ sectionRef, at: TITLE_HOLD_AT });
-  const flightHold = useSceneHold({ sectionRef, at: FLIGHT_HOLD_AT });
+  const titleHold = useSceneHold({ sectionRef, at: TITLE_HOLD_AT, duration: HOLD_MS.whyTitle });
+  const flightHold = useSceneHold({ sectionRef, at: FLIGHT_HOLD_AT, duration: HOLD_MS.flight });
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   const p = useSpring(scrollYProgress, { stiffness: 160, damping: 32, mass: 0.6, restDelta: 0.0005 });
@@ -137,7 +137,7 @@ export function WhyScene({ title, titleId, titleHint, labels, contactHref }: Pro
             {heading}
             {rule}
           </motion.div>
-          <ScrollCue text={`${titleHint} ↓`} hold={titleHold} className="absolute inset-x-0 bottom-6 md:bottom-8" />
+          <ScrollCue text={`${titleHint} ↓`} hold={titleHold} holdMs={HOLD_MS.whyTitle} className="absolute inset-x-0 bottom-6 md:bottom-8" />
         </motion.div>
       </div>
     </section>
