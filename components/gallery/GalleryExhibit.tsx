@@ -90,7 +90,10 @@ export function GalleryExhibit({ frames, labels }: { frames: GalleryFrame[]; lab
                     <span aria-hidden="true" className="type-timecode pt-1.5">
                       {pad(index + 1)}
                     </span>
-                    <span className="max-w-[48ch]">{frame.caption}</span>
+                    <span className="flex max-w-[48ch] flex-col gap-1">
+                      <span className="type-label text-cream">{frame.title}</span>
+                      <span>{frame.caption}</span>
+                    </span>
                   </figcaption>
                 </Reveal>
               </figure>
@@ -220,7 +223,11 @@ function Lightbox({
                     </div>
                   )}
                 </div>
-                <figcaption className="mx-auto mt-4 max-w-[62ch] text-center text-cream-muted">{frame.caption}</figcaption>
+                <figcaption className="mx-auto mt-4 max-w-[62ch] text-center text-cream-muted">
+                  <span className="type-label text-cream">{frame.title}</span>
+                  <span className="mx-2 text-brass" aria-hidden="true">·</span>
+                  {frame.caption}
+                </figcaption>
               </motion.figure>
             </AnimatePresence>
           </div>

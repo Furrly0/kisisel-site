@@ -76,7 +76,8 @@
       "cta": "Hakkımda sayfasına git",
       "visionKicker": "Sıradaki sahne — Vizyon",
       "visionCta": "Vizyonum",
-      "whyCta": "Neden Ben? & Şahgaga sahnesini aç →"
+      "whyCta": "Neden Ben? & Şahgaga sahnesini aç →",
+      "visionBack": "Anasayfaya Dön"
     },
     "projects": {
       "title": "Projeler",
@@ -916,32 +917,36 @@
     "hint": "← → ile gez · ESC ile çık",
     "items": [
       {
-        "id": "foto-1",
-        "src": "/images/galeri/foto-1.webp",
-        "alt": "Furkan Altay'ın fotoğrafı",
-        "caption": "Kare 1.",
+        "id": "kucukluk",
+        "src": "/images/galeri/kucukluk.webp",
+        "title": "Küçüklük Fotoğrafım",
+        "alt": "Furkan Altay'ın küçüklük fotoğrafı",
+        "caption": "O zamandan belliymiş iş adamı olacağım :)",
         "optional": false
       },
       {
-        "id": "antalya",
-        "src": "/images/galeri/antalya.webp",
-        "alt": "Antalya manzarası",
-        "caption": "Antalya.",
+        "id": "fotograf-cekimi",
+        "src": "/images/galeri/fotograf-cekimi.webp",
+        "title": "Fotoğraf Çekimi",
+        "alt": "Furkan Altay fotoğraf çekimi hatırası",
+        "caption": "Fotoğraf çekimi hatırası.",
         "optional": false
       },
       {
-        "id": "calisma-ekrani",
-        "src": "/images/galeri/calisma-ekrani.webp",
-        "alt": "VS Code ve Claude Code çalışma ekranı",
-        "caption": "Çalışma ekranı.",
-        "optional": true
+        "id": "komik-kucukluk",
+        "src": "/images/galeri/komik-kucukluk.webp",
+        "title": "Komik Küçüklük Fotoğrafı",
+        "alt": "Furkan Altay'ın çizgili pijamalı komik küçüklük fotoğrafı",
+        "caption": "Çizgili pijamalı çocuk bendim.",
+        "optional": false
       },
       {
-        "id": "tasarim-sureci",
-        "src": "/images/galeri/tasarim-sureci.webp",
-        "alt": "Photoshop proje sürecinden ekran görüntüsü",
-        "caption": "Tasarım süreci.",
-        "optional": true
+        "id": "mezuniyet",
+        "src": "/images/galeri/mezuniyet.webp",
+        "title": "Mezuniyet",
+        "alt": "Furkan Altay'ın lise mezuniyetinden hatıra fotoğrafı",
+        "caption": "Lise mezuniyetinden hatıra.",
+        "optional": false
       }
     ]
   },

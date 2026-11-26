@@ -36,7 +36,8 @@ export default async function GalleryPage({ params }: LangParams) {
         .map((frame) => ({
           "@type": "ImageObject",
           contentUrl: absoluteUrl(frame.src!),
-          name: frame.alt,
+          name: frame.title,
+          description: frame.alt,
           caption: frame.caption,
           creator: { "@id": ids.person },
         })),

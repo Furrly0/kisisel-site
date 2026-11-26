@@ -1,29 +1,49 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { useWand } from "@/components/home/WandStage";
+import { VisionOverlay, type VisionOverlayLabels } from "@/components/home/VisionOverlay";
 
-type Props = { href: string; kicker: string; label: string };
+type Props = { kicker: string; label: string; contactHref: string; scene: VisionOverlayLabels };
 
 /**
- * Vizyon sahnesinin habercisi: 2.39:1 sinema karesi içinde boş salon. Scroll ile kamera
- * ekrana doğru hafifçe yaklaşır; hover/odakta pirinç çerçeve belirginleşir. Düz renk blok yok.
+ * Vizyon sahnesinin habercisi: 2.39:1 sinema karesi içinde boş salon. Scroll ile kamera ekrana doğru hafifçe
+ * yaklaşır; tıklanınca sayfadan ayrılmadan tam ekran sinema sahnesi (VisionOverlay) açılır. Asa eldeyse
+ * imleç/tıklama çakışmasın diye önce bırakılır; kapanınca odak karta döner.
  */
-export function VisionTeaser({ href, kicker, label }: Props) {
-  const ref = useRef<HTMLAnchorElement>(null);
+export function VisionTeaser({ kicker, label, contactHref, scene }: Props) {
+  const ref = useRef<HTMLButtonElement>(null);
   const reduce = useReducedMotion();
+  const wand = useWand();
+  const [open, setOpen] = useState(false);
+  // Portal hedefi (body) yalnızca istemcide: SSR çıktısı ile hidrasyon birebir kalsın.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const scale = useTransform(scrollYProgress, [0, 1], [1.02, 1.14]);
 
+  const show = () => {
+    if (wand.active) wand.drop();
+    setOpen(true);
+  };
+  const close = () => {
+    setOpen(false);
+    ref.current?.focus({ preventScroll: true });
+  };
+
   return (
     <div className="frame">
-      <Link
+      <button
         ref={ref}
-        href={href}
-        className="group relative block aspect-[4/5] overflow-hidden border border-seam transition-colors duration-(--dur-fast) hover:border-brass/70 focus-visible:border-brass/70 md:aspect-[2.39/1]"
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={show}
+        className="group relative block aspect-[4/5] w-full overflow-hidden border border-seam text-left transition-colors duration-(--dur-fast) hover:border-brass/70 focus-visible:border-brass/70 md:aspect-[2.39/1]"
       >
         <motion.span aria-hidden="true" className="absolute inset-0 block origin-[50%_40%]" style={reduce ? undefined : { scale }}>
           <Image src="/images/ui/salon.webp" alt="" fill sizes="(min-width: 90rem) 1440px, 100vw" className="object-cover" />
@@ -43,7 +63,15 @@ export function VisionTeaser({ href, kicker, label }: Props) {
             />
           </span>
         </span>
-      </Link>
+      </button>
+
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {open && <VisionOverlay key="vision" labels={scene} contactHref={contactHref} onClose={close} />}
+          </AnimatePresence>,
+          document.body,
+        )}
     </div>
   );
 }

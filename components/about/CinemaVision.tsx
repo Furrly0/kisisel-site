@@ -50,17 +50,17 @@ type Props = {
 };
 
 /* salon.webp (1376×768) içindeki ölçülmüş bölgeler, kutu oranı cinsinden. */
-const ASPECT = 1376 / 768;
-const SCREEN = { cx: 0.5007, cy: 0.394, w: 0.3445, h: 0.397 };
-const PROSCENIUM = { left: "26.3%", top: "7.8%", width: "47.7%", height: "60.2%" };
+export const ASPECT = 1376 / 768;
+export const SCREEN = { cx: 0.5007, cy: 0.394, w: 0.3445, h: 0.397 };
+export const PROSCENIUM = { left: "26.3%", top: "7.8%", width: "47.7%", height: "60.2%" };
 /** Koltuk sırtlarının başladığı çizgi (%): salon bu çizgiden ikiye bölünüp parallax ile oynatılır. */
 const SEAT_LINE = 71;
 /** Kamera kutusu sahneyi her yönde taşar: ayakta/oturma kaydırmasında kenar görünmez. */
-const COVER = 1.16;
+export const COVER = 1.16;
 /** dumbledore-asa.webp içinde asanın ucundaki altın girdabın merkezi. */
-const WAND_TIP = { x: 0.85, y: 0.49 };
+export const WAND_TIP = { x: 0.85, y: 0.49 };
 /** Birinci çıkışta kamera koltuğa doğru geri çekilir. */
-const EXIT_ZOOM = 0.82;
+export const EXIT_ZOOM = 0.82;
 /** Kaydırma ilerlemesinin okuma sahnesine (oturma → perde → zoom → okuma) ayrılan kısmı; kalanı çıkış evresi. */
 const READ_END = 0.62;
 /** Bu eşiğe inilince çıkış büyüsü kendiliğinden bir kez ateşlenir. */
@@ -68,7 +68,7 @@ const CAST_AT = 0.7;
 /** Sahne kapısı: hızlı kaydırmada bile kamera burada durur; büyü finali oturunca 3 sn okuma süresi. */
 const HOLD_AT = CAST_AT + 0.01;
 
-const IMG = {
+export const IMG = {
   salon: "/images/ui/salon.webp",
   perde: "/images/ui/perde.webp",
   reading: "/images/ui/dumbledore-kitap.webp",
@@ -514,7 +514,7 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
 }
 
 /** Küçük atasözü kendi yerinden (FLIP) merkeze uçup büyür; çarpmada pirinç-altından kremaya döner. */
-function BigQuote({ from, quote, source, reduce }: { from: DOMRect; quote: string; source: string; reduce: boolean }) {
+export function BigQuote({ from, quote, source, reduce }: { from: DOMRect; quote: string; source: string; reduce: boolean }) {
   const ref = useRef<HTMLQuoteElement>(null);
 
   useLayoutEffect(() => {

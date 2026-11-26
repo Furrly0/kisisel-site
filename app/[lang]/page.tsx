@@ -41,6 +41,7 @@ export default async function HomePage({ params }: LangParams) {
   const slate = (number: number, title: string) => ({ locale, sceneLabel: ui.scene, number, title });
   const pending = upper(home.framePending, locale);
   const why = t.about.whyMe;
+  const vision = t.about.vision;
   const photoSrc = publicAssetExists(t.about.photo.src) ? t.about.photo.src : null;
 
   const allProjects = t.projects.items;
@@ -142,9 +143,22 @@ export default async function HomePage({ params }: LangParams) {
       </section>
 
       <VisionTeaser
-        href={`${pageHref(locale, "hakkimda")}#vizyon`}
         kicker={upper(home.about.visionKicker, locale)}
         label={upper(home.about.visionCta, locale)}
+        contactHref={`${pageHref(locale, "iletisim")}?sahne=vizyon`}
+        scene={{
+          sceneLabel: vision.sceneLabel,
+          sceneSlate: upper(vision.sceneSlate, locale),
+          title: upper(vision.title, locale),
+          quote: vision.quote,
+          quoteSource: vision.quoteSource,
+          text: vision.text,
+          exit: upper(vision.exit, locale),
+          cta: upper(vision.cta, locale),
+          back: upper(home.about.visionBack, locale),
+          wizardReadingAlt: vision.wizardReadingAlt,
+          wizardCastingAlt: vision.wizardCastingAlt,
+        }}
       />
 
       {/* NEDEN BEN? — Sürgülü Karşılaştırma Perdesi (normal akış, kilit yok) */}

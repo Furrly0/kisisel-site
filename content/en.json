@@ -76,7 +76,8 @@
       "cta": "Go to the About page",
       "visionKicker": "Next scene — Vision",
       "visionCta": "My Vision",
-      "whyCta": "Explore Why Me? & Skybeak →"
+      "whyCta": "Explore Why Me? & Skybeak →",
+      "visionBack": "Back to Home"
     },
     "projects": {
       "title": "Projects",
@@ -916,32 +917,36 @@
     "hint": "← → to browse · ESC to exit",
     "items": [
       {
-        "id": "foto-1",
-        "src": "/images/galeri/foto-1.webp",
-        "alt": "A photo of Furkan Altay",
-        "caption": "Frame 1.",
+        "id": "kucukluk",
+        "src": "/images/galeri/kucukluk.webp",
+        "title": "Childhood Photo",
+        "alt": "Childhood photo of Furkan Altay",
+        "caption": "Even back then it was clear I'd become a businessman :)",
         "optional": false
       },
       {
-        "id": "antalya",
-        "src": "/images/galeri/antalya.webp",
-        "alt": "A view of Antalya",
-        "caption": "Antalya.",
+        "id": "fotograf-cekimi",
+        "src": "/images/galeri/fotograf-cekimi.webp",
+        "title": "Photo Shoot",
+        "alt": "Photo shoot keepsake of Furkan Altay",
+        "caption": "A keepsake from a photo shoot.",
         "optional": false
       },
       {
-        "id": "calisma-ekrani",
-        "src": "/images/galeri/calisma-ekrani.webp",
-        "alt": "A VS Code and Claude Code working screen",
-        "caption": "Working screen.",
-        "optional": true
+        "id": "komik-kucukluk",
+        "src": "/images/galeri/komik-kucukluk.webp",
+        "title": "Funny Childhood Photo",
+        "alt": "Funny childhood photo of Furkan Altay in striped pajamas",
+        "caption": "The kid in striped pajamas was me.",
+        "optional": false
       },
       {
-        "id": "tasarim-sureci",
-        "src": "/images/galeri/tasarim-sureci.webp",
-        "alt": "Screenshot from a Photoshop project in progress",
-        "caption": "Design process.",
-        "optional": true
+        "id": "mezuniyet",
+        "src": "/images/galeri/mezuniyet.webp",
+        "title": "Graduation",
+        "alt": "High school graduation keepsake photo of Furkan Altay",
+        "caption": "A keepsake from high school graduation.",
+        "optional": false
       }
     ]
   },
