@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { duration, ease } from "@/lib/motion";
+import { NAV_TARGET_ATTR } from "@/lib/scene-nav";
 
 export type AboutTab = { id: string; label: string; panel: React.ReactNode };
 
@@ -93,6 +94,7 @@ export function AboutTabs({ tabs, label }: { tabs: AboutTab[]; label: string }) 
                   role="tab"
                   aria-selected={selected}
                   aria-controls={tab.id}
+                  {...{ [NAV_TARGET_ATTR]: tab.label }}
                   tabIndex={selected ? 0 : -1}
                   onClick={() => select(index)}
                   className={`relative flex min-h-14 shrink-0 items-center gap-3 px-4 -outline-offset-4 transition-colors duration-(--dur-fast) xl:min-h-16 ${

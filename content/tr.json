@@ -99,7 +99,7 @@
       "alt": "Furkan Altay'ın vesikalık fotoğrafı",
       "label": "Kare 01 · Vesikalık · 4:5"
     },
-    "tabs": { "whoAmI": "Ben Kimim", "vision": "Vizyonum", "interests": "İlgi Alanlarım", "skills": "Yeteneklerim", "schedule": "Ders Programı" },
+    "tabs": { "whoAmI": "Ben Kimim", "vision": "Vizyonum", "whyMe": "Neden Ben?", "interests": "İlgi Alanlarım", "skills": "Yeteneklerim", "schedule": "Ders Programı" },
     "tabsLabel": "Hakkımda bölümleri",
     "whoAmI": {
       "title": "Ben Kimim",
@@ -132,7 +132,83 @@
       "wizardReadingAlt": "Gözlüklü, beyaz sakallı bilge büyücünün parlayan bir kitap okuduğu illüstrasyon",
       "wizardCastingAlt": "Bilge büyücünün ciddi bir ifadeyle asasından altın bir büyü girdabı savurduğu illüstrasyon",
       "exitHint": "Çıkmak için tekrar tıkla / ESC",
+      "exitHintTarget": "Sıradaki durak: {target} · gitmek için tekrar tıkla / ESC",
+      "invite": "Koltuğuna otur; perde açılınca vizyonumu birlikte izleyelim.",
       "sceneLabel": "Vizyon sahnesi: sinema salonu"
+    },
+    "whyMe": {
+      "title": "Neden Ben?",
+      "lead": "Aynı hedefe iki ray gider. Fark, yolda harcanan zamanda ve varılan yerin netliğinde.",
+      "rails": {
+        "title": "Doğru Yol Şeması",
+        "figureLabel": "İki raylı süreç karşılaştırması: klasik dağınık yöntem ve yapay zekâ ile doğru yol",
+        "focusLabel": "Odak",
+        "focus": {
+          "both": "İkisi",
+          "classic": "Klasik",
+          "right": "Doğru Yol"
+        },
+        "start": "Başlangıç · İhtiyaç",
+        "classic": {
+          "label": "Ray A · Klasik Dağınık Yöntem",
+          "end": "Dağınık sonuç",
+          "stops": [
+            {
+              "title": "Onlarca araç araştır",
+              "text": "Hangi aracın işe yarayacağını deneme yanılmayla aramak."
+            },
+            {
+              "title": "Manuel tekrar",
+              "text": "Aynı işi her seferinde elle, baştan yapmak."
+            },
+            {
+              "title": "Kopuk denemeler",
+              "text": "Birbirine bağlanmayan, yarım kalan denemeler."
+            },
+            {
+              "title": "Zaman kaybı",
+              "text": "Saatler sonuca değil, arayışa gider."
+            }
+          ]
+        },
+        "right": {
+          "label": "Ray B · Yapay Zekâ ile Doğru Yol & Hazır Sistemler",
+          "end": "Net sonuç",
+          "stops": [
+            {
+              "title": "İhtiyaca özel harita",
+              "text": "Önce neye ihtiyacın olduğunu netleştirip yolu birlikte çizmek."
+            },
+            {
+              "title": "Hazır AI sistemi",
+              "text": "Doğru araçlarla kurulmuş, işine uyarlanmış, çalışan bir sistem."
+            },
+            {
+              "title": "Anlayarak hızlı kullanım",
+              "text": "Sistemin mantığını kavrayıp hemen kendi işinde kullanmak."
+            }
+          ]
+        }
+      },
+      "flight": {
+        "title": "Rakiplerin yürürken sen uçmak istemez misin?",
+        "sceneLabel": "Uçuş sahnesi: büyücü ve Şahgaga",
+        "slate": "Sahne — Uçuş",
+        "petHint": "Sevmek için Şahgaga'ya tıkla",
+        "petButton": "Şahgaga'yı sev",
+        "flyHint": "İmlecini gezdir, Şahgaga peşinden süzülsün",
+        "flyHintTouch": "Bir noktaya dokun, Şahgaga oraya süzülsün",
+        "keysHint": "Ok tuşlarıyla da yönlendirebilirsin",
+        "petted": "Şahgaga mutlu! Büyücü sırtına biniyor.",
+        "flying": "Uçuş başladı.",
+        "landed": "Şahgaga iniş yaptı.",
+        "land": "İniş yap",
+        "startNow": "Hemen başlayalım",
+        "wizardAlt": "Asası elinde sakin bekleyen chibi büyücü illüstrasyonu",
+        "idleAlt": "Kanatlarını hafifçe açmış, sakin bekleyen şirin Şahgaga illüstrasyonu",
+        "happyAlt": "Gözlerini kısıp mutlulukla gülümseyen Şahgaga, başının üstünde küçük kalpler",
+        "flyAlt": "Sırtında asasını kaldırmış gülen büyücüyle süzülen Şahgaga"
+      }
     },
     "interests": {
       "title": "İlgi Alanlarım",
@@ -177,6 +253,143 @@
       "scrollHint": "Tabloyu görmek için yana kaydırın",
       "highlightNote": "Bordo kenar: bu sitenin hazırlandığı ders",
       "highlightCode": "MBIL 113",
+      "cellHint": "Bir derse dokun: içeriğini aç",
+      "dialog": {
+        "close": "Kapat",
+        "when": "Gün / Saat",
+        "room": "Derslik",
+        "instructor": "Öğretim Elemanı",
+        "topics": "Derste işlenenler",
+        "projectsLink": "Bu dersteki çalışmalarımı gör",
+        "open": "Ders ayrıntısını aç"
+      },
+      "courses": [
+        {
+          "code": "MBIL 101",
+          "summary": "Programlamanın mantığını Python üzerinden kuran temel ders: problemi adımlara bölmek ve bilgisayara anlatmak.",
+          "sections": [
+            {
+              "heading": "Python nedir?",
+              "text": "Python, sade ve okunabilir sözdizimiyle bilinen, genel amaçlı bir programlama dilidir. Otomasyondan veri analizine, web'den yapay zekâya kadar geniş bir alanda kullanılır.",
+              "topics": [
+                "Algoritma",
+                "Değişkenler",
+                "Döngüler",
+                "Fonksiyonlar"
+              ]
+            }
+          ],
+          "projects": false
+        },
+        {
+          "code": "MBIL 103",
+          "summary": "Verinin düzenli saklanması ve sorgulanması: ilişkisel veri tabanı mantığına giriş.",
+          "sections": [
+            {
+              "heading": "Microsoft Access nedir?",
+              "text": "Microsoft Access, Office ailesinde yer alan ilişkisel bir veri tabanı yönetim uygulamasıdır. Veriyi tablolarda saklar; sorgu, form ve raporlarla bu veriyi kullanılabilir hâle getirir.",
+              "topics": [
+                "Tablolar",
+                "İlişkiler",
+                "Sorgular",
+                "Formlar",
+                "Raporlar"
+              ]
+            }
+          ],
+          "projects": false
+        },
+        {
+          "code": "MBIL 111",
+          "summary": "Gündelik ve profesyonel hayatta en çok kullanılan iki ofis aracı: Word ve Excel.",
+          "sections": [
+            {
+              "heading": "Microsoft Word nedir?",
+              "text": "Microsoft Word, metin yazmak ve profesyonel belgeler hazırlamak için kullanılan bir kelime işlemci programıdır.",
+              "topics": [
+                "Profesyonel belge düzenleme"
+              ]
+            },
+            {
+              "heading": "Microsoft Excel nedir?",
+              "text": "Microsoft Excel, verileri satır ve sütunlarda düzenleyip formüllerle hesaplama yapılan bir elektronik tablo programıdır.",
+              "topics": [
+                "Tablolar",
+                "Formüller",
+                "Veri analizi"
+              ]
+            }
+          ],
+          "projects": false
+        },
+        {
+          "code": "MBIL 105",
+          "summary": "Photoshop ile görsel düzenleme ve dijital tasarım; dönem boyunca altı uygulamalı çalışma.",
+          "sections": [
+            {
+              "heading": "Adobe Photoshop nedir?",
+              "text": "Adobe Photoshop, fotoğraf düzenleme, rötuş ve dijital tasarım için kullanılan piksel tabanlı bir görsel düzenleme programıdır.",
+              "topics": [
+                "History Brush",
+                "Ürün Tanıtımı",
+                "Karakalem Renklendirme",
+                "Smart Object",
+                "Image Stack",
+                "Web Arayüzü"
+              ]
+            }
+          ],
+          "projects": true
+        },
+        {
+          "code": "MBIL 113",
+          "summary": "Şu an gezdiğin bu site, bu dersin vize projesi.",
+          "sections": [
+            {
+              "heading": "Web tasarımının temelleri",
+              "text": "Bir web sayfasının iskeletten yayına uzanan yolu: içerik HTML ile kurulur, CSS ile biçimlenir ve her ekrana uyacak şekilde tasarlanır.",
+              "topics": [
+                "HTML",
+                "CSS",
+                "Responsive tasarım",
+                "SEO / GEO",
+                "Yapay zekâ destekli geliştirme"
+              ]
+            }
+          ],
+          "projects": false
+        },
+        {
+          "code": "TDB 101",
+          "summary": "Türkçenin yazım ve noktalama kuralları ile doğru, etkili yazılı ve sözlü anlatım üzerine temel ders.",
+          "sections": [],
+          "projects": false
+        },
+        {
+          "code": "ATA 101",
+          "summary": "Osmanlı'nın son döneminden Cumhuriyet'in kuruluşuna uzanan süreç ve Atatürk ilkelerinin temelleri.",
+          "sections": [],
+          "projects": false
+        },
+        {
+          "code": "YBD 121",
+          "summary": "Temel dil bilgisi, kelime bilgisi ve günlük iletişim becerilerine odaklanan başlangıç düzeyi İngilizce.",
+          "sections": [],
+          "projects": false
+        },
+        {
+          "code": "MYO 123",
+          "summary": "Hareket, kuvvet ve enerji gibi temel mekanik kavramlarıyla fiziksel düşünme alışkanlığı kazandıran ders.",
+          "sections": [],
+          "projects": false
+        },
+        {
+          "code": "MYO 131",
+          "summary": "Sayılar, denklemler ve fonksiyonlar gibi programlamaya da temel oluşturan matematik konuları.",
+          "sections": [],
+          "projects": false
+        }
+      ],
       "headers": {
         "day": "Gün",
         "time": "Saat",

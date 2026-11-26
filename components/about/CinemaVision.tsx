@@ -15,9 +15,11 @@ import {
 import { ArrowDown, ArrowRight, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MagicSpellCanvas, type MagicSpellHandle } from "@/components/motion/MagicSpellCanvas";
 import { ease } from "@/lib/motion";
+import { NAV_CAUGHT_EVENT, NAV_TARGET_ATTR } from "@/lib/scene-nav";
 
 export type CinemaLabels = {
   button: string;
@@ -32,6 +34,8 @@ export type CinemaLabels = {
   exit: string;
   startNow: string;
   exitHint: string;
+  /** "{target}" yer tutuculu: yakalanan sayfa/sekme adı. */
+  exitHintTarget: string;
   sceneLabel: string;
   wizardReadingAlt: string;
   wizardCastingAlt: string;
@@ -73,6 +77,7 @@ type Fx = { tip: Point; hit: Point; from: DOMRect };
 
 const pct = (v: number) => `${v}%`;
 
+
 /**
  * Hakkımda › Vizyon: sinema koltuğuna oturma sahnesi (sticky, ~320vh).
  * 1) Ayakta başlar, scroll ile kamera alçalıp koltuğa oturur (salon + koltuk sırtı parallax).
@@ -80,10 +85,14 @@ const pct = (v: number) => `${v}%`;
  * 3) Ekran içi: küçük kitaplı büyücü + atasözü, altta vizyon metni.
  * 4) 1. çıkış: zoom-out, büyücü asasını savurur, altın toz bulutu atasözünü merkeze büyütür,
  *    "Hemen başlayalım" çıkar. 2. çıkış: sahnenin sonrasına geçilir.
+ * Vizyon ekrandayken Header'daki sayfa linkleri ve diğer Hakkımda sekmeleri de 1. çıkış sayılır:
+ * ilk tık yakalanır, hedef hatırlanır ve ipucunda yazar; 2. çıkış doğrudan o hedefe götürür.
+ * Dil değiştirici ve sahnedeki "Hemen başlayalım" asla yakalanmaz.
  * Reduced-motion: sabit son kare, adımlar kesmeyle, toz bulutu yok.
  */
 export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
   const reduce = useReducedMotion() ?? false;
+  const router = useRouter();
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const asaRef = useRef<HTMLDivElement>(null);
@@ -99,6 +108,9 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
   const [fx, setFx] = useState<Fx | null>(null);
   const [onScreen, setOnScreen] = useState(false);
   const [inView, setInView] = useState(false);
+  /** Yakalanan gezinme hedefi: 2. çıkışta tıklanır (bağlantı DOM'dan düştüyse href'e gidilir). */
+  const pendingRef = useRef<{ el: HTMLElement; href: string | null } | null>(null);
+  const [pending, setPending] = useState<string | null>(null);
   const active = reduce || onScreen;
   const cast = phase === "cast";
 
@@ -108,6 +120,8 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
   }, []);
 
   const resetScene = useCallback(() => {
+    pendingRef.current = null;
+    setPending(null);
     if (phaseRef.current === "reading") return;
     setPhase("reading");
     setStep(0);
@@ -241,6 +255,13 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
 
   /* Çıkışlar */
   const leave = useCallback(() => {
+    const target = pendingRef.current;
+    if (target) {
+      pendingRef.current = null;
+      if (target.el.isConnected) target.el.click();
+      else if (target.href) router.push(target.href);
+      return;
+    }
     const section = sectionRef.current;
     const stage = stageRef.current;
     if (!section || !stage) return;
@@ -248,7 +269,7 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
     const top = window.scrollY + section.getBoundingClientRect().bottom - stuckTop;
     window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
     afterRef.current?.focus({ preventScroll: true });
-  }, [reduce]);
+  }, [reduce, router]);
 
   const requestExit = useCallback(() => {
     if (phaseRef.current === "reading") {
@@ -270,6 +291,24 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [active, inView, requestExit]);
 
+  /* Vizyon okunurken üst menü / sekme tıklamasını 1. çıkışa çevir (window capture: React'tan önce). */
+  useEffect(() => {
+    if (!active || !inView || cast) return;
+    const onClick = (event: MouseEvent) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const el = (event.target as Element | null)?.closest<HTMLElement>(`[${NAV_TARGET_ATTR}]`);
+      if (!el || el.getAttribute("aria-selected") === "true" || el.getAttribute("aria-current") === "page") return;
+      event.preventDefault();
+      event.stopPropagation();
+      pendingRef.current = { el, href: el.getAttribute("href") };
+      setPending(el.getAttribute(NAV_TARGET_ATTR) || el.textContent?.trim() || "");
+      window.dispatchEvent(new Event(NAV_CAUGHT_EVENT));
+      requestExit();
+    };
+    window.addEventListener("click", onClick, true);
+    return () => window.removeEventListener("click", onClick, true);
+  }, [active, inView, cast, requestExit]);
+
   /* VİZYONUM: sahneyi baştan oynatarak ekran içine kaydırır ve okumaya odaklar. */
   const focusVision = () => {
     const section = sectionRef.current;
@@ -283,11 +322,12 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
     readRef.current?.focus({ preventScroll: true });
   };
 
-  const hint = labels.exitHint.split(/(ESC)/);
+  const hintText = pending ? labels.exitHintTarget.replace("{target}", pending) : labels.exitHint;
+  const hint = hintText.split(/(ESC)/);
 
   return (
     <>
-      <div className="frame pt-20 pb-12 xl:pt-32 xl:pb-16">
+      <div className="frame flex flex-col items-center pt-20 pb-12 text-center xl:pt-32 xl:pb-16">
         {intro}
         <button
           type="button"
@@ -479,7 +519,7 @@ export function CinemaVision({ labels, contactHref, intro, outro }: Props) {
           )}
 
           <p aria-live="polite" className="sr-only">
-            {cast && step >= 4 ? `${labels.quote} ${labels.startNow}. ${labels.exitHint}` : ""}
+            {cast && step >= 4 ? `${labels.quote} ${labels.startNow}. ${hintText}` : ""}
           </p>
         </div>
       </section>

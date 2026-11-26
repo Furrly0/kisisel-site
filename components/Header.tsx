@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { upper, type Locale } from "@/lib/i18n";
 import { duration, ease, stagger } from "@/lib/motion";
 import { pageHref } from "@/lib/routes";
+import { NAV_CAUGHT_EVENT, NAV_TARGET_ATTR } from "@/lib/scene-nav";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ScrollTimecode } from "./ScrollTimecode";
 
@@ -36,6 +37,16 @@ export function Header({ locale, name, links, labels }: HeaderProps) {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const homeHref = pageHref(locale, "");
   const close = () => setOpenedOn(null);
+  const homeLabel = upper(links.find((link) => link.href === homeHref)?.label ?? labels.homeLink, locale);
+  /** Vizyon sahnesi bu linkleri yakalayabilir: ipucunda görünen ad. */
+  const target = (label: string) => ({ [NAV_TARGET_ATTR]: label });
+
+  // Vizyon sahnesi bir gezinmeyi yakalarsa mobil menü kapanır ki sahne görünsün.
+  useEffect(() => {
+    const onCaught = () => setOpenedOn(null);
+    window.addEventListener(NAV_CAUGHT_EVENT, onCaught);
+    return () => window.removeEventListener(NAV_CAUGHT_EVENT, onCaught);
+  }, []);
 
   // Ana sayfa yalnızca birebir eşleşir; diğerleri alt sayfalarında da aktif kalır.
   const isActive = (href: string) => {
@@ -79,6 +90,7 @@ export function Header({ locale, name, links, labels }: HeaderProps) {
         <div className="flex min-w-0 flex-col justify-center">
           <Link
             href={homeHref}
+            {...target(homeLabel)}
             aria-label={`${name} · ${labels.homeLink}`}
             onClick={close}
             className="flex min-h-9 items-center font-display text-xl font-extrabold whitespace-nowrap [font-stretch:75%] lg:min-h-11"
@@ -97,6 +109,7 @@ export function Header({ locale, name, links, labels }: HeaderProps) {
                   <li key={link.href}>
                     <Link
                       href={link.href}
+                      {...target(upper(link.label, locale))}
                       aria-current={active ? "page" : undefined}
                       className={`type-label relative flex min-h-11 min-w-11 items-center justify-center transition-colors duration-(--dur-fast) hover:text-brass ${active ? "text-cream" : "text-cream-muted"}`}
                     >
@@ -151,6 +164,7 @@ export function Header({ locale, name, links, labels }: HeaderProps) {
                         {/* Üst boşluk, satır maskesinin İ noktasını ve Ğ işaretini kesmesini önler. */}
                         <Link
                           href={link.href}
+                          {...target(upper(link.label, locale))}
                           aria-current={active ? "page" : undefined}
                           onClick={close}
                           className={`type-display-lg inline-block pt-[0.18em] pb-[0.2em] -outline-offset-2 ${active ? "text-cream" : "text-cream-muted"}`}

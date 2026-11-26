@@ -7,6 +7,8 @@ import { RichText } from "@/components/about/RichText";
 import { ScheduleTable } from "@/components/about/ScheduleTable";
 import { SkillMeter } from "@/components/about/SkillMeter";
 import { CinemaVision } from "@/components/about/CinemaVision";
+import { FlightStage } from "@/components/about/FlightStage";
+import { RailMap } from "@/components/about/RailMap";
 import { LineRise, Reveal } from "@/components/motion/Reveal";
 import { SceneSlate } from "@/components/SceneSlate";
 import { publicAssetExists } from "@/lib/assets";
@@ -29,12 +31,15 @@ export default async function AboutPage({ params }: LangParams) {
   const photoSrc = publicAssetExists(about.photo.src) ? about.photo.src : null;
   const percentText = locale === "tr" ? "%{n}" : "{n}%";
 
-  /** Panel künyesi: "01 / 05 — BEN KİMİM" */
+  /** Panel künyesi: "01 / 06 — BEN KİMİM" */
+  const kunyeNo = (n: number) => `${String(n).padStart(2, "0")} / 06`;
   const kunye = (n: number, title: string) => (
     <p className="type-timecode text-cream-muted">
-      {String(n).padStart(2, "0")} / 05 — {U(title)}
+      {kunyeNo(n)} — {U(title)}
     </p>
   );
+  const contactHref = pageHref(locale, "iletisim");
+  const why = about.whyMe;
   const panelTitle = (id: string, text: string) => (
     <h2 id={id} className="type-display-lg mt-6">
       <LineRise>{U(text)}</LineRise>
@@ -93,7 +98,7 @@ export default async function AboutPage({ params }: LangParams) {
       label: U(about.tabs.vision),
       panel: (
         <CinemaVision
-          contactHref={`${pageHref(locale, "iletisim")}?sahne=vizyon`}
+          contactHref={`${contactHref}?sahne=vizyon`}
           labels={{
             button: U(about.vision.button),
             title: U(about.vision.title),
@@ -107,14 +112,26 @@ export default async function AboutPage({ params }: LangParams) {
             exit: U(about.vision.exit),
             startNow: U(about.vision.startNow),
             exitHint: U(about.vision.exitHint),
+            exitHintTarget: U(about.vision.exitHintTarget),
             sceneLabel: about.vision.sceneLabel,
             wizardReadingAlt: about.vision.wizardReadingAlt,
             wizardCastingAlt: about.vision.wizardCastingAlt,
           }}
           intro={
+            /* Ortalanmış jenerik başlığı: pirinç künye · cesur başlık · pirinç ayırıcı · davet. */
             <>
-              {kunye(2, about.vision.title)}
+              <p className="type-timecode text-brass">
+                {kunyeNo(2)} · {U(about.vision.sceneSlate)}
+              </p>
               {panelTitle("baslik-vizyon", about.vision.title)}
+              <span aria-hidden="true" className="mt-8 flex items-center gap-3">
+                <span className="h-px w-14 bg-brass/70 md:w-24" />
+                <span className="size-1.5 rotate-45 bg-brass" />
+                <span className="h-px w-14 bg-brass/70 md:w-24" />
+              </span>
+              <p className="mt-6 max-w-[40ch] font-serif text-[clamp(1.0625rem,1.8vw,1.3125rem)] leading-[1.5] text-cream-muted italic">
+                {about.vision.invite}
+              </p>
             </>
           }
           outro={
@@ -126,11 +143,69 @@ export default async function AboutPage({ params }: LangParams) {
       ),
     },
     {
+      id: "neden-ben",
+      label: U(about.tabs.whyMe),
+      panel: (
+        <div className={panelGap}>
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              {kunye(3, why.title)}
+              {panelTitle("baslik-neden-ben", why.title)}
+            </div>
+            <p className="max-w-[40ch] text-cream-muted md:text-right">{why.lead}</p>
+          </div>
+
+          <section aria-labelledby="baslik-dogru-yol" className="mt-16 xl:mt-24">
+            <h3 id="baslik-dogru-yol" className="type-heading">
+              {why.rails.title}
+            </h3>
+            <div className="mt-8">
+              <RailMap
+                labels={{
+                  figureLabel: why.rails.figureLabel,
+                  focusLabel: why.rails.focusLabel,
+                  focus: {
+                    both: U(why.rails.focus.both),
+                    classic: U(why.rails.focus.classic),
+                    right: U(why.rails.focus.right),
+                  },
+                  start: U(why.rails.start),
+                  classic: { ...why.rails.classic, label: why.rails.classic.label, end: U(why.rails.classic.end) },
+                  right: { ...why.rails.right, label: why.rails.right.label, end: U(why.rails.right.end) },
+                }}
+              />
+            </div>
+          </section>
+
+          <section aria-labelledby="baslik-ucus" className="mt-24 border-t border-seam pt-16 xl:mt-32 xl:pt-24">
+            <h3 id="baslik-ucus" className="max-w-[18ch] font-display text-[clamp(2rem,5.6vw,4.5rem)] leading-[0.98] font-bold tracking-[-0.015em] [font-stretch:87.5%]">
+              <LineRise>{U(why.flight.title)}</LineRise>
+            </h3>
+            <Reveal className="mt-10 xl:mt-14">
+              <FlightStage
+                contactHref={contactHref}
+                labels={{
+                  ...why.flight,
+                  slate: U(why.flight.slate),
+                  petHint: U(why.flight.petHint),
+                  flyHint: U(why.flight.flyHint),
+                  flyHintTouch: U(why.flight.flyHintTouch),
+                  keysHint: U(why.flight.keysHint),
+                  land: U(why.flight.land),
+                  startNow: U(why.flight.startNow),
+                }}
+              />
+            </Reveal>
+          </section>
+        </div>
+      ),
+    },
+    {
       id: "ilgi-alanlari",
       label: U(about.tabs.interests),
       panel: (
         <div className={panelGap}>
-          {kunye(3, about.interests.title)}
+          {kunye(4, about.interests.title)}
           {panelTitle("baslik-ilgi", about.interests.title)}
           <ul className="mt-14 grid border-t border-seam md:grid-cols-2 md:gap-x-6 xl:mt-20">
             {about.interests.items.map((item, i) => (
@@ -154,7 +229,7 @@ export default async function AboutPage({ params }: LangParams) {
         <div className={panelGap}>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              {kunye(4, about.skills.title)}
+              {kunye(5, about.skills.title)}
               {panelTitle("baslik-yetenekler", about.skills.title)}
             </div>
             <p className="text-cream-muted md:max-w-[30ch] md:text-right">{about.skills.note}</p>
@@ -181,7 +256,7 @@ export default async function AboutPage({ params }: LangParams) {
         <div className={panelGap}>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              {kunye(5, about.tabs.schedule)}
+              {kunye(6, about.tabs.schedule)}
               {panelTitle("baslik-ders-programi", about.schedule.title)}
             </div>
             <p className="flex items-center gap-3 text-cream-muted">
@@ -189,9 +264,10 @@ export default async function AboutPage({ params }: LangParams) {
               {about.schedule.highlightNote}
             </p>
           </div>
-          <p className="type-timecode mt-12 text-cream-muted md:hidden">{U(about.schedule.scrollHint)} →</p>
-          <Reveal className="mt-4 md:mt-14">
-            <ScheduleTable schedule={about.schedule} />
+          <p className="type-timecode mt-12 text-brass md:mt-14">{U(about.schedule.cellHint)}</p>
+          <p className="type-timecode mt-2 text-cream-muted md:hidden">{U(about.schedule.scrollHint)} →</p>
+          <Reveal className="mt-4">
+            <ScheduleTable schedule={about.schedule} projectsHref={pageHref(locale, "projeler")} />
           </Reveal>
         </div>
       ),

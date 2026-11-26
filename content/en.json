@@ -99,7 +99,7 @@
       "alt": "Portrait photo of Furkan Altay",
       "label": "Frame 01 · Portrait · 4:5"
     },
-    "tabs": { "whoAmI": "Who I Am", "vision": "My Vision", "interests": "My Interests", "skills": "My Skills", "schedule": "Course Schedule" },
+    "tabs": { "whoAmI": "Who I Am", "vision": "My Vision", "whyMe": "Why Me?", "interests": "My Interests", "skills": "My Skills", "schedule": "Course Schedule" },
     "tabsLabel": "About sections",
     "whoAmI": {
       "title": "Who I Am",
@@ -132,7 +132,83 @@
       "wizardReadingAlt": "Illustration of a wise, white-bearded wizard with glasses reading a glowing book",
       "wizardCastingAlt": "Illustration of the wise wizard, now serious, casting a golden spell swirl from his wand",
       "exitHint": "Click again to exit / ESC",
+      "exitHintTarget": "Next stop: {target} · click again to go / ESC",
+      "invite": "Take your seat; when the curtain opens, let's watch my vision together.",
       "sceneLabel": "Vision scene: cinema auditorium"
+    },
+    "whyMe": {
+      "title": "Why Me?",
+      "lead": "Two rails lead to the same goal. The difference is the time spent on the way and how clear the destination is.",
+      "rails": {
+        "title": "The Right Path Map",
+        "figureLabel": "Two-rail process comparison: the classic scattered method and the right path with AI",
+        "focusLabel": "Focus",
+        "focus": {
+          "both": "Both",
+          "classic": "Classic",
+          "right": "Right Path"
+        },
+        "start": "Start · The need",
+        "classic": {
+          "label": "Rail A · Classic Scattered Method",
+          "end": "Scattered result",
+          "stops": [
+            {
+              "title": "Research dozens of tools",
+              "text": "Searching by trial and error for the tool that might work."
+            },
+            {
+              "title": "Manual repetition",
+              "text": "Doing the same job by hand, from scratch, every time."
+            },
+            {
+              "title": "Disconnected attempts",
+              "text": "Half-finished experiments that never connect."
+            },
+            {
+              "title": "Lost time",
+              "text": "Hours go into searching, not into results."
+            }
+          ]
+        },
+        "right": {
+          "label": "Rail B · The Right Path with AI & Ready-Made Systems",
+          "end": "Clear result",
+          "stops": [
+            {
+              "title": "A map tailored to the need",
+              "text": "First clarify what you actually need, then draw the path together."
+            },
+            {
+              "title": "A ready AI system",
+              "text": "A working system built with the right tools and adapted to your work."
+            },
+            {
+              "title": "Fast use with understanding",
+              "text": "Grasp how the system works and use it in your own work right away."
+            }
+          ]
+        }
+      },
+      "flight": {
+        "title": "While your competitors walk, wouldn't you rather fly?",
+        "sceneLabel": "Flight scene: the wizard and Şahgaga",
+        "slate": "Scene — Flight",
+        "petHint": "Click Şahgaga to pet it",
+        "petButton": "Pet Şahgaga",
+        "flyHint": "Move your cursor and Şahgaga glides after it",
+        "flyHintTouch": "Tap a spot and Şahgaga glides there",
+        "keysHint": "Arrow keys steer it too",
+        "petted": "Şahgaga is happy! The wizard climbs on its back.",
+        "flying": "Flight started.",
+        "landed": "Şahgaga has landed.",
+        "land": "Land",
+        "startNow": "Let's start now",
+        "wizardAlt": "Illustration of a chibi wizard waiting calmly with his wand",
+        "idleAlt": "Illustration of a cute Şahgaga waiting calmly with its wings slightly open",
+        "happyAlt": "Şahgaga smiling happily with closed eyes, small hearts above its head",
+        "flyAlt": "Şahgaga gliding with a laughing wizard raising his wand on its back"
+      }
     },
     "interests": {
       "title": "My Interests",
@@ -177,6 +253,143 @@
       "scrollHint": "Scroll sideways to see the table",
       "highlightNote": "Burgundy edge: the course this site was built for",
       "highlightCode": "MBIL 113",
+      "cellHint": "Tap a course to open its details",
+      "dialog": {
+        "close": "Close",
+        "when": "Day / Time",
+        "room": "Room",
+        "instructor": "Instructor",
+        "topics": "Covered in class",
+        "projectsLink": "See my work from this course",
+        "open": "Open course details"
+      },
+      "courses": [
+        {
+          "code": "MBIL 101",
+          "summary": "The core course that builds programming logic through Python: breaking a problem into steps and explaining it to a computer.",
+          "sections": [
+            {
+              "heading": "What is Python?",
+              "text": "Python is a general-purpose programming language known for its clean, readable syntax. It is used everywhere from automation and data analysis to the web and AI.",
+              "topics": [
+                "Algorithms",
+                "Variables",
+                "Loops",
+                "Functions"
+              ]
+            }
+          ],
+          "projects": false
+        },
+        {
+          "code": "MBIL 103",
+          "summary": "Storing and querying data in an orderly way: an introduction to relational database thinking.",
+          "sections": [
+            {
+              "heading": "What is Microsoft Access?",
+              "text": "Microsoft Access is a relational database management application in the Office family. It stores data in tables and makes it usable through queries, forms and reports.",
+              "topics": [
+                "Tables",
+                "Relationships",
+                "Queries",
+                "Forms",
+                "Reports"
+              ]
+            }
+          ],
+          "projects": false
+        },
+        {
+          "code": "MBIL 111",
+          "summary": "The two office tools used most in daily and professional life: Word and Excel.",
+          "sections": [
+            {
+              "heading": "What is Microsoft Word?",
+              "text": "Microsoft Word is a word processor used to write text and prepare professional documents.",
+              "topics": [
+                "Professional document editing"
+              ]
+            },
+            {
+              "heading": "What is Microsoft Excel?",
+              "text": "Microsoft Excel is a spreadsheet program for organising data in rows and columns and calculating with formulas.",
+              "topics": [
+                "Tables",
+                "Formulas",
+                "Data analysis"
+              ]
+            }
+          ],
+          "projects": false
+        },
+        {
+          "code": "MBIL 105",
+          "summary": "Image editing and digital design with Photoshop; six hands-on works across the term.",
+          "sections": [
+            {
+              "heading": "What is Adobe Photoshop?",
+              "text": "Adobe Photoshop is a pixel-based image editor used for photo editing, retouching and digital design.",
+              "topics": [
+                "History Brush",
+                "Product Showcase",
+                "Sketch Colouring",
+                "Smart Object",
+                "Image Stack",
+                "Web Interface"
+              ]
+            }
+          ],
+          "projects": true
+        },
+        {
+          "code": "MBIL 113",
+          "summary": "The site you are browsing right now is this course's midterm project.",
+          "sections": [
+            {
+              "heading": "Fundamentals of web design",
+              "text": "The path of a web page from skeleton to launch: content is built with HTML, styled with CSS and designed to fit every screen.",
+              "topics": [
+                "HTML",
+                "CSS",
+                "Responsive design",
+                "SEO / GEO",
+                "AI-assisted development"
+              ]
+            }
+          ],
+          "projects": false
+        },
+        {
+          "code": "TDB 101",
+          "summary": "A core course on Turkish spelling and punctuation rules and clear, effective written and spoken expression.",
+          "sections": [],
+          "projects": false
+        },
+        {
+          "code": "ATA 101",
+          "summary": "The path from the late Ottoman period to the founding of the Republic, and the foundations of Atatürk's principles.",
+          "sections": [],
+          "projects": false
+        },
+        {
+          "code": "YBD 121",
+          "summary": "Beginner-level English focused on basic grammar, vocabulary and everyday communication.",
+          "sections": [],
+          "projects": false
+        },
+        {
+          "code": "MYO 123",
+          "summary": "Builds physical thinking through core mechanics concepts such as motion, force and energy.",
+          "sections": [],
+          "projects": false
+        },
+        {
+          "code": "MYO 131",
+          "summary": "Mathematics topics such as numbers, equations and functions that also underpin programming.",
+          "sections": [],
+          "projects": false
+        }
+      ],
       "headers": {
         "day": "Day",
         "time": "Time",
