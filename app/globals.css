@@ -136,6 +136,21 @@
   }
 }
 
+/* Okuma modu girişi: yalnızca ilk açılışta bir kez opaklık (DESIGN.md › Okuma Kuralı). */
+@keyframes reading-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@utility reading-enter {
+  animation: reading-fade var(--dur-base) var(--ease-credit) 120ms both;
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 200ms;
+    animation-delay: 0ms;
+  }
+}
+
 @layer base {
   html {
     background-color: var(--color-velvet);

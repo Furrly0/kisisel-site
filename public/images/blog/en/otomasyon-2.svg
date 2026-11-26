@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0" y="0" width="1600" height="900" fill="#0D0A0B" stroke="none" stroke-width="1"/>
+<polyline points="24,50 24,24 50,24" fill="none" stroke="#C9A46C" stroke-width="2"/><polyline points="1576,50 1576,24 1550,24" fill="none" stroke="#C9A46C" stroke-width="2"/><polyline points="24,850 24,876 50,876" fill="none" stroke="#C9A46C" stroke-width="2"/><polyline points="1576,850 1576,876 1550,876" fill="none" stroke="#C9A46C" stroke-width="2"/>
+<rect x="80" y="70" width="1440" height="740" fill="#171113" stroke="#2D2024" stroke-width="1"/>
+<text x="120" y="120" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Ready-made AI systems · one day</text>
+<text x="1480" y="120" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="20" font-weight="400" fill="#A6969A" text-anchor="end" letter-spacing="1">MONDAY</text>
+<line x1="80" y1="152" x2="1520" y2="152" stroke="#2D2024" stroke-width="1"/>
+<line x1="220" y1="196" x2="220" y2="776" stroke="#2D2024" stroke-width="1"/>
+<text x="190" y="226" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" font-weight="400" fill="#C9A46C" text-anchor="end" letter-spacing="0">07:30</text>
+<rect x="214" y="209" width="12" height="12" fill="#B8293D" stroke="none" stroke-width="1"/>
+<text x="262" y="226" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="29" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Morning briefing</text>
+<text x="262" y="264" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="0">Calendar, weather and a digest of important email in one message</text>
+<rect x="1327" y="200" width="153" height="36" fill="none" stroke="#2D2024" stroke-width="1.5"/>
+<text x="1403.5" y="225" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="400" fill="#A6969A" text-anchor="middle" letter-spacing="1">AUTOMATIC</text>
+<line x1="262" y1="298" x2="1480" y2="298" stroke="#2D2024" stroke-width="1"/>
+<text x="190" y="342" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" font-weight="400" fill="#C9A46C" text-anchor="end" letter-spacing="0">10:00</text>
+<rect x="214" y="325" width="12" height="12" fill="#B8293D" stroke="none" stroke-width="1"/>
+<text x="262" y="342" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="29" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Class and meeting notes</text>
+<text x="262" y="380" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="0">The recording is transcribed, to-dos go into the task list</text>
+<rect x="1327" y="316" width="153" height="36" fill="none" stroke="#2D2024" stroke-width="1.5"/>
+<text x="1403.5" y="341" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="400" fill="#A6969A" text-anchor="middle" letter-spacing="1">AUTOMATIC</text>
+<line x1="262" y1="414" x2="1480" y2="414" stroke="#2D2024" stroke-width="1"/>
+<text x="190" y="458" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" font-weight="400" fill="#C9A46C" text-anchor="end" letter-spacing="0">13:00</text>
+<rect x="214" y="441" width="12" height="12" fill="#B8293D" stroke="none" stroke-width="1"/>
+<text x="262" y="458" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="29" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Receipts and invoices</text>
+<text x="262" y="496" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="0">Date, vendor and amount are read from a photo into a spreadsheet</text>
+<rect x="1327" y="432" width="153" height="36" fill="none" stroke="#2D2024" stroke-width="1.5"/>
+<text x="1403.5" y="457" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="400" fill="#A6969A" text-anchor="middle" letter-spacing="1">AUTOMATIC</text>
+<line x1="262" y1="530" x2="1480" y2="530" stroke="#2D2024" stroke-width="1"/>
+<text x="190" y="574" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" font-weight="400" fill="#C9A46C" text-anchor="end" letter-spacing="0">17:00</text>
+<rect x="214" y="557" width="12" height="12" fill="#B8293D" stroke="none" stroke-width="1"/>
+<text x="262" y="574" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="29" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Customer questions</text>
+<text x="262" y="612" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="0">Draft replies are prepared and wait to be sent</text>
+<rect x="1340" y="548" width="140" height="36" fill="none" stroke="#C9A46C" stroke-width="1.5"/>
+<text x="1410" y="573" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="400" fill="#C9A46C" text-anchor="middle" letter-spacing="1">NEEDS OK</text>
+<line x1="262" y1="646" x2="1480" y2="646" stroke="#2D2024" stroke-width="1"/>
+<text x="190" y="690" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" font-weight="400" fill="#C9A46C" text-anchor="end" letter-spacing="0">21:00</text>
+<rect x="214" y="673" width="12" height="12" fill="#B8293D" stroke="none" stroke-width="1"/>
+<text x="262" y="690" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="29" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Weekly plan</text>
+<text x="262" y="728" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="0">Open tasks are suggested for the coming days</text>
+<rect x="1314" y="664" width="166" height="36" fill="none" stroke="#2D2024" stroke-width="1.5"/>
+<text x="1397" y="689" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="400" fill="#A6969A" text-anchor="middle" letter-spacing="1">SUGGESTION</text>
+<text x="80" y="866" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="1">FIG 06 — A DAY WITH READY-MADE SYSTEMS</text>
+<text x="1520" y="866" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="400" fill="#A6969A" text-anchor="end" letter-spacing="1">ILLUSTRATIVE UI · FURKAN ALTAY</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0" y="0" width="1600" height="900" fill="#0D0A0B" stroke="none" stroke-width="1"/>
+<polyline points="24,50 24,24 50,24" fill="none" stroke="#C9A46C" stroke-width="2"/><polyline points="1576,50 1576,24 1550,24" fill="none" stroke="#C9A46C" stroke-width="2"/><polyline points="24,850 24,876 50,876" fill="none" stroke="#C9A46C" stroke-width="2"/><polyline points="1576,850 1576,876 1550,876" fill="none" stroke="#C9A46C" stroke-width="2"/>
+<rect x="80" y="70" width="1440" height="740" fill="#171113" stroke="#2D2024" stroke-width="1"/>
+<text x="120" y="120" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">claude-code — ~/kisisel-site</text>
+<text x="1480" y="120" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="20" font-weight="400" fill="#C9A46C" text-anchor="end" letter-spacing="1">● session active</text>
+<line x1="80" y1="152" x2="1520" y2="152" stroke="#2D2024" stroke-width="1"/>
+<text x="124" y="220" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" xml:space="preserve"><tspan fill="#C9A46C">&gt; </tspan><tspan fill="#F3ECE6">claude</tspan></text>
+<text x="124" y="264" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" xml:space="preserve"><tspan fill="#A6969A">  CLAUDE.md loaded · skills available</tspan></text>
+<text x="124" y="340" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" xml:space="preserve"><tspan fill="#C9A46C">&gt; </tspan><tspan fill="#F3ECE6">Follow the reading rule in DESIGN.md, build the blog post page</tspan></text>
+<rect x="124" y="400" width="12" height="12" fill="#B8293D"/>
+<text x="158" y="416" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Read</text>
+<text x="284" y="416" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" xml:space="preserve"><tspan fill="#A6969A">DESIGN.md · PRODUCT.md · content/tr.json</tspan><tspan fill="#34D399"></tspan></text>
+<rect x="124" y="448" width="12" height="12" fill="#B8293D"/>
+<text x="158" y="464" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Plan</text>
+<text x="284" y="464" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" xml:space="preserve"><tspan fill="#A6969A">route · content · figures · SEO</tspan><tspan fill="#34D399"></tspan></text>
+<rect x="124" y="496" width="12" height="12" fill="#B8293D"/>
+<text x="158" y="512" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Write</text>
+<text x="284" y="512" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" xml:space="preserve"><tspan fill="#A6969A">app/[lang]/blog/[slug]/page.tsx</tspan><tspan fill="#34D399">  +182</tspan></text>
+<rect x="124" y="544" width="12" height="12" fill="#B8293D"/>
+<text x="158" y="560" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Edit</text>
+<text x="284" y="560" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" xml:space="preserve"><tspan fill="#A6969A">content/tr.json</tspan><tspan fill="#34D399">  +64</tspan></text>
+<rect x="124" y="592" width="12" height="12" fill="#B8293D"/>
+<text x="158" y="608" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Bash</text>
+<text x="284" y="608" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" xml:space="preserve"><tspan fill="#A6969A">npm run typecheck &amp;&amp; npm run build</tspan><tspan fill="#34D399"></tspan></text>
+<text x="158" y="672" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" xml:space="preserve"><tspan fill="#34D399">✓ </tspan><tspan fill="#34D399">Build passed — every page exported statically</tspan></text>
+<text x="124" y="752" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="26" xml:space="preserve"><tspan fill="#C9A46C">&gt; </tspan></text>
+<rect x="158" y="728" width="15" height="30" fill="#C9A46C" stroke="none" stroke-width="1"/>
+<text x="80" y="866" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="1">FIG 01 — A CLAUDE CODE SESSION</text>
+<text x="1520" y="866" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="400" fill="#A6969A" text-anchor="end" letter-spacing="1">ILLUSTRATIVE UI · FURKAN ALTAY</text>
+</svg>

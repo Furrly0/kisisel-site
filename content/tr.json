@@ -296,39 +296,152 @@
   "blog": {
     "slate": "Blog",
     "heading": "Blog",
-    "lead": "Bilişim yazıları: yapay zekâ, web geliştirme, reklamcılık ve otomasyon.",
+    "lead": "Bilişim yazıları: yapay zekâ ile web geliştirme, Meta reklamcılığı ve günlük hayatı kolaylaştıran otomasyonlar.",
+    "indexLabel": "Yazı indeksi",
+    "postLabel": "Yazı",
     "readMore": "Yazıyı oku",
+    "readingTime": "{n} dk okuma",
+    "publishedOn": "Yayın tarihi",
+    "byline": "Yazan",
+    "figure": "Şekil",
     "end": "Son",
+    "endNote": "Okuduğunuz için teşekkürler. Soru ya da düşünceleriniz için iletişim sayfasından yazabilirsiniz.",
+    "prev": "Önceki yazı",
     "next": "Sonraki yazı",
+    "allPosts": "Tüm yazılar",
+    "postNav": "Yazılar arası geçiş",
     "posts": [
       {
         "slug": "yapay-zeka-destekli-web-gelistirme",
+        "category": "Web Geliştirme",
+        "date": "2026-10-08",
         "title": "Yapay Zekâ Destekli Web Geliştirme: Fikirden Yayına",
-        "summary": "Claude Code, skill'ler ve modern iş akışı.",
-        "body": [],
+        "description": "Bu siteyi Claude Code, skill'ler ve DESIGN.md ile nasıl kurduğumu anlatıyorum: yazılı tasarım sözleşmesi, net istekler, typecheck ve build kontrolü, statik yayın.",
+        "dek": "Bu siteyi yaparken kullandığım akış: önce yazılı bir tasarım sözleşmesi, sonra Claude Code ve skill'ler, en sonda derleme ve yayın.",
+        "body": [
+          "Bu sitenin ilk satır kodunu yazmadan önce iki dosya yazdım: `PRODUCT.md` ve `DESIGN.md`. İlki sitenin kim için ve neden yapıldığını, ikincisi nasıl görüneceğini anlatıyor. Yapay zekâ ile geliştirme yaparken öğrendiğim en önemli şey şu oldu: model ne kadar iyi olursa olsun, ona net bir çerçeve vermezseniz size ortalama bir şey verir. Ortalama da çoğu zaman mor-pembe bir gradient, yuvarlak köşeli kartlar ve ortalanmış bir \"Merhaba, ben…\" başlığı demek.",
+          "## Önce yazılı bir sözleşme",
+          "`DESIGN.md` bu projede bir sözleşme gibi çalışıyor. İçinde renk paleti onaltılık kodlarıyla (`#0D0A0B` zemin, `#B8293D` bordo, `#C9A46C` pirinç), dört font ailesi ve her birinin görevi, hareket süreleri ve yasaklar var. Örneğin \"blog gövdesinde Archivo yok, hareket yok\" kuralı sayesinde şu an okuduğunuz sayfa sakin kalıyor. Kuralı bir kez yazınca her yeni sayfada tekrar anlatmam gerekmiyor.",
+          "```md\n## Typography\n- reading: Source Serif 4, 1.1875rem, satır yüksekliği 1.7\n- Okuma Kuralı: Blog gövdesinde Archivo yok, hareket yok.",
+          "## Claude Code ile çalışmak",
+          "Claude Code, terminalde çalışan bir kodlama asistanı. Proje klasörünü okuyabiliyor, dosya oluşturup düzenleyebiliyor ve `npm run build` gibi komutları kendisi çalıştırıp çıktıya göre hatayı düzeltebiliyor. Proje kökündeki `CLAUDE.md` dosyası ise her oturumun başında okunan kalıcı talimatlar: teknoloji yığını, sayfa listesi, renk kuralları. Böylece her oturuma sıfırdan başlamıyorum.",
+          "[figure 1]",
+          "Benim için asıl fark, isteği nasıl yazdığımda ortaya çıktı. \"Güzel bir blog sayfası yap\" yerine \"DESIGN.md'deki okuma kuralına uy, satır genişliği 65ch olsun, üstte ince bir ilerleme çubuğu ekle\" dediğimde sonuç ilk denemede kullanılabilir oluyor. Belirsiz istek, belirsiz kod üretiyor.",
+          "Büyük bir işi de tek istekte vermiyorum. Önce asistandan bir plan istiyorum: hangi dosyalar değişecek, hangi bileşen nereye gidecek. Planı okuyup onayladıktan sonra kod yazılmaya başlıyor. Bu küçük adım, yanlış yöne giden yarım saatlik bir çalışmayı daha baştan durduruyor.",
+          "## Skill'ler: tekrar eden bilgiyi paketlemek",
+          "Skill'ler, belirli bir iş için hazırlanmış talimat paketleri. Bir klasörde `SKILL.md` dosyası ve gerekirse yardımcı betikler bulunuyor; asistan ilgili işe geldiğinde bu talimatları yüklüyor. Bu projede tasarım kararları için `impeccable` ve `ui-ux-pro-max` skill'lerini kullandım. İlki jenerik \"yapay zekâ görünümünden\" kaçmak için bir kontrol listesi gibi çalışıyor, ikincisi erişilebilirlik, kontrast ve tipografi konularında somut kurallar veriyor.",
+          "[figure 2]",
+          "## Kontrol hâlâ bende",
+          "Yapay zekâ kodu yazıyor ama son kararı ben veriyorum. Her değişiklikten sonra üç şeye bakıyorum:",
+          "- `npm run typecheck`: TypeScript hatası var mı?",
+          "- `npm run build`: Tüm sayfalar statik olarak üretilebiliyor mu?",
+          "- Tarayıcıda 375, 768 ve 1280 piksel genişlikte sayfa gerçekten nasıl görünüyor?",
+          "Model bazen var olmayan bir fonksiyon uyduruyor ya da Next.js'in eski bir sürümüne göre kod yazıyor. Bu yüzden güncel dokümantasyona bakmadan bir öneriyi kabul etmiyorum. Bir de git var: her anlamlı adımı ayrı bir commit olarak kaydediyorum, beğenmediğim bir değişikliği tek komutla geri alabiliyorum.",
+          "## Yayına giden son adım",
+          "Site `output: 'export'` ayarıyla tamamen statik HTML olarak üretiliyor; sunucuda çalışan bir kod yok. Ortaya çıkan `out` klasörü herhangi bir statik barındırma hizmetine yüklenebiliyor. İletişim formu bile Formspree üzerinden çalışıyor, ayrı bir backend gerekmiyor.",
+          "> Yapay zekâ işi hızlandırıyor ama düşünmenin yerini almıyor.",
+          "Bu süreçten çıkardığım ders basit. Ne istediğini yazıya dökebilen biri, bu araçlarla tek başına küçük bir ekibin işini yapabiliyor. Yazıya dökemeyen biri ise yalnızca daha hızlı ortalama üretiyor."
+        ],
         "screenshots": [
-          { "src": "/images/blog/web-gelistirme-1.webp", "alt": "Claude Code ile geliştirme ortamının ekran görüntüsü", "caption": "Claude Code ile geliştirme ortamı." },
-          { "src": "/images/blog/web-gelistirme-2.webp", "alt": "Skill'lerle yürütülen iş akışının ekran görüntüsü", "caption": "Skill'lerle yürütülen modern iş akışı." }
+          {
+            "src": "/images/blog/tr/web-gelistirme-1.svg",
+            "alt": "Claude Code terminal oturumu: DESIGN.md'deki okuma kuralına uyarak blog sayfası yapma isteği, ardından dosya okuma, plan, yazma ve build adımları ile başarılı derleme mesajı",
+            "caption": "Bir Claude Code oturumu: istek, okunan dosyalar, yapılan değişiklikler ve sonunda başarılı derleme. (Temsili ekran.)"
+          },
+          {
+            "src": "/images/blog/tr/web-gelistirme-2.svg",
+            "alt": "Altı adımlı iş akışı diyagramı: Fikir, PRODUCT.md, DESIGN.md, skill'ler, kod ve kontrol, yayın; kontrol adımından DESIGN.md'ye kesikli geri bildirim oku",
+            "caption": "Fikirden yayına iş akışı. Derleme ya da tarayıcı kontrolünde çıkan sorunlar önce DESIGN.md'ye geri döner."
+          }
         ]
       },
       {
         "slug": "yapay-zeka-meta-reklamciligi",
+        "category": "Dijital Pazarlama",
+        "date": "2026-10-15",
         "title": "Yapay Zekâ ile Sosyal Medya & Meta Reklamcılığında Yeni Dönem",
-        "summary": "Hedefleme, görsel üretimi ve kampanya optimizasyonu.",
-        "body": [],
+        "description": "Meta reklamlarında yapay zekânın değiştirdikleri: Advantage+ ile hedef kitle sinyalleri, dil modeliyle kitle analizi, kreatif varyasyon üretimi ve doğru kurulmuş A/B testleri.",
+        "dek": "Hedef kitleyi elle daraltmak yerine algoritmaya doğru sinyali vermek, kreatifi tek görselden bir varyasyon setine çevirmek ve kararı A/B testine bırakmak.",
+        "body": [
+          "Birkaç yıl önce Meta'da reklam vermek büyük ölçüde hedefleme ayarlarıyla uğraşmak demekti: yaş aralığı, ilgi alanları, konum, tek tek seçilen davranışlar. Bugün Reklam Yöneticisi'ni açtığınızda Advantage+ adı taşıyan birçok seçeneğin varsayılan olarak açık geldiğini görüyorsunuz. Bu, işin bir kısmının artık makine öğrenmesine bırakıldığı anlamına geliyor. Reklamcının görevi de değişiyor: ayar yapmaktan çok, algoritmaya doğru malzemeyi vermek.",
+          "## Hedef kitle: daraltmak yerine sinyal vermek",
+          "Advantage+ kitle seçeneğinde girdiğiniz yaş, konum ya da ilgi alanı bilgisi kesin bir sınır değil, bir öneri olarak kullanılıyor. Sistem, reklamı kimin gerçekten tıkladığına ve satın aldığına bakarak kitleyi kendisi genişletiyor. Bu yüzden asıl önemli olan, sitede neler olduğunu Meta'ya doğru aktarmak. Meta Pixel ve Conversions API ile gönderilen `ViewContent`, `AddToCart` ve `Purchase` gibi olaylar, algoritmanın öğrendiği yer.",
+          "[figure 1]",
+          "Yapay zekâ burada ikinci bir rolde de işe yarıyor: analiz. Müşteri yorumlarını, sık sorulan soruları ya da rakiplerin Reklam Kütüphanesi'ndeki metinlerini bir dil modeline verip \"Bu ürünü kim, hangi sorunu çözmek için alıyor?\" diye sorduğumda aklıma gelmeyen kitle açıları çıkıyor. Bu açılar doğrudan bir hedefleme ayarına dönüşmüyor ama kreatifin dilini belirliyor.",
+          "## Kreatif: tek görselden varyasyon setine",
+          "Hedefleme otomatikleştikçe kampanyayı kazandıran şey büyük ölçüde kreatifin kendisi oluyor. Yapay zekâ ile aynı ürün için farklı açılardan metin ve görsel varyasyonları üretmek artık dakikalar sürüyor. Bir kreatif setini genellikle şöyle kuruyorum:",
+          "- Sorun odaklı bir versiyon (\"Sabah yine mi geç kaldın?\")",
+          "- Sonuç odaklı bir versiyon (ürün kullanıldıktan sonraki hâl)",
+          "- Sosyal kanıt versiyonu (gerçek bir kullanıcı yorumu)",
+          "- Aynı fikrin kare, dikey ve hikâye formatlarına uyarlanmış hâlleri",
+          "Photoshop'un üretken dolgu araçlarıyla bir ürün fotoğrafının arka planını değiştirmek ya da görseli dikey formata genişletmek de bu sürecin parçası. Dikkat ettiğim tek şey, ürünü olduğundan farklı göstermemek. Yapay zekâ ile üretilen görsel ikna edici olabilir, ama müşteri kutuyu açtığında gördüğü şeyle aynı olmalı.",
+          "## A/B testi: tahmini veriyle değiştirmek",
+          "Hangi kreatifin daha iyi olduğunu tahmin etmek yerine test etmek gerekiyor. Meta'nın A/B test aracı kitleyi rastgele gruplara bölüp her gruba yalnızca bir versiyonu gösteriyor; böylece iki versiyon aynı kişiler için yarışmıyor. Test kurarken kendime koyduğum kurallar şunlar:",
+          "1. Tek seferde tek bir değişkeni değiştir: ya görsel ya metin ya da kitle.",
+          "2. Başarı ölçütünü baştan seç: tıklama oranı mı, dönüşüm başına maliyet mi?",
+          "3. Sonucu ilk iki günde değil, yeterli veri biriktikten sonra değerlendir.",
+          "[figure 2]",
+          "Testin sonucunu da yine bir dil modeline yorumlatabiliyorum. \"B versiyonu neden daha ucuza dönüşüm getirmiş olabilir?\" sorusu yeni bir hipotez, yeni bir hipotez de yeni bir test demek. Böylece kampanya bir kez kurulup unutulan bir şey olmaktan çıkıp sürekli öğrenen bir döngüye dönüşüyor.",
+          "## Benim çıkardığım sonuç",
+          "Yapay zekâ reklamcılığı kolaylaştırmadı, odağını değiştirdi. Butonlara tıklayarak yapılan işin büyük kısmını artık sistem yapıyor. Geriye ürünü ve müşteriyi gerçekten anlamak, dürüst kreatifler hazırlamak ve sonuçları doğru okumak kalıyor. Bunlar hâlâ insan işi.",
+          "Bir öğrenci olarak bu konuyu kendi küçük denemelerimle ve Meta'nın ücretsiz Blueprint eğitimleriyle öğreniyorum. Gördüğüm şu: araçlar her yıl değişiyor ama iyi bir reklamın temeli değişmiyor. Doğru kişiye, doğru zamanda, dürüst bir mesaj."
+        ],
         "screenshots": [
-          { "src": "/images/blog/meta-reklam-1.webp", "alt": "Reklam hedefleme ayarlarının ekran görüntüsü", "caption": "Reklam hedefleme ayarları." },
-          { "src": "/images/blog/meta-reklam-2.webp", "alt": "Kampanya optimizasyonu panelinin ekran görüntüsü", "caption": "Kampanya optimizasyonu görünümü." }
+          {
+            "src": "/images/blog/tr/meta-reklam-1.svg",
+            "alt": "Hedef kitle analizi paneli: uyum düzeyine göre sıralanmış beş kitle segmenti, Pixel ve Conversions API olayları, açık durumda Advantage+ kitle anahtarı ve yaş ile konum önerisi",
+            "caption": "Kitle segmentleri, algoritmaya giden sinyaller ve Advantage+ kitle önerisi. Değerler temsilidir, gerçek bir reklam hesabına ait değildir."
+          },
+          {
+            "src": "/images/blog/tr/meta-reklam-2.svg",
+            "alt": "A/B testi karşılaştırması: sorun odaklı A ve sonuç odaklı B kreatifleri, tıklama oranı, tıklama başına ve dönüşüm başına maliyet çubukları; B versiyonu kazanan olarak işaretli",
+            "caption": "Tek değişkenli bir A/B testi: yalnızca görsel değişiyor, ölçüt baştan seçiliyor. Rakamlar temsilidir."
+          }
         ]
       },
       {
         "slug": "yapay-zeka-ve-otomasyon",
+        "category": "Otomasyon",
+        "date": "2026-10-22",
         "title": "Yapay Zekânın Günlük Hayatımıza Etkisi ve Otomasyon Sistemleri",
-        "summary": "Gündelik ve iş süreçlerinde hazır yapay zekâ otomasyonları.",
-        "body": [],
+        "description": "Yapay zekâ günlük hayatta en çok fark edilmediği yerde işe yarıyor. Tetikleyici, koşul ve eylemden oluşan otomasyonlar, gündelik örnekler ve profesyoneller için hazır sistemler.",
+        "dek": "Yapay zekâ en çok fark edilmediği yerde işe yarıyor: gelen kutusunda, takvimde, tekrar eden küçük işlerde. Bir otomasyonun parçalarını ve hazır sistemlerle nereden başlanabileceğini anlatıyorum.",
+        "body": [
+          "Yapay zekâ denince çoğu insanın aklına bir sohbet penceresi geliyor: soru soruyorsunuz, cevap alıyorsunuz. Oysa günlük hayatta en çok işe yarayan kullanım, bir pencere açmayı bile gerektirmeyen kullanım. Telefonun galeride \"fatura\" diye arama yapabilmesi, e-posta uygulamasının uzun bir yazışmayı üç satırda özetlemesi, toplantı uygulamasının konuşmayı yazıya dökmesi… Bunların hepsi arka planda çalışan yapay zekâ. Çoğu zaman bunun yapay zekâ olduğunu fark etmiyoruz bile; yalnızca işin daha az zaman aldığını görüyoruz.",
+          "## Bir otomasyonun üç parçası",
+          "Zapier, Make, n8n ya da iPhone'daki Kestirmeler uygulaması; otomasyon araçlarının hepsi aynı mantıkla çalışıyor:",
+          "- Tetikleyici, yani \"Ne olduğunda?\": Yeni bir e-posta gelmesi, bir forma yanıt düşmesi, saatin 07:30 olması.",
+          "- Koşul, yani \"Hangi durumda?\": Yalnızca belli bir kişiden gelen e-postalar, yalnızca belli bir tutarın üzerindeki faturalar.",
+          "- Eylem, yani \"Ne yapılsın?\": Bir tabloya satır eklemek, mesaj göndermek, takvime etkinlik koymak.",
+          "Yapay zekâ bu zincire yeni bir halka ekliyor: anlama. Eskiden bir otomasyon yalnızca \"konu satırında 'fatura' geçiyorsa\" gibi katı kurallarla çalışabiliyordu. Şimdi bir dil modeli e-postayı okuyup bunun bir fatura mı, randevu talebi mi, yoksa reklam mı olduğuna karar verebiliyor; içinden tarih ve tutarı çekip bir sonraki adıma düzgün bir veri olarak aktarabiliyor.",
+          "[figure 1]",
+          "## Günlük hayattan örnekler",
+          "Kendi denemelerimde en çok işe yarayan otomasyonlar büyük projeler değil, küçük alışkanlıklar oldu:",
+          "- Sabah 07:30'da o günün takvimi, hava durumu ve önemli e-postaların özeti tek bir mesaj olarak geliyor.",
+          "- Ders ya da toplantı kaydının yazıya dökülmüş hâlinden yapılacaklar listesi çıkarılıp görev uygulamasına ekleniyor.",
+          "- Telefonla çekilen fiş fotoğrafından tarih, işletme ve tutar okunup bir harcama tablosuna yazılıyor.",
+          "- Uzun bir PDF ya da ders notu, sınavdan önce soru-cevap kartlarına dönüştürülüyor.",
+          "Bunların hiçbiri için kod yazmak gerekmiyor. Çoğu, hazır şablonlardan birini seçip kendi hesaplarınızı bağlayarak kuruluyor.",
+          "## Profesyoneller için hazır sistemler",
+          "Vizyonumun bir parçası da tam olarak bu: herkesin otomasyon mühendisi olması gerekmiyor. Bir diş hekimi randevu hatırlatmalarını, bir emlakçı ilanlara gelen soruları, küçük bir işletme sahibi sosyal medya yorumlarına ilk yanıtı hazır bir sisteme devredebilir. Önemli olan, sistemi kurmadan önce işin kendisini anlamak: Hangi adım her gün tekrar ediyor, hangisi gerçekten insan kararı gerektiriyor?",
+          "Hazır sistemin avantajı, işi bilen birinin onu bir kez doğru kurması. Kullanan kişinin arka planda hangi aracın çalıştığını bilmesi gerekmiyor; yalnızca sonucu görüyor ve gerektiğinde onay veriyor. Benim hedefim de bu tür sistemleri kurup kullanıcısına anlaşılır biçimde teslim etmek.",
+          "[figure 2]",
+          "## Dikkat edilmesi gerekenler",
+          "Otomasyon yanlış kurulduğunda hatayı da otomatikleştiriyor. Bu yüzden üç kurala uyuyorum. Birincisi, para gönderen, müşteriye mesaj atan ya da veri silen adımlarda son onay her zaman bende. İkincisi, kişisel verileri hangi servisin işlediğini biliyorum; tanımadığım bir araca e-posta hesabımın tamamına erişim vermiyorum. Üçüncüsü, her otomasyonun ne zaman çalıştığını ve ne yaptığını gösteren bir kayıt tutuyorum; bir şey ters giderse nereye bakacağımı biliyorum.",
+          "> Beş dakika burada, on dakika orada. Bir yılın sonunda bu, insanın kendine ayırabildiği haftalar demek.",
+          "Yapay zekânın günlük hayata etkisi büyük ve gösterişli bir değişimden çok, her gün geri kazanılan küçük zamanlardan oluşuyor. Bu zamanı neye harcayacağımıza ise hâlâ biz karar veriyoruz."
+        ],
         "screenshots": [
-          { "src": "/images/blog/otomasyon-1.webp", "alt": "Bir otomasyon akışının ekran görüntüsü", "caption": "Örnek bir otomasyon akışı." },
-          { "src": "/images/blog/otomasyon-2.webp", "alt": "Hazır bir yapay zekâ otomasyonunun ekran görüntüsü", "caption": "Hazır bir yapay zekâ otomasyonu." }
+          {
+            "src": "/images/blog/tr/otomasyon-1.svg",
+            "alt": "Otomasyon akış diyagramı: yeni e-posta tetikleyicisi, yapay zekâ ile özetleme ve etiketleme, acil mi koşulu; evetse telefona bildirim, hayırsa günlük özete ekleme; altta insan onayı notu",
+            "caption": "Tetikleyici, yapay zekâ adımı, koşul ve eylem. Kritik adımlarda son onay kullanıcıda kalıyor."
+          },
+          {
+            "src": "/images/blog/tr/otomasyon-2.svg",
+            "alt": "Bir günlük zaman çizelgesi: 07:30 sabah brifingi, 10:00 ders notları, 13:00 fiş ve faturalar, 17:00 onay isteyen müşteri yanıtları, 21:00 haftalık plan",
+            "caption": "Hazır yapay zekâ sistemleriyle sıradan bir gün. Müşteriye giden yanıtlar gönderilmeden önce onay bekliyor. (Temsili ekran.)"
+          }
         ]
       }
     ]

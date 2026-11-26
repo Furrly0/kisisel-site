@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0" y="0" width="1600" height="900" fill="#0D0A0B" stroke="none" stroke-width="1"/>
+<polyline points="24,50 24,24 50,24" fill="none" stroke="#C9A46C" stroke-width="2"/><polyline points="1576,50 1576,24 1550,24" fill="none" stroke="#C9A46C" stroke-width="2"/><polyline points="24,850 24,876 50,876" fill="none" stroke="#C9A46C" stroke-width="2"/><polyline points="1576,850 1576,876 1550,876" fill="none" stroke="#C9A46C" stroke-width="2"/>
+<rect x="80" y="70" width="1440" height="740" fill="#171113" stroke="#2D2024" stroke-width="1"/>
+<text x="120" y="120" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Hedef kitle analizi</text>
+<text x="1480" y="120" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="20" font-weight="400" fill="#A6969A" text-anchor="end" letter-spacing="1">TEMSİLİ VERİ</text>
+<line x1="80" y1="152" x2="1520" y2="152" stroke="#2D2024" stroke-width="1"/>
+<text x="120" y="206" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="20" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="1">KİTLE SEGMENTLERİ · UYUM</text>
+<text x="120" y="262" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Yeni taşınan öğrenciler</text>
+<text x="120" y="294" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="0">ev eşyası, uygun fiyat, hızlı teslimat</text>
+<rect x="120" y="314" width="640" height="4" fill="#2D2024" stroke="none" stroke-width="1"/>
+<rect x="120" y="314" width="550" height="4" fill="#B8293D" stroke="none" stroke-width="1"/>
+<text x="940" y="266" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="20" font-weight="400" fill="#C9A46C" text-anchor="end" letter-spacing="1">YÜKSEK</text>
+<text x="120" y="368" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Spor salonu düzenlileri</text>
+<text x="120" y="400" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="0">beslenme, ekipman, sabah rutini</text>
+<rect x="120" y="420" width="640" height="4" fill="#2D2024" stroke="none" stroke-width="1"/>
+<rect x="120" y="420" width="461" height="4" fill="#B8293D" stroke="none" stroke-width="1"/>
+<text x="940" y="372" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="20" font-weight="400" fill="#C9A46C" text-anchor="end" letter-spacing="1">YÜKSEK</text>
+<text x="120" y="474" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Hediye arayanlar</text>
+<text x="120" y="506" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="0">özel günler, son dakika alışverişi</text>
+<rect x="120" y="526" width="640" height="4" fill="#2D2024" stroke="none" stroke-width="1"/>
+<rect x="120" y="526" width="333" height="4" fill="#B8293D" stroke="none" stroke-width="1"/>
+<text x="940" y="478" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="20" font-weight="400" fill="#A6969A" text-anchor="end" letter-spacing="1">ORTA</text>
+<text x="120" y="580" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Fiyat karşılaştıranlar</text>
+<text x="120" y="612" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="0">kupon, kampanya, ücretsiz kargo</text>
+<rect x="120" y="632" width="640" height="4" fill="#2D2024" stroke="none" stroke-width="1"/>
+<rect x="120" y="632" width="243" height="4" fill="#B8293D" stroke="none" stroke-width="1"/>
+<text x="940" y="584" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="20" font-weight="400" fill="#A6969A" text-anchor="end" letter-spacing="1">ORTA</text>
+<text x="120" y="686" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Geniş kitle</text>
+<text x="120" y="718" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="0">sinyalsiz, yalnızca demografik</text>
+<rect x="120" y="738" width="640" height="4" fill="#2D2024" stroke="none" stroke-width="1"/>
+<rect x="120" y="738" width="102" height="4" fill="#B8293D" stroke="none" stroke-width="1"/>
+<text x="940" y="690" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="20" font-weight="400" fill="#A6969A" text-anchor="end" letter-spacing="1">DÜŞÜK</text>
+<line x1="1000" y1="176" x2="1000" y2="786" stroke="#2D2024" stroke-width="1"/>
+<text x="1044" y="206" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="20" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="1">SİNYALLER · PIXEL + CAPI</text>
+<text x="1044" y="258" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="24" font-weight="400" fill="#F3ECE6" text-anchor="start" letter-spacing="0">ViewContent</text>
+<text x="1480" y="258" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="24" font-weight="400" fill="#34D399" text-anchor="end" letter-spacing="0">✓</text>
+<line x1="1044" y1="276" x2="1480" y2="276" stroke="#2D2024" stroke-width="1"/>
+<text x="1044" y="308" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="24" font-weight="400" fill="#F3ECE6" text-anchor="start" letter-spacing="0">AddToCart</text>
+<text x="1480" y="308" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="24" font-weight="400" fill="#34D399" text-anchor="end" letter-spacing="0">✓</text>
+<line x1="1044" y1="326" x2="1480" y2="326" stroke="#2D2024" stroke-width="1"/>
+<text x="1044" y="358" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="24" font-weight="400" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Purchase</text>
+<text x="1480" y="358" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="24" font-weight="400" fill="#34D399" text-anchor="end" letter-spacing="0">✓</text>
+<line x1="1044" y1="376" x2="1480" y2="376" stroke="#2D2024" stroke-width="1"/>
+<text x="1044" y="408" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="24" font-weight="400" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Lead</text>
+<text x="1480" y="408" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="24" font-weight="400" fill="#A6969A" text-anchor="end" letter-spacing="0">—</text>
+<line x1="1044" y1="426" x2="1480" y2="426" stroke="#2D2024" stroke-width="1"/>
+<text x="1044" y="486" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="20" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="1">ADVANTAGE+ KİTLE</text>
+<rect x="1044" y="506" width="64" height="30" fill="none" stroke="#C9A46C" stroke-width="2"/>
+<rect x="1082" y="511" width="21" height="20" fill="#C9A46C" stroke="none" stroke-width="1"/>
+<text x="1130" y="530" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="22" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">AÇIK</text>
+<text x="1044" y="596" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Yaş 18–34 · Antalya +40 km</text>
+<text x="1044" y="630" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="0">kesin sınır değil, başlangıç önerisi</text>
+<text x="1044" y="702" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="20" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="1">AÇI KAYNAĞI</text>
+<text x="1044" y="738" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Yorumlar + SSS → dil modeli analizi</text>
+<text x="80" y="866" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="1">FIG 03 — HEDEF KİTLE ANALİZİ</text>
+<text x="1520" y="866" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="400" fill="#A6969A" text-anchor="end" letter-spacing="1">TEMSİLİ ARAYÜZ · FURKAN ALTAY</text>
+</svg>

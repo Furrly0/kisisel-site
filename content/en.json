@@ -296,39 +296,152 @@
   "blog": {
     "slate": "Blog",
     "heading": "Blog",
-    "lead": "IT writing: artificial intelligence, web development, advertising and automation.",
+    "lead": "IT writing: AI-assisted web development, Meta advertising and automations that make daily life easier.",
+    "indexLabel": "Article index",
+    "postLabel": "Article",
     "readMore": "Read the article",
+    "readingTime": "{n} min read",
+    "publishedOn": "Published",
+    "byline": "By",
+    "figure": "Figure",
     "end": "The End",
+    "endNote": "Thanks for reading. For questions or thoughts, you can write to me from the contact page.",
+    "prev": "Previous article",
     "next": "Next article",
+    "allPosts": "All articles",
+    "postNav": "Article navigation",
     "posts": [
       {
         "slug": "yapay-zeka-destekli-web-gelistirme",
+        "category": "Web Development",
+        "date": "2026-10-08",
         "title": "AI-Assisted Web Development: From Idea to Launch",
-        "summary": "Claude Code, skills and a modern workflow.",
-        "body": [],
+        "description": "How I built this site with Claude Code, skills and DESIGN.md: a written design contract, precise requests, typecheck and build checks, and a static launch.",
+        "dek": "The workflow behind this site: a written design contract first, then Claude Code and skills, and finally the build and launch.",
+        "body": [
+          "Before writing a single line of code for this site, I wrote two files: `PRODUCT.md` and `DESIGN.md`. The first explains who the site is for and why it exists; the second explains how it should look. The most important thing I learned while developing with AI is this: however good the model is, if you don't give it a clear frame, it gives you something average. And average usually means a purple-pink gradient, rounded cards and a centered \"Hi, I'm…\" headline.",
+          "## A written contract comes first",
+          "In this project, `DESIGN.md` works like a contract. It lists the palette with hex codes (`#0D0A0B` background, `#B8293D` burgundy, `#C9A46C` brass), four font families and the job of each, motion durations, and a list of bans. The rule \"no Archivo and no motion in blog body text\" is the reason the page you're reading stays calm. Once a rule is written down, I don't have to explain it again for every new page.",
+          "```md\n## Typography\n- reading: Source Serif 4, 1.1875rem, line height 1.7\n- Reading Rule: no Archivo and no motion in blog body text.",
+          "## Working with Claude Code",
+          "Claude Code is a coding assistant that runs in the terminal. It can read the project folder, create and edit files, run commands like `npm run build` on its own, and fix errors based on the output. The `CLAUDE.md` file at the project root holds persistent instructions that are read at the start of every session: the tech stack, the page list, the color rules. So I never start a session from zero.",
+          "[figure 1]",
+          "The real difference showed up in how I phrased requests. Instead of \"make a nice blog page\", when I say \"follow the reading rule in DESIGN.md, keep lines at 65ch, add a thin progress bar at the top\", the result is usable on the first try. A vague request produces vague code.",
+          "I don't hand over big jobs in one request either. I ask for a plan first, which files change and where components go, and approve it before any code is written. That step stops work heading the wrong way early.",
+          "## Skills: packaging knowledge you repeat",
+          "Skills are instruction packages prepared for a specific job. A folder holds a `SKILL.md` file and, if needed, helper scripts; the assistant loads those instructions when it reaches the relevant task. For design decisions in this project I used the `impeccable` and `ui-ux-pro-max` skills. The first works like a checklist for avoiding the generic \"AI look\", the second gives concrete rules on accessibility, contrast and typography.",
+          "[figure 2]",
+          "## I'm still the one checking",
+          "The AI writes the code, but I make the final call. After every change I look at three things:",
+          "- `npm run typecheck`: are there any TypeScript errors?",
+          "- `npm run build`: can every page be generated statically?",
+          "- In the browser, how does the page actually look at 375, 768 and 1280 pixels wide?",
+          "Sometimes the model invents a function that doesn't exist, or writes code for an older version of Next.js. That's why I don't accept a suggestion without checking the current documentation. Then there's git: I save every meaningful step as its own commit, so I can undo a change I don't like with a single command.",
+          "## The last step to launch",
+          "With the `output: 'export'` setting, the site is generated entirely as static HTML; no code runs on a server. The resulting `out` folder can be uploaded to any static hosting service. Even the contact form runs through Formspree, so no separate backend is needed.",
+          "> AI speeds up the work, but it doesn't replace thinking.",
+          "The lesson I took from this process is simple. Someone who can put what they want into words can do the work of a small team on their own with these tools. Someone who can't just produces average results faster."
+        ],
         "screenshots": [
-          { "src": "/images/blog/web-gelistirme-1.webp", "alt": "Screenshot of a development environment with Claude Code", "caption": "A development environment with Claude Code." },
-          { "src": "/images/blog/web-gelistirme-2.webp", "alt": "Screenshot of a skill-driven workflow", "caption": "A modern workflow driven by skills." }
+          {
+            "src": "/images/blog/en/web-gelistirme-1.svg",
+            "alt": "A Claude Code terminal session: a request to build the blog page following the reading rule in DESIGN.md, followed by read, plan, write and build steps and a successful build message",
+            "caption": "A Claude Code session: the request, the files it read, the changes it made and a successful build at the end. (Illustrative screen.)"
+          },
+          {
+            "src": "/images/blog/en/web-gelistirme-2.svg",
+            "alt": "Six-step workflow diagram: Idea, PRODUCT.md, DESIGN.md, skills, code and check, launch; a dashed feedback arrow runs from the check step back to DESIGN.md",
+            "caption": "The idea-to-launch workflow. Problems found in the build or in the browser go back to DESIGN.md first."
+          }
         ]
       },
       {
         "slug": "yapay-zeka-meta-reklamciligi",
+        "category": "Digital Marketing",
+        "date": "2026-10-15",
         "title": "A New Era in Social Media & Meta Advertising with AI",
-        "summary": "Targeting, visual production and campaign optimization.",
-        "body": [],
+        "description": "What AI changed in Meta ads: audience signals with Advantage+, audience analysis with a language model, creative variation and properly set up A/B tests.",
+        "dek": "Instead of narrowing the audience by hand, give the algorithm the right signals, turn one creative into a set of variations, and let an A/B test make the call.",
+        "body": [
+          "A few years ago, advertising on Meta mostly meant wrestling with targeting settings: age ranges, interests, locations, behaviors picked one by one. Open Ads Manager today and you'll see many options carrying the Advantage+ name switched on by default. That means part of the job has been handed to machine learning. The advertiser's role is changing too: less adjusting settings, more feeding the algorithm the right material.",
+          "## Audience: give signals instead of narrowing",
+          "With the Advantage+ audience option, the age, location or interests you enter are treated as a suggestion, not a hard limit. The system widens the audience on its own by looking at who actually clicks and buys. So what matters most is telling Meta accurately what happens on your site. Events such as `ViewContent`, `AddToCart` and `Purchase`, sent through the Meta Pixel and the Conversions API, are where the algorithm learns.",
+          "[figure 1]",
+          "AI is useful in a second role here: analysis. When I give a language model customer reviews, frequently asked questions or competitors' copy from the Ad Library and ask \"Who buys this product, and to solve which problem?\", audience angles I hadn't thought of come up. These angles don't turn directly into a targeting setting, but they shape the language of the creative.",
+          "## Creative: from one image to a set of variations",
+          "As targeting becomes automated, what wins a campaign is largely the creative itself. With AI, producing copy and image variations of the same product from different angles now takes minutes. I usually build a creative set like this:",
+          "- A problem-led version (\"Late again this morning?\")",
+          "- An outcome-led version (life after using the product)",
+          "- A social proof version (a real customer review)",
+          "- The same idea adapted to square, vertical and story formats",
+          "Swapping the background of a product photo or extending an image to a vertical format with Photoshop's generative fill tools is also part of this process. The one thing I'm careful about is not showing the product as something it isn't. An AI-generated image can be persuasive, but it has to match what the customer sees when they open the box.",
+          "## A/B testing: replacing guesses with data",
+          "Instead of guessing which creative is better, you need to test. Meta's A/B testing tool splits the audience into random groups and shows each group only one version, so the two versions don't compete for the same people. These are the rules I set for myself when building a test:",
+          "1. Change one variable at a time: the image, the copy or the audience.",
+          "2. Pick the success metric up front: click-through rate, or cost per conversion?",
+          "3. Judge the result after enough data has built up, not in the first two days.",
+          "[figure 2]",
+          "I can also have a language model interpret the result. The question \"Why might version B have converted more cheaply?\" is a new hypothesis, and a new hypothesis means a new test. That way a campaign stops being something you set up once and forget, and becomes a loop that keeps learning.",
+          "## My takeaway",
+          "AI didn't make advertising easier; it shifted its focus. Most of the button-clicking work is now done by the system. What's left is truly understanding the product and the customer, preparing honest creatives and reading the results correctly. That is still human work.",
+          "As a student, I'm learning this through my own small experiments and Meta's free Blueprint courses. What I see is that the tools change every year, but the basis of a good ad doesn't: an honest message, to the right person, at the right time."
+        ],
         "screenshots": [
-          { "src": "/images/blog/meta-reklam-1.webp", "alt": "Screenshot of ad targeting settings", "caption": "Ad targeting settings." },
-          { "src": "/images/blog/meta-reklam-2.webp", "alt": "Screenshot of a campaign optimization panel", "caption": "A campaign optimization view." }
+          {
+            "src": "/images/blog/en/meta-reklam-1.svg",
+            "alt": "Audience analysis panel: five audience segments ranked by fit, Pixel and Conversions API events, the Advantage+ audience switch turned on, and an age and location suggestion",
+            "caption": "Audience segments, the signals sent to the algorithm and the Advantage+ audience suggestion. Values are illustrative and don't come from a real ad account."
+          },
+          {
+            "src": "/images/blog/en/meta-reklam-2.svg",
+            "alt": "A/B test comparison: problem-led creative A and outcome-led creative B with bars for click-through rate, cost per click and cost per conversion; version B is marked as the winner",
+            "caption": "A single-variable A/B test: only the image changes, and the metric is chosen up front. Figures are illustrative."
+          }
         ]
       },
       {
         "slug": "yapay-zeka-ve-otomasyon",
+        "category": "Automation",
+        "date": "2026-10-22",
         "title": "How AI Shapes Daily Life, and Automation Systems",
-        "summary": "Ready-made AI automations for everyday and business processes.",
-        "body": [],
+        "description": "AI is most useful in daily life where you barely notice it. Automations built from triggers, conditions and actions, everyday examples, and ready-made systems for professionals.",
+        "dek": "AI is most useful where you barely notice it: in the inbox, the calendar, the small tasks that repeat. Here are the parts of an automation and where to start with ready-made systems.",
+        "body": [
+          "When people hear \"AI\", most of them picture a chat window: you ask a question, you get an answer. Yet the most useful kind in daily life is the kind that doesn't even need a window. Your phone finding \"invoice\" in your photo gallery, your email app summarizing a long thread in three lines, your meeting app turning a conversation into text… All of that is AI working in the background. Most of the time we don't even notice it's AI; we just see the task taking less time.",
+          "## The three parts of an automation",
+          "Zapier, Make, n8n or the Shortcuts app on an iPhone: every automation tool works on the same logic:",
+          "- Trigger, or \"When what happens?\": a new email arrives, a form gets a response, the clock hits 07:30.",
+          "- Condition, or \"In which case?\": only emails from a certain person, only invoices above a certain amount.",
+          "- Action, or \"What should be done?\": add a row to a spreadsheet, send a message, put an event on the calendar.",
+          "AI adds a new link to this chain: understanding. An automation used to work only with rigid rules like \"if the subject line contains 'invoice'\". Now a language model can read the email and decide whether it's an invoice, a booking request or an ad, pull out the date and amount, and pass them to the next step as clean data.",
+          "[figure 1]",
+          "## Examples from daily life",
+          "In my own experiments, the automations that helped most weren't big projects but small habits:",
+          "- At 07:30, the day's calendar, the weather and a summary of important emails arrive as a single message.",
+          "- A to-do list is pulled from the transcript of a class or meeting recording and added to a task app.",
+          "- The date, vendor and amount are read from a photo of a receipt and written into a spending spreadsheet.",
+          "- A long PDF or set of class notes is turned into question-and-answer cards before an exam.",
+          "None of these need any code. Most are set up by picking a ready-made template and connecting your own accounts.",
+          "## Ready-made systems for professionals",
+          "That's exactly part of my vision: not everyone has to become an automation engineer. A dentist can hand appointment reminders to a ready-made system, a real estate agent the questions that come in about listings, a small business owner the first reply to social media comments. What matters is understanding the work itself before building the system: which step repeats every day, and which one truly needs a human decision?",
+          "The advantage of a ready-made system is that someone who knows the work sets it up correctly once. The person using it doesn't need to know which tool runs in the background; they just see the result and approve it when needed. My goal is to build systems like this and hand them over in a way their users understand.",
+          "[figure 2]",
+          "## What to watch out for",
+          "A badly built automation automates mistakes too. That's why I follow three rules. First, in any step that sends money, messages a customer or deletes data, the final approval is always mine. Second, I know which service processes personal data; I don't give an unfamiliar tool access to my entire email account. Third, I keep a log of when each automation ran and what it did, so if something goes wrong, I know where to look.",
+          "> Five minutes here, ten minutes there. By the end of a year, that adds up to weeks a person can keep for themselves.",
+          "The impact of AI on daily life is less a big, flashy change and more the small amounts of time won back every day. How we spend that time is still up to us."
+        ],
         "screenshots": [
-          { "src": "/images/blog/otomasyon-1.webp", "alt": "Screenshot of an automation flow", "caption": "A sample automation flow." },
-          { "src": "/images/blog/otomasyon-2.webp", "alt": "Screenshot of a ready-made AI automation", "caption": "A ready-made AI automation." }
+          {
+            "src": "/images/blog/en/otomasyon-1.svg",
+            "alt": "Automation flow diagram: a new email trigger, summarizing and tagging with AI, an urgency condition; if yes a phone alert, if no it is added to the daily digest; a human approval note underneath",
+            "caption": "Trigger, AI step, condition and action. In critical steps the final approval stays with the user."
+          },
+          {
+            "src": "/images/blog/en/otomasyon-2.svg",
+            "alt": "One-day timeline: 07:30 morning briefing, 10:00 class notes, 13:00 receipts and invoices, 17:00 customer replies that need approval, 21:00 weekly plan",
+            "caption": "An ordinary day with ready-made AI systems. Replies to customers wait for approval before they're sent. (Illustrative screen.)"
+          }
         ]
       }
     ]

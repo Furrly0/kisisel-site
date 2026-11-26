@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0" y="0" width="1600" height="900" fill="#0D0A0B" stroke="none" stroke-width="1"/>
+<polyline points="24,50 24,24 50,24" fill="none" stroke="#C9A46C" stroke-width="2"/><polyline points="1576,50 1576,24 1550,24" fill="none" stroke="#C9A46C" stroke-width="2"/><polyline points="24,850 24,876 50,876" fill="none" stroke="#C9A46C" stroke-width="2"/><polyline points="1576,850 1576,876 1550,876" fill="none" stroke="#C9A46C" stroke-width="2"/>
+<rect x="80" y="70" width="1440" height="740" fill="#171113" stroke="#2D2024" stroke-width="1"/>
+<text x="120" y="120" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">A/B test · Creative comparison</text>
+<text x="1480" y="120" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="20" font-weight="400" fill="#A6969A" text-anchor="end" letter-spacing="1">ILLUSTRATIVE DATA</text>
+<line x1="80" y1="152" x2="1520" y2="152" stroke="#2D2024" stroke-width="1"/>
+<text x="120" y="222" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="21" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="1">A — PROBLEM-LED</text>
+<rect x="120" y="256" width="240" height="300" fill="#0D0A0B" stroke="#2D2024" stroke-width="1"/>
+<circle cx="240" cy="368" r="56" fill="none" stroke="#C9A46C" stroke-width="2"/>
+<circle cx="240" cy="368" r="22" fill="#2D2024"/>
+<text x="140" y="478" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Late again</text>
+<text x="140" y="504" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">this morning?</text>
+<rect x="140" y="524" width="90" height="14" fill="#B8293D" stroke="none" stroke-width="1"/>
+<text x="400" y="280" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="0">Click-through rate (CTR)</text>
+<text x="400" y="324" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="34" font-weight="600" fill="#A6969A" text-anchor="start" letter-spacing="0">1.2%</text>
+<rect x="400" y="342" width="340" height="4" fill="#2D2024" stroke="none" stroke-width="1"/>
+<rect x="400" y="342" width="204" height="4" fill="#A6969A" stroke="none" stroke-width="1"/>
+<text x="400" y="384" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="0">Cost per click</text>
+<text x="400" y="428" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="34" font-weight="600" fill="#A6969A" text-anchor="start" letter-spacing="0">₺4.80</text>
+<rect x="400" y="446" width="340" height="4" fill="#2D2024" stroke="none" stroke-width="1"/>
+<rect x="400" y="446" width="326" height="4" fill="#A6969A" stroke="none" stroke-width="1"/>
+<text x="400" y="488" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="0">Cost per conversion</text>
+<text x="400" y="532" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="34" font-weight="600" fill="#A6969A" text-anchor="start" letter-spacing="0">₺96</text>
+<rect x="400" y="550" width="340" height="4" fill="#2D2024" stroke="none" stroke-width="1"/>
+<rect x="400" y="550" width="326" height="4" fill="#A6969A" stroke="none" stroke-width="1"/>
+<rect x="820" y="176" width="680" height="3" fill="#B8293D" stroke="none" stroke-width="1"/>
+<text x="840" y="222" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="21" font-weight="400" fill="#F3ECE6" text-anchor="start" letter-spacing="1">B — OUTCOME-LED</text>
+<rect x="1340" y="196" width="140" height="36" fill="none" stroke="#C9A46C" stroke-width="1.5"/>
+<text x="1410" y="221" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="400" fill="#C9A46C" text-anchor="middle" letter-spacing="1">WINNER</text>
+<rect x="840" y="256" width="240" height="300" fill="#0D0A0B" stroke="#2D2024" stroke-width="1"/>
+<circle cx="960" cy="368" r="56" fill="none" stroke="#C9A46C" stroke-width="2"/>
+<circle cx="960" cy="368" r="22" fill="#B8293D"/>
+<text x="860" y="478" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Ready in</text>
+<text x="860" y="504" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">10 minutes.</text>
+<rect x="860" y="524" width="90" height="14" fill="#B8293D" stroke="none" stroke-width="1"/>
+<text x="1120" y="280" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="0">Click-through rate (CTR)</text>
+<text x="1120" y="324" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="34" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">1.9%</text>
+<rect x="1120" y="342" width="340" height="4" fill="#2D2024" stroke="none" stroke-width="1"/>
+<rect x="1120" y="342" width="323" height="4" fill="#B8293D" stroke="none" stroke-width="1"/>
+<text x="1120" y="384" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="0">Cost per click</text>
+<text x="1120" y="428" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="34" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">₺3.10</text>
+<rect x="1120" y="446" width="340" height="4" fill="#2D2024" stroke="none" stroke-width="1"/>
+<rect x="1120" y="446" width="211" height="4" fill="#B8293D" stroke="none" stroke-width="1"/>
+<text x="1120" y="488" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="0">Cost per conversion</text>
+<text x="1120" y="532" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="34" font-weight="600" fill="#F3ECE6" text-anchor="start" letter-spacing="0">₺61</text>
+<rect x="1120" y="550" width="340" height="4" fill="#2D2024" stroke="none" stroke-width="1"/>
+<rect x="1120" y="550" width="207" height="4" fill="#B8293D" stroke="none" stroke-width="1"/>
+<line x1="780" y1="190" x2="780" y2="600" stroke="#2D2024" stroke-width="1"/>
+<line x1="120" y1="630" x2="1480" y2="630" stroke="#2D2024" stroke-width="1"/>
+<text x="120" y="680" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="20" font-weight="400" fill="#C9A46C" text-anchor="start" letter-spacing="1">TEST SETUP</text>
+<text x="120" y="720" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="400" fill="#F3ECE6" text-anchor="start" letter-spacing="0">Variable: image only · Audience: random 50% / 50% · Duration: 7 days</text>
+<text x="120" y="758" font-family="'Hanken Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="0">Success metric chosen up front: cost per conversion</text>
+<text x="80" y="866" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="400" fill="#A6969A" text-anchor="start" letter-spacing="1">FIG 04 — A/B TEST · CREATIVE COMPARISON</text>
+<text x="1520" y="866" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="400" fill="#A6969A" text-anchor="end" letter-spacing="1">ILLUSTRATIVE UI · FURKAN ALTAY</text>
+</svg>
