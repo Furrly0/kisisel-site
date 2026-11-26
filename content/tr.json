@@ -482,6 +482,20 @@
     "phoneNote": "Akdeniz Üniversitesi TBMYO hattı",
     "emailLabel": "E-posta",
     "email": "furkanaltay.tr@gmail.com",
+    "infoLabel": "İletişim bilgileri",
+    "mapsLabel": "Google Haritalar'da aç",
+    "mapsHref": "https://www.google.com/maps/search/?api=1&query=Akdeniz%20%C3%9Cniversitesi%20Teknik%20Bilimler%20Meslek%20Y%C3%BCksekokulu%2C%20Konyaalt%C4%B1%2C%20Antalya",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "copyFailed": "Kopyalanamadı",
+    "copyAria": "E-posta adresini panoya kopyala",
+    "copiedAnnounce": "E-posta adresi panoya kopyalandı.",
+    "note": {
+      "slate": "Sahne notu",
+      "title": "Perde kapandı, ışıklar yandı.",
+      "text": "Vizyon sahnesinden “Hemen başlayalım” diyerek geldiyseniz doğru salondasınız. Aklınızdaki fikri birkaç cümleyle yazın; yapay zekâyla nereden başlayacağımızı birlikte çizelim.",
+      "fromVision": "Vizyon sahnesinden hoş geldiniz"
+    },
     "form": {
       "title": "Mesaj gönderin",
       "fields": {
@@ -497,14 +511,23 @@
         "emailRequired": "E-posta adresinizi yazın.",
         "emailInvalid": "Geçerli bir e-posta adresi yazın (ör. ad@alanadi.com).",
         "subjectRequired": "Mesajınızın konusunu yazın.",
-        "messageRequired": "Mesajınızı yazın."
+        "messageRequired": "Mesajınızı yazın.",
+        "messageShort": "Mesajınız en az 10 karakter olmalı."
       },
       "success": {
         "title": "Mesaj alındı",
         "text": "Mesajınız ulaştı. En kısa sürede dönüş yapacağım.",
         "again": "Yeni mesaj yaz"
       },
-      "failure": "Mesaj gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin ya da doğrudan e-posta gönderin."
+      "failure": "Mesaj gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin ya da doğrudan e-posta gönderin.",
+      "requiredHint": "Tüm alanlar zorunludur.",
+      "messageCount": "karakter",
+      "reset": "Formu temizle",
+      "errorSummary": "Lütfen işaretli alanları düzeltin.",
+      "previewTitle": "Önizleme onayı",
+      "previewText": "Form doğrulamayı geçti. Formspree kimliği henüz tanımlanmadığı için mesaj sunucuya gönderilmedi; bu bir önizleme onayıdır. Mesajı hemen iletmek için e-posta uygulamanızı kullanabilirsiniz.",
+      "previewMailto": "E-postayla gönder",
+      "mailtoFallback": "E-postayla gönder"
     }
   }
 }

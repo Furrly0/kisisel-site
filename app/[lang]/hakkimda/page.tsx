@@ -90,7 +90,7 @@ export default async function AboutPage({ params }: LangParams) {
       label: U(about.tabs.vision),
       panel: (
         <CinemaVision
-          contactHref={pageHref(locale, "iletisim")}
+          contactHref={`${pageHref(locale, "iletisim")}?sahne=vizyon`}
           labels={{
             button: U(about.vision.button),
             title: U(about.vision.title),

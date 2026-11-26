@@ -136,6 +136,45 @@
   }
 }
 
+/* Form alanı: koyu wine zemin, seam alt çizgi; odakta pirinç çizgi (2px), hatada signal-error. */
+@utility field-input {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 14px 16px;
+  background-color: var(--color-wine);
+  color: var(--color-cream);
+  border: 0;
+  border-bottom: 1px solid var(--color-seam);
+  border-radius: 0;
+  font: inherit;
+  transition:
+    border-color var(--dur-fast) var(--ease-credit),
+    box-shadow var(--dur-fast) var(--ease-credit);
+  &:hover {
+    border-bottom-color: color-mix(in oklab, var(--color-brass) 45%, var(--color-seam));
+  }
+  &:focus {
+    outline: none;
+    border-bottom-color: var(--color-brass);
+    box-shadow: inset 0 -1px 0 var(--color-brass);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+  }
+  &[aria-invalid="true"] {
+    border-bottom-color: var(--color-signal-error);
+    box-shadow: inset 0 -1px 0 var(--color-signal-error);
+  }
+  &:disabled {
+    opacity: 0.6;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
 /* Okuma modu girişi: yalnızca ilk açılışta bir kez opaklık (DESIGN.md › Okuma Kuralı). */
 @keyframes reading-fade {
   from {

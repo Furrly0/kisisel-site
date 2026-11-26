@@ -482,6 +482,20 @@
     "phoneNote": "Akdeniz University TBMYO line",
     "emailLabel": "Email",
     "email": "furkanaltay.tr@gmail.com",
+    "infoLabel": "Contact details",
+    "mapsLabel": "Open in Google Maps",
+    "mapsHref": "https://www.google.com/maps/search/?api=1&query=Akdeniz%20%C3%9Cniversitesi%20Teknik%20Bilimler%20Meslek%20Y%C3%BCksekokulu%2C%20Konyaalt%C4%B1%2C%20Antalya",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Copy failed",
+    "copyAria": "Copy email address to clipboard",
+    "copiedAnnounce": "Email address copied to clipboard.",
+    "note": {
+      "slate": "Scene note",
+      "title": "The curtain is down, the lights are up.",
+      "text": "If you came here from the vision scene by choosing “Let's start now”, you are in the right theatre. Write your idea in a few sentences and we will map out together where to begin with AI.",
+      "fromVision": "Welcome from the vision scene"
+    },
     "form": {
       "title": "Send a message",
       "fields": {
@@ -497,14 +511,23 @@
         "emailRequired": "Enter your email address.",
         "emailInvalid": "Enter a valid email address (e.g. name@domain.com).",
         "subjectRequired": "Enter a subject for your message.",
-        "messageRequired": "Write your message."
+        "messageRequired": "Write your message.",
+        "messageShort": "Your message must be at least 10 characters."
       },
       "success": {
         "title": "Message received",
         "text": "Your message arrived. I will get back to you as soon as I can.",
         "again": "Write another message"
       },
-      "failure": "The message could not be sent. Check your connection and try again, or email me directly."
+      "failure": "The message could not be sent. Check your connection and try again, or email me directly.",
+      "requiredHint": "All fields are required.",
+      "messageCount": "characters",
+      "reset": "Clear form",
+      "errorSummary": "Please fix the highlighted fields.",
+      "previewTitle": "Preview confirmation",
+      "previewText": "The form passed validation. No Formspree ID is configured yet, so the message was not sent to a server; this is a preview confirmation. You can deliver it right away with your email app.",
+      "previewMailto": "Send by email",
+      "mailtoFallback": "Send by email"
     }
   }
 }
