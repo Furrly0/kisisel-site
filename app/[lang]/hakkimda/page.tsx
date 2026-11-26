@@ -1,3 +1,6 @@
+import { JsonLd } from "@/components/JsonLd";
+import { bcp47, ids, personNode } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site-url";
 import { AboutTabs, type AboutTab } from "@/components/about/AboutTabs";
 import { Portrait } from "@/components/about/Portrait";
 import { RichText } from "@/components/about/RichText";
@@ -195,23 +198,23 @@ export default async function AboutPage({ params }: LangParams) {
     },
   ];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    inLanguage: locale,
-    mainEntity: {
-      "@type": "Person",
-      name: site.name,
-      jobTitle: site.title,
-      description: about.whoAmI.text,
-      affiliation: { "@type": "CollegeOrUniversity", name: site.university, department: site.unit },
-      knowsAbout: about.interests.items,
+  const jsonLd = [
+    personNode(locale),
+    {
+      "@type": "ProfilePage",
+      "@id": `${absoluteUrl(pageHref(locale, "hakkimda"))}#webpage`,
+      url: absoluteUrl(pageHref(locale, "hakkimda")),
+      name: t.meta.about.title,
+      description: t.meta.about.description,
+      inLanguage: bcp47(locale),
+      isPartOf: { "@id": ids.website },
+      mainEntity: { "@id": ids.person },
     },
-  };
+  ];
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd nodes={jsonLd} />
 
       {/* SAHNE 02 — HAKKIMDA */}
       <section aria-labelledby="sayfa-basligi" className="frame pt-16 pb-20 xl:pt-24 xl:pb-32">

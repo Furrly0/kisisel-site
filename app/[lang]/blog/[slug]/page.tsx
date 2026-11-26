@@ -8,6 +8,9 @@ import { CtaLink } from "@/components/CtaLink";
 import { formatDate, getPost, getPosts, pad2, postHref, readingMinutes, wordCount } from "@/lib/blog";
 import { defaultLocale, getDictionary, isLocale, upper, type Locale } from "@/lib/i18n";
 import { pageHref } from "@/lib/routes";
+import { bcp47, buildMetadata, ids, personNode } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site-url";
+import { JsonLd } from "@/components/JsonLd";
 
 type Params = { params: Promise<{ lang: string; slug: string }> };
 
@@ -30,27 +33,21 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, post } = await resolve(params);
   const { site } = getDictionary(locale);
   const title = `${post.title} · ${site.name}`;
-
-  return {
+  const meta = buildMetadata({
+    locale,
     title,
     description: post.description,
-    authors: [{ name: site.name }],
-    alternates: {
-      canonical: postHref(locale, post.slug),
-      languages: { tr: postHref("tr", post.slug), en: postHref("en", post.slug) },
-    },
+    hrefFor: (l) => postHref(l, post.slug),
     openGraph: {
       type: "article",
-      title,
-      description: post.description,
-      siteName: site.name,
-      locale: locale === "tr" ? "tr_TR" : "en_US",
-      alternateLocale: locale === "tr" ? "en_US" : "tr_TR",
       publishedTime: post.date,
+      modifiedTime: post.date,
       authors: [site.name],
       section: post.category,
+      ...(post.screenshots[0] && { images: [{ url: absoluteUrl(post.screenshots[0].src), alt: post.screenshots[0].alt }] }),
     },
-  };
+  });
+  return { ...meta, authors: [{ name: site.name, url: absoluteUrl(pageHref(locale, "hakkimda")) }] };
 }
 
 export default async function BlogPostPage({ params }: Params) {
@@ -61,29 +58,28 @@ export default async function BlogPostPage({ params }: Params) {
   const minutes = readingMinutes(post);
   const date = formatDate(post.date, locale);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    inLanguage: locale === "tr" ? "tr-TR" : "en-US",
-    datePublished: post.date,
-    dateModified: post.date,
-    articleSection: post.category,
-    wordCount: wordCount(post),
-    timeRequired: `PT${minutes}M`,
-    url: postHref(locale, post.slug),
-    mainEntityOfPage: postHref(locale, post.slug),
-    image: post.screenshots.map((shot) => shot.src),
-    author: {
-      "@type": "Person",
-      name: site.name,
-      jobTitle: site.title,
-      affiliation: { "@type": "CollegeOrUniversity", name: site.university },
+  const url = absoluteUrl(postHref(locale, post.slug));
+  const jsonLd = [
+    personNode(locale),
+    {
+      "@type": "BlogPosting",
+      "@id": `${url}#article`,
+      headline: post.title,
+      description: post.description,
+      inLanguage: bcp47(locale),
+      datePublished: post.date,
+      dateModified: post.date,
+      articleSection: post.category,
+      wordCount: wordCount(post),
+      timeRequired: `PT${minutes}M`,
+      url,
+      mainEntityOfPage: { "@type": "WebPage", "@id": url },
+      image: post.screenshots.map((shot) => absoluteUrl(shot.src)),
+      author: { "@id": ids.person },
+      publisher: { "@id": ids.person },
+      isPartOf: { "@type": "Blog", "@id": `${absoluteUrl(pageHref(locale, "blog"))}#blog`, name: `${site.name} · Blog`, url: absoluteUrl(pageHref(locale, "blog")) },
     },
-    publisher: { "@type": "Person", name: site.name },
-    isPartOf: { "@type": "Blog", name: `${site.name} · Blog`, url: pageHref(locale, "blog") },
-  };
+  ];
 
   const meta = [
     { label: t.ui.scene, value: `${U(blog.postLabel)} ${pad2(index + 1)} / ${pad2(total)}` },
@@ -96,10 +92,7 @@ export default async function BlogPostPage({ params }: Params) {
 
   return (
     <ReadingProgress>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd nodes={jsonLd} />
       <article lang={locale} aria-labelledby="yazi-basligi">
         <header className="frame pt-12 pb-16 xl:pt-20 xl:pb-24">
           <Link

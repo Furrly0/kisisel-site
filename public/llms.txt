@@ -1,0 +1,53 @@
+# Furkan Altay
+
+> Personal website of Furkan Altay, a first-year Computer Programming student at Akdeniz University, Vocational School of Technical Sciences (TBMYO), Antalya, Türkiye. Focus: AI-assisted development, modern web design, visual production (Adobe Photoshop) and digital marketing automation. The site is bilingual: Turkish (/tr/, default) and English (/en/).
+>
+> Furkan Altay'ın kişisel web sitesi. Akdeniz Üniversitesi Teknik Bilimler Meslek Yüksekokulu (TBMYO) Bilgisayar Programcılığı 1. sınıf öğrencisi. Odak: yapay zekâ destekli geliştirme, modern web tasarımı, görsel üretim (Adobe Photoshop) ve dijital pazarlama otomasyonları.
+
+Base URL: https://furkanaltay.vercel.app
+Built as the midterm project of MBIL 113 Fundamentals of Web Design / Web Tasarımının Temelleri (Lecturer Dr. Erokan Canbazoğlu), with Next.js (static export), TypeScript, Tailwind CSS and Framer Motion.
+
+## Profile / Profil
+
+- Name / Ad: Furkan Altay
+- University / Üniversite: Akdeniz University / Akdeniz Üniversitesi
+- School / Birim: Vocational School of Technical Sciences / Teknik Bilimler Meslek Yüksekokulu (TBMYO)
+- Programme / Bölüm: Computer Programming / Bilgisayar Programcılığı, 1st year / 1. sınıf
+- Vision / Vizyon: Bringing AI into people's daily and professional lives, or building ready-made systems they can understand and use right away. / Yapay zekâyı insanların günlük ve profesyonel hayatına taşımak ya da hemen kullanılabilecek hazır sistemler geliştirmek.
+
+## Skills / Yetenekler (self-assessed / öz değerlendirme)
+
+- AI Tools & Prompt Engineering / Yapay Zekâ Araçları & Prompt Mühendisliği — 90%
+- Web Design (HTML / CSS / Next.js) / Web Tasarımı — 80%
+- Adobe Photoshop & Graphic Editing / Grafik Düzenleme — 80%
+- Meta Ads & Digital Marketing / Meta Reklamları & Dijital Pazarlama — 75%
+- Programming Fundamentals & Algorithms / Programlamanın Temelleri & Algoritma — 70%
+- Database Fundamentals (SQL) / Veri Tabanı Temelleri — 65%
+
+## Projects / Projeler — MBIL 105 Graphic Animation I / Grafik Animasyon I
+
+1. History Brush — Photo restoration and selective effects with the Photoshop History Brush. / Photoshop History Brush ile fotoğraf restorasyonu ve bölgesel efekt. (Completed / Tamamlandı)
+2. Product Promotion / Ürün Tanıtımı — Commercial product composition, lighting and typography. / Ticari ürün kompozisyonu, ışıklandırma ve tipografi. (Completed / Tamamlandı)
+3. Charcoal Colorization / Karakalem Renklendirme — Digital colorization of a charcoal drawing with layers and blend modes. / Karakalem çizimin katman ve karışım modlarıyla renklendirilmesi. (Completed / Tamamlandı)
+4. Smart Object — Non-destructive editing and mockup work. / Akıllı nesnelerle kayıpsız düzenleme ve mockup. (In production / Yapım aşamasında)
+5. Image Stack — Noise reduction and motion effects with stacked photos. / Çoklu fotoğraf katmanlarıyla gürültü azaltma ve hareket efekti. (In production / Yapım aşamasında)
+6. Web Interface Design / Web Arayüzü Hazırlama — Concept UI design for a modern website. / Modern web sitesi arayüz konsepti. (Completed / Tamamlandı)
+
+## Blog — IT articles / Bilişim yazıları
+
+- [AI-Assisted Web Development: From Idea to Launch](https://furkanaltay.vercel.app/en/blog/yapay-zeka-destekli-web-gelistirme/) · [TR: Yapay Zekâ Destekli Web Geliştirme: Fikirden Yayına](https://furkanaltay.vercel.app/tr/blog/yapay-zeka-destekli-web-gelistirme/) (2026-10-08): How this site was built with Claude Code, skills and a written DESIGN.md contract, typecheck/build checks and static hosting.
+- [A New Era in Social Media & Meta Advertising with AI](https://furkanaltay.vercel.app/en/blog/yapay-zeka-meta-reklamciligi/) · [TR: Yapay Zekâ ile Sosyal Medya & Meta Reklamcılığında Yeni Dönem](https://furkanaltay.vercel.app/tr/blog/yapay-zeka-meta-reklamciligi/) (2026-10-15): Advantage+ audience signals, audience analysis with language models, creative variations and proper A/B tests.
+- [How AI Shapes Daily Life, and Automation Systems](https://furkanaltay.vercel.app/en/blog/yapay-zeka-ve-otomasyon/) · [TR: Yapay Zekânın Günlük Hayatımıza Etkisi ve Otomasyon Sistemleri](https://furkanaltay.vercel.app/tr/blog/yapay-zeka-ve-otomasyon/) (2026-10-22): Trigger–condition–action automations, everyday examples and ready-made systems for professionals.
+
+## Pages / Sayfalar
+
+- [Home / Anasayfa](https://furkanaltay.vercel.app/tr/) · [EN](https://furkanaltay.vercel.app/en/)
+- [About / Hakkımda](https://furkanaltay.vercel.app/tr/hakkimda/) · [EN](https://furkanaltay.vercel.app/en/hakkimda/): résumé, vision, interests, skills, weekly course schedule
+- [Projects / Projeler](https://furkanaltay.vercel.app/tr/projeler/) · [EN](https://furkanaltay.vercel.app/en/projeler/): six Graphic Animation I projects with before/after views
+- [Blog](https://furkanaltay.vercel.app/tr/blog/) · [EN](https://furkanaltay.vercel.app/en/blog/): three IT articles
+- [Gallery / Galeri](https://furkanaltay.vercel.app/tr/galeri/) · [EN](https://furkanaltay.vercel.app/en/galeri/): photos of Furkan Altay and Antalya
+- [Contact / İletişim](https://furkanaltay.vercel.app/tr/iletisim/) · [EN](https://furkanaltay.vercel.app/en/iletisim/): contact form, email, Akdeniz University TBMYO address
+
+## Optional
+
+- [Sitemap](https://furkanaltay.vercel.app/sitemap.xml)

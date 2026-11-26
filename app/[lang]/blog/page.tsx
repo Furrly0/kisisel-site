@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/JsonLd";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Reveal, Wipe } from "@/components/motion/Reveal";
@@ -5,6 +6,9 @@ import { PageIntro } from "@/components/PageIntro";
 import { formatDate, getPosts, pad2, postHref, readingMinutes } from "@/lib/blog";
 import { getDictionary, upper } from "@/lib/i18n";
 import { pageMetadata, resolveLocale, type LangParams } from "@/lib/page";
+import { pageHref } from "@/lib/routes";
+import { bcp47, ids, personNode } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site-url";
 
 export function generateMetadata({ params }: LangParams) {
   return pageMetadata(params, "blog");
@@ -12,12 +16,36 @@ export function generateMetadata({ params }: LangParams) {
 
 export default async function BlogPage({ params }: LangParams) {
   const locale = await resolveLocale(params);
-  const { blog } = getDictionary(locale);
+  const { blog, meta } = getDictionary(locale);
   const posts = getPosts(locale);
   const U = (text: string) => upper(text, locale);
+  const url = absoluteUrl(pageHref(locale, "blog"));
+  const jsonLd = [
+    personNode(locale),
+    {
+      "@type": "Blog",
+      "@id": `${url}#blog`,
+      url,
+      name: meta.blog.title,
+      description: meta.blog.description,
+      inLanguage: bcp47(locale),
+      isPartOf: { "@id": ids.website },
+      author: { "@id": ids.person },
+      blogPost: posts.map((post) => ({
+        "@type": "BlogPosting",
+        "@id": `${absoluteUrl(postHref(locale, post.slug))}#article`,
+        headline: post.title,
+        description: post.description,
+        url: absoluteUrl(postHref(locale, post.slug)),
+        datePublished: post.date,
+        author: { "@id": ids.person },
+      })),
+    },
+  ];
 
   return (
     <>
+      <JsonLd nodes={jsonLd} />
       <PageIntro locale={locale} page="blog" />
 
       <section aria-labelledby="yazi-indeksi" className="frame pb-24 xl:pb-40">

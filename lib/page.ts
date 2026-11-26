@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale, type Locale } from "./i18n";
-import type { PageKey } from "./routes";
+import { pageHref, pages, type PageKey } from "./routes";
+import { buildMetadata } from "./seo";
 
 export type LangParams = { params: Promise<{ lang: string }> };
 
@@ -11,20 +12,10 @@ export async function resolveLocale(params: LangParams["params"]): Promise<Local
   return lang;
 }
 
+export const segmentOf = (key: PageKey) => pages.find((page) => page.key === key)!.segment;
+
 export async function pageMetadata(params: LangParams["params"], key: PageKey): Promise<Metadata> {
   const locale = await resolveLocale(params);
-  const { meta, site } = getDictionary(locale);
-  const { title, description } = meta[key];
-
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      siteName: site.name,
-      locale: locale === "tr" ? "tr_TR" : "en_US",
-      type: "website",
-    },
-  };
+  const { title, description } = getDictionary(locale).meta[key];
+  return buildMetadata({ locale, title, description, hrefFor: (l) => pageHref(l, segmentOf(key)) });
 }

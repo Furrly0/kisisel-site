@@ -1,3 +1,6 @@
+import { JsonLd } from "@/components/JsonLd";
+import { bcp47, ids, personNode } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site-url";
 import { ContactDetails } from "@/components/contact/ContactDetails";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Reveal } from "@/components/motion/Reveal";
@@ -12,21 +15,21 @@ export function generateMetadata({ params }: LangParams) {
 
 export default async function ContactPage({ params }: LangParams) {
   const locale = await resolveLocale(params);
-  const { contact, meta, site } = getDictionary(locale);
+  const { contact, meta } = getDictionary(locale);
   const { form } = contact;
   const U = (text: string) => upper(text, locale);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
+  const url = absoluteUrl(pageHref(locale, "iletisim"));
+  const jsonLd = [{
     "@type": "ContactPage",
+    "@id": `${url}#webpage`,
+    url,
     name: meta.contact.title,
     description: meta.contact.description,
-    inLanguage: locale === "tr" ? "tr-TR" : "en-US",
-    url: pageHref(locale, "iletisim"),
+    inLanguage: bcp47(locale),
+    isPartOf: { "@id": ids.website },
     mainEntity: {
-      "@type": "Person",
-      name: site.name,
-      jobTitle: site.title,
+      ...personNode(locale),
       email: `mailto:${contact.email}`,
       affiliation: {
         "@type": "CollegeOrUniversity",
@@ -50,14 +53,11 @@ export default async function ContactPage({ params }: LangParams) {
         availableLanguage: ["Turkish", "English"],
       },
     },
-  };
+  }];
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd nodes={jsonLd} />
       <PageIntro locale={locale} page="contact" />
 
       <section aria-label={contact.infoLabel} className="frame pb-24 xl:pb-40">

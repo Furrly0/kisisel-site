@@ -1,8 +1,12 @@
+import { JsonLd } from "@/components/JsonLd";
 import { PageIntro } from "@/components/PageIntro";
 import { ProjectsStage, type StageProject } from "@/components/projects/ProjectsStage";
 import { publicAssetExists } from "@/lib/assets";
 import { getDictionary, upper } from "@/lib/i18n";
 import { pageMetadata, resolveLocale, type LangParams } from "@/lib/page";
+import { pageHref } from "@/lib/routes";
+import { bcp47, ids, personNode } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site-url";
 
 export function generateMetadata({ params }: LangParams) {
   return pageMetadata(params, "projects");
@@ -35,8 +39,44 @@ export default async function ProjectsPage({ params }: LangParams) {
     return { ...base, mode: "slot", before: { src: "", alt }, after: { src: "", alt } };
   });
 
+  const url = absoluteUrl(pageHref(locale, "projeler"));
+  const jsonLd = [
+    personNode(locale),
+    {
+      "@type": "CollectionPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: t.meta.projects.title,
+      description: t.meta.projects.description,
+      inLanguage: bcp47(locale),
+      isPartOf: { "@id": ids.website },
+      about: { "@type": "Course", name: `${projects.courseCode} ${projects.courseName}`, courseCode: projects.courseCode },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: projects.items.length,
+        itemListElement: projects.items.map((project, index) => {
+          const image = project.images.filter((img) => publicAssetExists(img.src)).at(-1);
+          return {
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+              "@type": "CreativeWork",
+              "@id": `${url}#${project.id}`,
+              name: project.title,
+              description: project.description,
+              creativeWorkStatus: projects.status[project.status as keyof typeof projects.status],
+              creator: { "@id": ids.person },
+              ...(image && { image: absoluteUrl(image.src) }),
+            },
+          };
+        }),
+      },
+    },
+  ];
+
   return (
     <>
+      <JsonLd nodes={jsonLd} />
       <PageIntro locale={locale} page="projects" />
       <ProjectsStage
         items={items}

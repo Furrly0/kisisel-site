@@ -1,3 +1,6 @@
+import { JsonLd } from "@/components/JsonLd";
+import { bcp47, ids, personNode, websiteNode } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site-url";
 import Image from "next/image";
 import Link from "next/link";
 import { CtaLink } from "@/components/CtaLink";
@@ -51,18 +54,24 @@ export default async function HomePage({ params }: LangParams) {
     .filter((item) => !item.optional || item.exists)
     .map(({ id, src, alt, exists }) => ({ id, alt, src: exists ? src : null }));
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: site.name,
-    jobTitle: site.title,
-    affiliation: { "@type": "CollegeOrUniversity", name: site.university, department: site.unit },
-    knowsAbout: t.about.interests.items,
-  };
+  const jsonLd = [
+    websiteNode(locale),
+    personNode(locale),
+    {
+      "@type": "WebPage",
+      "@id": `${absoluteUrl(pageHref(locale, ""))}#webpage`,
+      url: absoluteUrl(pageHref(locale, "")),
+      name: t.meta.home.title,
+      description: t.meta.home.description,
+      inLanguage: bcp47(locale),
+      isPartOf: { "@id": ids.website },
+      about: { "@id": ids.person },
+    },
+  ];
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd nodes={jsonLd} />
 
       {/* SAHNE 01 — AÇILIŞ */}
       <HeroScene

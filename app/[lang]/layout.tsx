@@ -1,4 +1,4 @@
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ScrollTimecode } from "@/components/ScrollTimecode";
@@ -6,6 +6,7 @@ import { fontVariables } from "@/lib/fonts";
 import { getDictionary, locales } from "@/lib/i18n";
 import { resolveLocale, type LangParams } from "@/lib/page";
 import { pageHref, pages } from "@/lib/routes";
+import { SITE_URL } from "@/lib/site-url";
 import "../globals.css";
 
 export const dynamicParams = false;
@@ -13,6 +14,14 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
+
+/** Tüm göreli metadata URL'leri (canonical, hreflang, OG) bu tabana göre tam URL olur. */
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  authors: [{ name: "Furkan Altay", url: SITE_URL }],
+  creator: "Furkan Altay",
+  robots: { index: true, follow: true },
+};
 
 export const viewport: Viewport = { themeColor: "#0d0a0b" };
 
