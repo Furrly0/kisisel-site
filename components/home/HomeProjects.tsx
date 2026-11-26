@@ -91,6 +91,8 @@ export function HomeProjects({ items, layout, labels }: Props) {
         {items.map((project, index) => {
           const slot = layout[index % layout.length];
           const state = cards[index];
+          // Proje 2 (Ürün Tanıtımı): 4:3 poster dikey karede kesilmesin; tamamı kadife zeminde, hover zoom'u kenar kırpmasın.
+          const contain = project.number === 2;
           return (
             <li key={project.id} className={slot.cell}>
               <article className="group">
@@ -107,8 +109,10 @@ export function HomeProjects({ items, layout, labels }: Props) {
                   aria-label={project.title}
                   className="block -outline-offset-2"
                 >
-                  <Wipe className={`relative overflow-hidden border border-seam bg-wine ${slot.frame}`}>
-                    <div className="absolute inset-0 transition-transform duration-(--dur-scene) ease-credit group-hover:scale-[1.03] motion-reduce:transition-none">
+                  <Wipe className={`relative overflow-hidden border border-seam ${contain ? "bg-velvet" : "bg-wine"} ${slot.frame}`}>
+                    <div
+                      className={`absolute inset-0 ${contain ? "" : "transition-transform duration-(--dur-scene) ease-credit group-hover:scale-[1.03] motion-reduce:transition-none"}`}
+                    >
                       <StepLayers
                         id={project.id}
                         steps={project.steps}
@@ -116,6 +120,7 @@ export function HomeProjects({ items, layout, labels }: Props) {
                         names={labels}
                         reduce={reduce}
                         sizes="(min-width: 80rem) 50vw, 100vw"
+                        contain={contain}
                       />
                     </div>
                     {!reduce && state.wave > 0 && <WaveRing key={state.wave} />}
