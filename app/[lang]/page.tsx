@@ -1,18 +1,18 @@
 import { JsonLd } from "@/components/JsonLd";
 import { bcp47, ids, personNode, websiteNode } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-url";
-import Image from "next/image";
-import Link from "next/link";
 import { CtaLink } from "@/components/CtaLink";
 import { FilmStrip, type StripFrame } from "@/components/home/FilmStrip";
-import { FramePlaceholder } from "@/components/home/FramePlaceholder";
 import { HeroScene } from "@/components/home/HeroScene";
+import { HomeProjects } from "@/components/home/HomeProjects";
+import { WandStage, WandStand } from "@/components/home/WandStage";
 import { VisionTeaser } from "@/components/home/VisionTeaser";
-import { LineRise, Reveal, Wipe } from "@/components/motion/Reveal";
+import { LineRise, Reveal } from "@/components/motion/Reveal";
 import { SceneSlate } from "@/components/SceneSlate";
 import { publicAssetExists } from "@/lib/assets";
 import { getDictionary, upper } from "@/lib/i18n";
 import { pageMetadata, resolveLocale, type LangParams } from "@/lib/page";
+import { resolveProjectSteps, stepNames } from "@/lib/project-steps";
 import { pageHref } from "@/lib/routes";
 
 export function generateMetadata({ params }: LangParams) {
@@ -41,12 +41,29 @@ export default async function HomePage({ params }: LangParams) {
 
   const allProjects = t.projects.items;
   const done = allProjects.filter((item) => item.status === "completed").length;
-  // 6 projenin tamamı: yapım aşamasındakiler (4, 5) açık "çekim devam ediyor" slotuyla görünür.
-  const featured = allProjects.map((project, index) => {
-    const cover = project.images.at(-1);
-    return { ...project, number: index + 1, cover, hasImage: !!cover && publicAssetExists(cover.src) };
-  });
-  const slotLabel = upper(t.projects.slotLabel, locale);
+  // 6 projenin tamamı, Projeler sayfasıyla aynı build-zamanı aşama algılamasıyla (2 veya 3 aşama).
+  const featured = allProjects.map((project, index) => ({
+    id: project.id,
+    number: index + 1,
+    title: project.title,
+    description: project.description,
+    inProgress: project.status === "inProgress",
+    steps: resolveProjectSteps(index + 1, project),
+    href: `${pageHref(locale, "projeler")}#${project.id}`,
+  }));
+  const wandLabels = {
+    ...home.wand,
+    standKicker: upper(home.wand.standKicker, locale),
+    take: upper(home.wand.take, locale),
+    drop: upper(home.wand.drop, locale),
+    dropEsc: upper(home.wand.dropEsc, locale),
+    inHand: upper(home.wand.inHand, locale),
+    hold: upper(home.wand.hold, locale),
+    charging: upper(home.wand.charging, locale),
+    ready: upper(home.wand.ready, locale),
+    holeKicker: upper(home.wand.holeKicker, locale),
+    restore: upper(home.wand.restore, locale),
+  };
 
   // Zorunlu kareler her zaman gösterilir (yoksa placeholder); opsiyoneller sadece dosya varsa.
   const frames: StripFrame[] = t.gallery.items
@@ -72,6 +89,7 @@ export default async function HomePage({ params }: LangParams) {
   return (
     <>
       <JsonLd nodes={jsonLd} />
+      <WandStage labels={wandLabels} contactHref={pageHref(locale, "iletisim")}>
 
       {/* SAHNE 01 — AÇILIŞ */}
       <HeroScene
@@ -138,47 +156,22 @@ export default async function HomePage({ params }: LangParams) {
             </Reveal>
           </div>
 
-          <ul className="mt-16 grid gap-16 md:grid-cols-8 md:gap-x-6 xl:mt-24 xl:grid-cols-12 xl:gap-y-24">
-            {featured.map((project, index) => (
-              <li key={project.id} className={LAYOUT[index % LAYOUT.length].cell}>
-                <article className="group">
-                  <Link href={`${pageHref(locale, "projeler")}#${project.id}`} className="block -outline-offset-2">
-                    <Wipe className={`relative overflow-hidden ${LAYOUT[index % LAYOUT.length].frame}`}>
-                      {project.hasImage && project.cover ? (
-                        <Image
-                          src={project.cover.src}
-                          alt={project.cover.alt}
-                          fill
-                          sizes="(min-width: 80rem) 50vw, 100vw"
-                          className="border border-seam object-cover transition-transform duration-(--dur-scene) ease-credit group-hover:scale-[1.03] motion-reduce:transition-none"
-                        />
-                      ) : (
-                        <FramePlaceholder
-                          alt={project.cover?.alt ?? project.title}
-                          label={project.status === "inProgress" ? slotLabel : pending}
-                        />
-                      )}
-                    </Wipe>
-                    <Reveal className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
-                      <p className="type-timecode pt-2 text-cream-muted">
-                        {upper(t.projects.itemLabel, locale)} {String(project.number).padStart(2, "0")} /{" "}
-                        {String(allProjects.length).padStart(2, "0")}
-                      </p>
-                      <div>
-                        <h3 className="type-heading transition-colors duration-(--dur-fast) group-hover:text-brass">
-                          {project.title}
-                        </h3>
-                        <p className="mt-2 max-w-[48ch] text-cream-muted">{project.description}</p>
-                        {project.status === "inProgress" && (
-                          <p className="type-timecode mt-3 text-brass">{upper(t.projects.status.inProgress, locale)}</p>
-                        )}
-                      </div>
-                    </Reveal>
-                  </Link>
-                </article>
-              </li>
-            ))}
-          </ul>
+          <Reveal className="mt-10 xl:mt-14">
+            <WandStand />
+          </Reveal>
+
+          <HomeProjects
+            items={featured}
+            layout={LAYOUT}
+            labels={{
+              ...stepNames(t.projects.stage, locale),
+              itemLabel: upper(t.projects.itemLabel, locale),
+              inProgress: upper(t.projects.status.inProgress, locale),
+              stepsLabel: t.projects.stage.stepsLabel,
+              stepGo: t.projects.stage.stepGo,
+              stepShown: t.projects.stage.stepShown,
+            }}
+          />
 
           <Reveal className="mt-16 border-t border-seam pt-8 xl:mt-24">
             <CtaLink href={pageHref(locale, "projeler")}>{upper(home.projects.cta, locale)}</CtaLink>
@@ -208,6 +201,7 @@ export default async function HomePage({ params }: LangParams) {
           pendingLabel={pending}
         />
       </section>
+      </WandStage>
     </>
   );
 }

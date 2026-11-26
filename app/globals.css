@@ -264,3 +264,46 @@
     animation: none;
   }
 }
+
+/* Projeler › büyü çarpması: karttan dışa açılan ince pirinç halka. */
+@keyframes wave-ring {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0;
+  }
+}
+.wave-ring {
+  animation: wave-ring 1s var(--ease-credit) both;
+}
+
+/* Anasayfa › Asa elde: yerel imleç gizlenir, yerine oymalı asa çizilir. Uzun basışta metin seçimi/menü yok. */
+html.wand-on,
+html.wand-on * {
+  cursor: none !important;
+}
+html.wand-on body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Karadelik: yavaş, sürekli dönüş. */
+@keyframes hole-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.hole-spin {
+  animation: hole-spin 14s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-ring,
+  .hole-spin {
+    animation: none;
+  }
+}

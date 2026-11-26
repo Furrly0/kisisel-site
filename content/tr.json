@@ -83,6 +83,26 @@
       "cta": "Tüm projeleri gör",
       "total": "çalışma"
     },
+    "wand": {
+      "standKicker": "Asa standı",
+      "take": "Asayı al",
+      "drop": "Asayı bırak",
+      "dropEsc": "Asayı bırak (ESC)",
+      "standHint": "Asayla bir projeye tıkla: sıradaki aşamaya geçer · Basılı tut: güç topla",
+      "inHand": "Asa elinde",
+      "hold": "Basılı tut: güç topla",
+      "charging": "Güç toplanıyor",
+      "ready": "Bırak!",
+      "taken": "Asa elinde. Bir projeye tıkla ya da basılı tutup güç topla. Bırakmak için ESC.",
+      "dropped": "Asa bırakıldı.",
+      "holeLabel": "Karadelik sahnesi",
+      "holeAlt": "Altın ve bordo ışık halkalarıyla dönen sinematik karadelik",
+      "holeKicker": "Her şey içine çekildi",
+      "start": "Hadi başlayalım",
+      "restore": "Her şeyi geri çevir",
+      "absorbed": "Sayfadaki her şey karadeliğe çekildi.",
+      "restored": "Her şey eski yerine döndü."
+    },
     "gallery": {
       "title": "Galeri",
       "intro": "Beni yansıtan karelerden örnekler.",
@@ -434,17 +454,22 @@
       "kicker": "Büyü Sahnesi",
       "hint": "İmleci gezdir, büyücü peşinden koşar · Bir projeye tıkla",
       "touchHint": "Bir projeye dokun, büyücü koşup büyüyü atsın",
-      "castAll": "Hepsine sırayla büyü yap",
+      "toFinal": "Hepsini son haline çevir",
+      "toInitial": "Hepsini ilk haline çevir",
       "casting": "Büyü yapılıyor",
-      "castOne": "Büyü yap",
-      "revert": "Öncesine dön",
+      "castOne": "Sıradaki aşama",
+      "stepsLabel": "{title} aşamaları",
+      "stepGo": "{title}: {step} aşamasına geç",
+      "stepShown": "{title}: {step} gösteriliyor",
+      "steps2": ["Öncesi", "Sonrası"],
+      "steps3": ["Giriş", "Gelişme", "Sonuç"],
+      "slotPhases2": ["Eskiz", "Final"],
+      "slotPhases3": ["Eskiz", "Ara aşama", "Final"],
       "inspect": "Büyüt / İncele",
       "close": "Kapat",
       "sketch": "Eskiz",
       "final": "Final",
       "castOn": "{title}: büyü yap",
-      "revealed": "{title}: sonrası gösteriliyor",
-      "reverted": "{title}: öncesi gösteriliyor",
       "wizardIdleAlt": "Asasını tutan atkılı, gözlüklü chibi büyücü",
       "wizardCastAlt": "Asasından altın büyü tozu fırlatan chibi büyücü",
       "slotNote": "Görsel yüklendiğinde bu kare kendiliğinden gerçek çalışmaya dönüşür."
@@ -460,6 +485,7 @@
         "title": "History Brush",
         "description": "Photoshop History Brush tekniğiyle fotoğraf restorasyonu ve bölgesel efekt uygulaması.",
         "status": "completed",
+        "stages": 2,
         "images": [
           { "src": "/images/projeler/proje1-oncesi.webp", "alt": "History Brush çalışması: fotoğrafın işlem öncesi hâli" },
           { "src": "/images/projeler/proje1-sonrasi.webp", "alt": "History Brush çalışması: restorasyon ve bölgesel efekt sonrası hâl" }
@@ -470,6 +496,7 @@
         "title": "Ürün Tanıtımı",
         "description": "Ticari ürün odaklı görsel kompozisyon, ışıklandırma ve tipografi tasarımı.",
         "status": "completed",
+        "stages": 3,
         "images": [
           { "src": "/images/projeler/proje2.webp", "alt": "Ürün tanıtımı çalışması: ticari ürün kompozisyonu" }
         ]
@@ -479,6 +506,7 @@
         "title": "Karakalem Renklendirme",
         "description": "Siyah-beyaz karakalem çizimin Photoshop katman ve karışım modlarıyla dijital renklendirilmesi.",
         "status": "completed",
+        "stages": 3,
         "images": [
           { "src": "/images/projeler/proje3.webp", "alt": "Dijital olarak renklendirilmiş karakalem çizim" }
         ]
@@ -488,18 +516,21 @@
         "title": "Smart Object",
         "description": "Akıllı nesneler ile kayıpsız düzenleme ve mockup çalışması.",
         "status": "inProgress",
+        "stages": 2,
         "images": [{ "src": "/images/projeler/proje4.webp", "alt": "Smart Object çalışması: akıllı nesneyle hazırlanmış mockup" }]      },
       {
         "id": "image-stack",
         "title": "Image Stack",
         "description": "Çoklu fotoğraf katmanlarıyla gürültü azaltma / hareket efekti çalışması.",
         "status": "inProgress",
+        "stages": 3,
         "images": [{ "src": "/images/projeler/proje5.webp", "alt": "Image Stack çalışması: çoklu katmanla gürültü azaltma / hareket efekti" }]      },
       {
         "id": "web-arayuzu",
         "title": "Web Arayüzü Hazırlama",
         "description": "Modern web sitesi arayüz (UI) konsept tasarımı.",
         "status": "completed",
+        "stages": 2,
         "images": [
           { "src": "/images/projeler/proje6.webp", "alt": "Modern web sitesi arayüz konsept tasarımı" }
         ]

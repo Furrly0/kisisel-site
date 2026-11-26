@@ -83,6 +83,26 @@
       "cta": "See all projects",
       "total": "works"
     },
+    "wand": {
+      "standKicker": "Wand stand",
+      "take": "Take the wand",
+      "drop": "Drop the wand",
+      "dropEsc": "Drop the wand (ESC)",
+      "standHint": "Click a project with the wand: it moves to the next stage · Press and hold: gather power",
+      "inHand": "Wand in hand",
+      "hold": "Press and hold: gather power",
+      "charging": "Gathering power",
+      "ready": "Release!",
+      "taken": "Wand in hand. Click a project or press and hold to gather power. Press ESC to drop it.",
+      "dropped": "Wand dropped.",
+      "holeLabel": "Black hole scene",
+      "holeAlt": "Cinematic black hole spinning with rings of golden and burgundy light",
+      "holeKicker": "Everything was pulled in",
+      "start": "Let's get started",
+      "restore": "Restore everything",
+      "absorbed": "Everything on the page was pulled into the black hole.",
+      "restored": "Everything is back in place."
+    },
     "gallery": {
       "title": "Gallery",
       "intro": "A few frames that reflect who I am.",
@@ -434,17 +454,22 @@
       "kicker": "Spell Stage",
       "hint": "Move the cursor, the wizard runs after it · Click a project",
       "touchHint": "Tap a project and the wizard runs over to cast",
-      "castAll": "Cast on all, one by one",
+      "toFinal": "Transform all to final",
+      "toInitial": "Reset all to initial",
       "casting": "Casting",
-      "castOne": "Cast spell",
-      "revert": "Back to before",
+      "castOne": "Next stage",
+      "stepsLabel": "{title} stages",
+      "stepGo": "{title}: go to {step}",
+      "stepShown": "{title}: showing {step}",
+      "steps2": ["Before", "After"],
+      "steps3": ["Intro", "Development", "Result"],
+      "slotPhases2": ["Sketch", "Final"],
+      "slotPhases3": ["Sketch", "Midway", "Final"],
       "inspect": "Enlarge / Inspect",
       "close": "Close",
       "sketch": "Sketch",
       "final": "Final",
       "castOn": "{title}: cast spell",
-      "revealed": "{title}: showing after",
-      "reverted": "{title}: showing before",
       "wizardIdleAlt": "Chibi wizard with glasses and a striped scarf holding a wand",
       "wizardCastAlt": "Chibi wizard casting golden magic dust from the wand",
       "slotNote": "Once the image is added, this frame turns into the real work automatically."
@@ -460,6 +485,7 @@
         "title": "History Brush",
         "description": "Photo restoration and selective effects using the Photoshop History Brush technique.",
         "status": "completed",
+        "stages": 2,
         "images": [
           { "src": "/images/projeler/proje1-oncesi.webp", "alt": "History Brush project: the photo before editing" },
           { "src": "/images/projeler/proje1-sonrasi.webp", "alt": "History Brush project: the photo after restoration and selective effects" }
@@ -470,6 +496,7 @@
         "title": "Product Promotion",
         "description": "Visual composition, lighting and typography design built around a commercial product.",
         "status": "completed",
+        "stages": 3,
         "images": [
           { "src": "/images/projeler/proje2.webp", "alt": "Product promotion project: commercial product composition" }
         ]
@@ -479,6 +506,7 @@
         "title": "Charcoal Colorization",
         "description": "Digital colorization of a black-and-white charcoal drawing with Photoshop layers and blend modes.",
         "status": "completed",
+        "stages": 3,
         "images": [
           { "src": "/images/projeler/proje3.webp", "alt": "Digitally colorized charcoal drawing" }
         ]
@@ -488,18 +516,21 @@
         "title": "Smart Object",
         "description": "Non-destructive editing and mockup work with smart objects.",
         "status": "inProgress",
+        "stages": 2,
         "images": [{ "src": "/images/projeler/proje4.webp", "alt": "Smart Object project: a mockup built with smart objects" }]      },
       {
         "id": "image-stack",
         "title": "Image Stack",
         "description": "Noise reduction and motion effects using multiple photo layers.",
         "status": "inProgress",
+        "stages": 3,
         "images": [{ "src": "/images/projeler/proje5.webp", "alt": "Image Stack project: noise reduction / motion effect from multiple layers" }]      },
       {
         "id": "web-arayuzu",
         "title": "Web Interface Design",
         "description": "A concept user interface (UI) design for a modern website.",
         "status": "completed",
+        "stages": 2,
         "images": [
           { "src": "/images/projeler/proje6.webp", "alt": "Concept interface design for a modern website" }
         ]

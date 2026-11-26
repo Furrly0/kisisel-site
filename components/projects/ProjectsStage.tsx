@@ -1,14 +1,23 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { Maximize2, RotateCcw, Sparkles, WandSparkles, X } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MagicSpellCanvas, type MagicSpellHandle } from "@/components/motion/MagicSpellCanvas";
+import {
+  StepDots,
+  StepLayers,
+  WaveRing,
+  initialStep,
+  nextStep,
+  stepBadge,
+  stepName,
+  type StageStep,
+  type StepNames,
+  type StepState,
+} from "@/components/projects/StepLayers";
 import type { Locale } from "@/lib/i18n";
-import { ease } from "@/lib/motion";
-
-type Img = { src: string; alt: string };
 
 export type StageProject = {
   id: string;
@@ -17,36 +26,33 @@ export type StageProject = {
   description: string;
   status: string;
   inProgress: boolean;
-  /** pair: iki gerçek görsel · single: tek görsel (öncesi S/B eskiz filtresi) · slot: görsel henüz yok */
-  mode: "pair" | "single" | "slot";
-  before: Img;
-  after: Img;
+  /** 2 veya 3 aşama (Öncesi → Sonrası / Giriş → Gelişme → Sonuç). Build sırasında dosyalardan algılanır. */
+  steps: StageStep[];
+  /** Hiç görsel yok: ESKİZ → (ARA AŞAMA) → FİNAL önizlemesi. */
+  slot: boolean;
 };
 
-export type StageLabels = {
+export type StageLabels = StepNames & {
   sceneLabel: string;
   slate: string;
   course: string;
   hint: string;
   touchHint: string;
-  castAll: string;
+  toFinal: string;
+  toInitial: string;
   casting: string;
   castOne: string;
-  revert: string;
   inspect: string;
   close: string;
-  sketch: string;
-  final: string;
   castOn: string;
-  revealed: string;
-  reverted: string;
+  stepsLabel: string;
+  stepGo: string;
+  stepShown: string;
   wizardIdleAlt: string;
   wizardCastAlt: string;
   slotNote: string;
   slotLabel: string;
   itemLabel: string;
-  before: string;
-  after: string;
 };
 
 type Props = { items: StageProject[]; labels: StageLabels; locale: Locale };
@@ -57,7 +63,7 @@ const BODY_X = 0.65;
 const FEET_Y = 0.946;
 const TIP = { x: 0.253, y: 0.426 };
 
-/** Yürüyüş (imleç takibi) ve koşu (yalnızca "Hepsine sırayla") yürüyüş parametreleri. */
+/** Yürüyüş (imleç takibi) ve koşu (yalnızca toplu büyüde) yürüyüş parametreleri. */
 const GAIT = {
   walk: { speed: 150, gain: 2.4, accel: 3.5, stride: 34, bob: 1.4, lean: 2, puff: false },
   sprint: { speed: 620, gain: 5.5, accel: 9, stride: 24, bob: 7, lean: 7, puff: true },
@@ -66,14 +72,16 @@ const GAIT = {
 const DEADZONE = 16;
 const pad = (n: number) => String(n).padStart(2, "0");
 const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
-const fill = (text: string, title: string) => text.replace("{title}", title);
+const fill = (text: string, values: Record<string, string>) =>
+  Object.entries(values).reduce((out, [key, value]) => out.replace(`{${key}}`, value), text);
 
-type CardState = { revealed: boolean; instant: boolean; wave: number };
+type Bulk = { kind: "final" | "initial"; index: number } | null;
 
 /**
  * Projeler › tek sinema sahnesi. Üstte yapışkan sahne şeridinde koşan chibi büyücü (sadece X ekseni),
  * altta 6 proje. Projeye tıklayınca büyücü durur, döner, savurur ve MagicSpellCanvas ile asasından
- * toz bulutu fırlatır; çarpmada kart dairesel dalgayla Öncesi → Sonrası olur.
+ * toz bulutu fırlatır; çarpmada kart dairesel dalgayla mevcut aşamadan bir sonrakine geçer
+ * (döngüsel: Öncesi → Sonrası → Öncesi, Giriş → Gelişme → Sonuç → Giriş).
  * Büyücü hareketi tek RAF döngüsünde, yalnızca transform yazarak (React render'ı yok) çalışır.
  */
 export function ProjectsStage({ items, labels, locale }: Props) {
@@ -91,10 +99,12 @@ export function ProjectsStage({ items, labels, locale }: Props) {
   const frameRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const pointerType = useRef<string>("mouse");
 
-  const [cards, setCards] = useState<CardState[]>(() => items.map(() => ({ revealed: false, instant: false, wave: 0 })));
+  const [cards, setCards] = useState<StepState[]>(() => items.map(initialStep));
+  /** Async büyü zincirleri güncel aşamayı buradan okur (state kapanışı bayatlamasın). */
+  const cardsRef = useRef(cards);
   const [casting, setCasting] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [chain, setChain] = useState<number | null>(null);
+  const [bulk, setBulk] = useState<Bulk>(null);
   const [announce, setAnnounce] = useState("");
   const [touch, setTouch] = useState(false);
   const [inspect, setInspect] = useState<number | null>(null);
@@ -114,7 +124,7 @@ export function ProjectsStage({ items, labels, locale }: Props) {
     wizH: 0,
     ready: false,
     follow: true,
-    /** true yalnızca "Hepsine sırayla" sırasında: hızlı koşu + ayak tozu. */
+    /** true yalnızca toplu büyüde: hızlı koşu + ayak tozu. */
     sprint: false,
     arrive: null as null | (() => void),
   });
@@ -264,10 +274,18 @@ export function ProjectsStage({ items, labels, locale }: Props) {
     });
 
   /* ---------- Büyü ---------- */
-  const setCard = (index: number, patch: Partial<CardState>) =>
-    setCards((prev) => prev.map((card, i) => (i === index ? { ...card, ...patch } : card)));
+  /** Kartı doğrudan `to` aşamasına geçirir; önceki aşama altta kalır, yeni aşama dalgayla açılır. */
+  const commit = (index: number, to: number) => {
+    const current = cardsRef.current[index];
+    const next = { step: to, prev: current.step, wave: current.wave + 1 };
+    cardsRef.current = cardsRef.current.map((card, i) => (i === index ? next : card));
+    setCards(cardsRef.current);
+    const project = items[index];
+    setAnnounce(fill(labels.stepShown, { title: project.title, step: stepName(labels, project.steps.length, to) }));
+  };
 
-  const castOn = async (index: number, runFirst: boolean) => {
+  /** Büyü: hedef verilmezse mevcut aşamadan döngüsel olarak sonrakine. Asla önce 0'a sıfırlamaz. */
+  const castOn = async (index: number, runFirst: boolean, target?: number) => {
     const frame = frameRefs.current[index];
     const strip = stripRef.current;
     const floor = floorRef.current;
@@ -275,20 +293,20 @@ export function ProjectsStage({ items, labels, locale }: Props) {
     const s = sim.current;
     const r = reduceRef.current;
 
-    // Kart görünür değilse ortala (sırayla büyüde aşağıdaki kartlar)
+    // Kart görünür değilse ortala (toplu büyüde aşağıdaki kartlar)
     const box = frame.getBoundingClientRect();
     if (box.top < 0 || box.bottom > window.innerHeight) {
       frame.scrollIntoView({ block: "center", behavior: r ? "auto" : "smooth" });
       await wait(r ? 0 : 520);
     }
 
-    const target = () => {
+    const aimAt = () => {
       const b = frame.getBoundingClientRect();
       return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
     };
 
     if (runFirst) {
-      await runTo(target().x - strip.getBoundingClientRect().left);
+      await runTo(aimAt().x - strip.getBoundingClientRect().left);
     } else {
       // 1) Anında dur
       s.target = s.x;
@@ -299,13 +317,10 @@ export function ProjectsStage({ items, labels, locale }: Props) {
 
     // Projeye dön
     const stripBox = strip.getBoundingClientRect();
-    const aim = target();
+    const aim = aimAt();
     const dx = aim.x - (stripBox.left + s.x);
     if (Math.abs(dx) >= DEADZONE) s.dir = Math.sign(dx);
     if (r) s.face = s.dir;
-
-    // Yeniden büyü: önce anında öncesine dön
-    setCard(index, { revealed: false, instant: true });
 
     // 2) Savurma + büyü karesi
     setCasting(true);
@@ -324,11 +339,11 @@ export function ProjectsStage({ items, labels, locale }: Props) {
       x: now.left + s.x + s.dir * (BODY_X - TIP.x) * s.wizW,
       y: floorTop - (FEET_Y - TIP.y) * s.wizH,
     };
-    await spellRef.current?.cast(tip, target());
+    await spellRef.current?.cast(tip, aimAt());
 
-    // 4) Çarpma: dairesel dalgayla sonrası
-    setCards((prev) => prev.map((card, i) => (i === index ? { revealed: true, instant: false, wave: card.wave + 1 } : card)));
-    setAnnounce(fill(labels.revealed, items[index].title));
+    // 4) Çarpma: dairesel dalgayla hedef aşama
+    const total = items[index].steps.length;
+    commit(index, target ?? nextStep(cardsRef.current[index].step, total));
     await wait(r ? 120 : 520);
     setCasting(false);
   };
@@ -344,31 +359,35 @@ export function ProjectsStage({ items, labels, locale }: Props) {
       sim.current.follow = true;
       busyRef.current = false;
       setBusy(false);
-      setChain(null);
+      setBulk(null);
     }
   };
 
-  const castSingle = (index: number) => run(() => castOn(index, pointerType.current === "touch"));
+  const castSingle = (index: number, target?: number) =>
+    run(() => castOn(index, pointerType.current === "touch", target));
 
-  const castAll = () =>
+  /**
+   * Toplu büyü. final: son aşamada olmayanlara koşup son aşamaya gelene kadar ardışık büyü atar
+   * (3 aşamalı ve 1. adımdaysa 2 büyü). initial: ilk aşamada olmayanları tek büyüyle 1. aşamaya döndürür.
+   */
+  const castBulk = (kind: "final" | "initial") =>
     run(async () => {
       sim.current.sprint = true;
       try {
         for (let i = 0; i < items.length; i++) {
-          setChain(i);
-          await castOn(i, true);
-          await wait(reduceRef.current ? 80 : 160);
+          const goal = kind === "final" ? items[i].steps.length - 1 : 0;
+          if (cardsRef.current[i].step === goal) continue;
+          setBulk({ kind, index: i });
+          while (cardsRef.current[i].step !== goal) {
+            const step = cardsRef.current[i].step;
+            await castOn(i, true, kind === "final" ? step + 1 : 0);
+            await wait(reduceRef.current ? 80 : 160);
+          }
         }
       } finally {
         sim.current.sprint = false;
       }
     });
-
-  const revert = (index: number) => {
-    if (busyRef.current) return;
-    setCard(index, { revealed: false, instant: false });
-    setAnnounce(fill(labels.reverted, items[index].title));
-  };
 
   const hint = touch ? labels.touchHint : labels.hint;
 
@@ -387,7 +406,7 @@ export function ProjectsStage({ items, labels, locale }: Props) {
           {/* SAHNE ŞERİDİ: kartlar kayarken üstte yapışık kalır; büyücü yalnızca X ekseninde koşar. */}
           <div
             ref={stripRef}
-            className="sticky top-(--header-h) z-20 h-40 overflow-hidden border-b border-seam bg-velvet md:h-52"
+            className="sticky top-(--header-h) z-20 h-52 overflow-hidden border-b border-seam bg-velvet md:h-56"
           >
             <span
               aria-hidden="true"
@@ -398,17 +417,34 @@ export function ProjectsStage({ items, labels, locale }: Props) {
                 <p className="type-timecode text-cream-muted">{labels.slate}</p>
                 <p className="type-timecode mt-2 hidden text-brass sm:block">{labels.course}</p>
               </div>
-              <button
-                type="button"
-                onClick={castAll}
-                disabled={busy}
-                className="group type-label inline-flex min-h-11 shrink-0 items-center gap-2 border border-brass/60 bg-bordo px-3 text-cream transition-colors duration-(--dur-fast) hover:bg-bordo-deep disabled:cursor-wait disabled:border-seam disabled:bg-wine md:gap-3 md:px-5"
-              >
-                <WandSparkles aria-hidden="true" className="size-4 text-brass-light" />
-                <span className="max-w-[16ch] text-left leading-tight sm:max-w-none">
-                  {chain !== null ? `${labels.casting} ${pad(chain + 1)}/${pad(items.length)}` : labels.castAll}
-                </span>
-              </button>
+              <div className="flex shrink-0 flex-col items-stretch gap-2 sm:flex-row">
+                {(["final", "initial"] as const).map((kind) => (
+                  <button
+                    key={kind}
+                    type="button"
+                    onClick={() => castBulk(kind)}
+                    disabled={busy}
+                    className={`type-label inline-flex min-h-11 items-center gap-2 border px-3 text-cream transition-colors duration-(--dur-fast) disabled:cursor-wait md:gap-3 md:px-5 ${
+                      kind === "final"
+                        ? "border-brass/60 bg-bordo hover:bg-bordo-deep disabled:border-seam disabled:bg-wine"
+                        : "border-brass/45 bg-velvet hover:border-brass disabled:border-seam"
+                    }`}
+                  >
+                    {kind === "final" ? (
+                      <WandSparkles aria-hidden="true" className="size-4 shrink-0 text-brass-light" />
+                    ) : (
+                      <RotateCcw aria-hidden="true" className="size-4 shrink-0 text-brass" />
+                    )}
+                    <span className="max-w-[18ch] text-left leading-tight sm:max-w-none">
+                      {bulk?.kind === kind
+                        ? `${labels.casting} ${pad(bulk.index + 1)}/${pad(items.length)}`
+                        : kind === "final"
+                          ? labels.toFinal
+                          : labels.toInitial}
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
 
             {/* Sahne zemini + rampa ışıkları */}
@@ -463,8 +499,7 @@ export function ProjectsStage({ items, labels, locale }: Props) {
                   frameRef={(el) => {
                     frameRefs.current[index] = el;
                   }}
-                  onCast={() => castSingle(index)}
-                  onRevert={() => revert(index)}
+                  onCast={(target) => castSingle(index, target)}
                   onInspect={() => setInspect(index)}
                 />
               </li>
@@ -478,7 +513,7 @@ export function ProjectsStage({ items, labels, locale }: Props) {
       {inspect !== null && (
         <Lightbox
           project={items[inspect]}
-          initialRevealed={cards[inspect].revealed}
+          initialStep={cards[inspect].step}
           labels={labels}
           locale={locale}
           onClose={() => {
@@ -501,21 +536,21 @@ export function ProjectsStage({ items, labels, locale }: Props) {
 type CardProps = {
   project: StageProject;
   total: number;
-  state: CardState;
+  state: StepState;
   labels: StageLabels;
   reduce: boolean;
   busy: boolean;
   frameRef: (el: HTMLButtonElement | null) => void;
-  onCast: () => void;
-  onRevert: () => void;
+  /** target yoksa döngüsel sonraki aşama */
+  onCast: (target?: number) => void;
   onInspect: () => void;
 };
 
-function ProjectCard({ project, total, state, labels, reduce, busy, frameRef, onCast, onRevert, onInspect }: CardProps) {
-  const { revealed, instant, wave } = state;
+function ProjectCard({ project, total, state, labels, reduce, busy, frameRef, onCast, onInspect }: CardProps) {
+  const steps = project.steps.length;
 
   return (
-    <article id={project.id} className="group flex h-full scroll-mt-[calc(var(--header-h)+14rem)] flex-col p-4 md:p-6">
+    <article id={project.id} className="group flex h-full scroll-mt-[calc(var(--header-h)+15rem)] flex-col p-4 md:p-6">
       <div className="flex items-center justify-between gap-3">
         <p className="type-timecode text-cream-muted">
           {labels.itemLabel} {pad(project.number)} / {pad(total)}
@@ -526,40 +561,51 @@ function ProjectCard({ project, total, state, labels, reduce, busy, frameRef, on
       <button
         ref={frameRef}
         type="button"
-        onClick={onCast}
+        onClick={() => onCast()}
         disabled={busy}
-        aria-label={fill(labels.castOn, project.title)}
+        aria-label={fill(labels.castOn, { title: project.title })}
         className="relative mt-4 block aspect-[4/3] w-full cursor-pointer overflow-hidden border border-seam bg-wine text-left transition-colors duration-(--dur-fast) hover:border-brass/70 disabled:cursor-wait"
       >
-        <Layers project={project} labels={labels} revealed={revealed} instant={instant} reduce={reduce} sizes="(min-width: 80rem) 30vw, (min-width: 48rem) 45vw, 100vw" />
-        {!reduce && wave > 0 && (
-          <motion.span
-            key={wave}
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-1/2 size-[140%] -translate-1/2 rounded-full border border-brass-light/70"
-            initial={{ scale: 0, opacity: 0.9 }}
-            animate={{ scale: 1.1, opacity: 0 }}
-            transition={{ duration: 1, ease: ease.credit }}
-          />
-        )}
-        <span className="type-timecode absolute top-3 left-3 bg-velvet/85 px-2 py-1 text-cream">
-          {revealed ? labels.after : labels.before}
+        <StepLayers
+          id={project.id}
+          steps={project.steps}
+          state={state}
+          names={labels}
+          reduce={reduce}
+          sizes="(min-width: 80rem) 30vw, (min-width: 48rem) 45vw, 100vw"
+        />
+        {!reduce && state.wave > 0 && <WaveRing key={state.wave} />}
+        <span className="type-timecode absolute top-3 left-3 z-20 bg-velvet/85 px-2 py-1 text-cream">
+          {stepBadge(labels, steps, state.step)}
         </span>
       </button>
 
-      <h2 className="type-heading mt-5">{project.title}</h2>
+      {/* Aşama yuvarlakları: tıklanınca büyüyle doğrudan o aşamaya */}
+      <StepDots
+        className="mt-2"
+        title={project.title}
+        total={steps}
+        step={state.step}
+        names={labels}
+        labels={labels}
+        disabled={busy}
+        onSelect={(index) => onCast(index)}
+      />
+
+      <h2 className="type-heading mt-3">{project.title}</h2>
       <p className="mt-2 max-w-[48ch] text-cream-muted">{project.description}</p>
-      {project.mode === "slot" && <p className="type-timecode mt-3 leading-relaxed text-brass">{labels.slotLabel}</p>}
+      {project.slot && <p className="type-timecode mt-3 leading-relaxed text-brass">{labels.slotLabel}</p>}
+      {project.slot && <p className="sr-only">{labels.slotNote}</p>}
 
       <div className="mt-auto flex flex-wrap gap-x-6 pt-5">
         <button
           type="button"
-          onClick={revealed ? onRevert : onCast}
+          onClick={() => onCast()}
           disabled={busy}
           className="type-label inline-flex min-h-11 items-center gap-2 text-cream underline decoration-brass decoration-1 underline-offset-[0.4em] transition-[text-decoration-thickness] hover:decoration-2 disabled:opacity-50"
         >
-          {revealed ? <RotateCcw aria-hidden="true" className="size-4 text-brass" /> : <Sparkles aria-hidden="true" className="size-4 text-brass" />}
-          {revealed ? labels.revert : labels.castOne}
+          <Sparkles aria-hidden="true" className="size-4 text-brass" />
+          {labels.castOne}
         </button>
         <button
           type="button"
@@ -575,139 +621,25 @@ function ProjectCard({ project, total, state, labels, reduce, busy, frameRef, on
   );
 }
 
-/* ---------- Öncesi / Sonrası katmanları ---------- */
-
-type LayersProps = {
-  project: StageProject;
-  labels: StageLabels;
-  revealed: boolean;
-  instant: boolean;
-  reduce: boolean;
-  sizes: string;
-  contain?: boolean;
-};
-
-function Layers({ project, labels, revealed, instant, reduce, sizes, contain }: LayersProps) {
-  const fit = contain ? "object-contain" : "object-cover";
-  const shown = reduce
-    ? { opacity: revealed ? 1 : 0 }
-    : { clipPath: revealed ? "circle(75% at 50% 50%)" : "circle(0% at 50% 50%)" };
-  const transition = instant ? { duration: 0 } : { duration: reduce ? 0.2 : revealed ? 0.95 : 0.6, ease: ease.cut };
-
-  return (
-    <>
-      <div className="absolute inset-0" aria-hidden={revealed}>
-        {project.mode === "slot" ? (
-          <SlotArt id={project.id} label={labels.sketch} note={labels.slotNote} alt={project.before.alt} final={false} />
-        ) : (
-          <>
-            <Image
-              src={project.before.src}
-              alt={`${project.before.alt} (${labels.before})`}
-              fill
-              sizes={sizes}
-              className={`${fit} ${project.mode === "single" ? "brightness-[1.06] contrast-[1.4] grayscale sepia-[0.12]" : ""}`}
-            />
-            {project.mode === "single" && (
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 bg-[repeating-linear-gradient(115deg,rgb(13_10_11/0.22)_0_1px,transparent_1px_4px)] mix-blend-multiply"
-              />
-            )}
-          </>
-        )}
-      </div>
-      <motion.div
-        className="absolute inset-0"
-        aria-hidden={!revealed}
-        initial={false}
-        animate={shown}
-        transition={transition}
-        style={{ willChange: reduce ? "opacity" : "clip-path" }}
-      >
-        {project.mode === "slot" ? (
-          <SlotArt id={project.id} label={labels.final} note={labels.slotNote} alt={project.after.alt} final />
-        ) : (
-          <Image src={project.after.src} alt={`${project.after.alt} (${labels.after})`} fill sizes={sizes} className={fit} />
-        )}
-      </motion.div>
-    </>
-  );
-}
-
-/** Görsel henüz yokken: projeye özgü çizgi eskiz → dolgulu final önizlemesi. Sahte fotoğraf yok. */
-function SlotArt({ id, label, note, alt, final }: { id: string; label: string; note: string; alt: string; final: boolean }) {
-  const line = final ? "#C9A46C" : "#A6969A";
-  const dash = final ? undefined : "4 5";
-  const fillA = final ? "#B8293D" : "none";
-  const fillB = final ? "#C9A46C" : "none";
-  const fillC = final ? "#2D2024" : "none";
-
-  return (
-    <div
-      role="img"
-      aria-label={`${alt} · ${label}`}
-      className={`relative size-full ${
-        final ? "bg-wine" : "bg-velvet bg-[repeating-linear-gradient(135deg,var(--color-seam)_0_1px,transparent_1px_12px)]"
-      }`}
-    >
-      <svg viewBox="0 0 400 300" className="absolute inset-0 size-full" aria-hidden="true">
-        {/* Üçte bir kılavuz çizgileri */}
-        <g stroke="#2D2024" strokeWidth="1">
-          <line x1="133" y1="0" x2="133" y2="300" />
-          <line x1="267" y1="0" x2="267" y2="300" />
-          <line x1="0" y1="100" x2="400" y2="100" />
-          <line x1="0" y1="200" x2="400" y2="200" />
-        </g>
-        <g stroke={line} strokeWidth="1.5" strokeDasharray={dash} strokeLinejoin="round">
-          {id === "image-stack" ? (
-            <>
-              <rect x="112" y="86" width="168" height="118" fill={fillC} opacity={final ? 0.9 : 1} />
-              <rect x="124" y="98" width="168" height="118" fill={fillC} />
-              <rect x="136" y="110" width="168" height="118" fill={fillA} fillOpacity={final ? 0.85 : 0} />
-              <path d="M150 200 L200 150 L232 182 L256 160 L290 200 Z" fill={fillB} fillOpacity={final ? 0.9 : 0} />
-            </>
-          ) : id === "smart-object" ? (
-            <>
-              <rect x="96" y="62" width="208" height="140" fill={fillC} />
-              <rect x="110" y="76" width="180" height="112" fill={fillA} fillOpacity={final ? 0.85 : 0} />
-              <path d="M70 202 H330 L314 222 H86 Z" fill={fillB} fillOpacity={final ? 0.9 : 0} />
-              <circle cx="200" cy="132" r="22" fill={fillB} fillOpacity={final ? 0.95 : 0} />
-            </>
-          ) : (
-            <>
-              <circle cx="267" cy="100" r="34" fill={fillB} fillOpacity={final ? 0.95 : 0} />
-              <path d="M0 230 L120 150 L190 200 L260 160 L400 240 V300 H0 Z" fill={fillA} fillOpacity={final ? 0.85 : 0} />
-            </>
-          )}
-        </g>
-      </svg>
-      <span className="type-timecode absolute right-3 bottom-3 bg-velvet/85 px-2 py-1 text-cream">
-        {label}
-      </span>
-      <span className="sr-only">{note}</span>
-    </div>
-  );
-}
-
 /* ---------- Lightbox ---------- */
 
 function Lightbox({
   project,
-  initialRevealed,
+  initialStep: startStep,
   labels,
   locale,
   onClose,
 }: {
   project: StageProject;
-  initialRevealed: boolean;
+  initialStep: number;
   labels: StageLabels;
   locale: Locale;
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const reduce = useReducedMotion() ?? false;
-  const [revealed, setRevealed] = useState(initialRevealed);
+  const [state, setState] = useState<StepState>({ step: startStep, prev: startStep, wave: 0 });
+  const total = project.steps.length;
 
   useEffect(() => {
     const dialog = ref.current;
@@ -750,23 +682,33 @@ function Lightbox({
         </div>
 
         <div className="relative mt-5 aspect-[4/3] w-full overflow-hidden border border-seam bg-wine">
-          <Layers project={project} labels={labels} revealed={revealed} instant={false} reduce={reduce} sizes="(min-width: 64rem) 64rem, 100vw" contain />
+          <StepLayers
+            id={project.id}
+            steps={project.steps}
+            state={state}
+            names={labels}
+            reduce={reduce}
+            sizes="(min-width: 64rem) 64rem, 100vw"
+            contain
+          />
         </div>
 
         <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <p className="max-w-[60ch] text-cream-muted">{project.description}</p>
-          <div role="group" aria-label={`${labels.before} / ${labels.after}`} className="flex shrink-0 border border-seam">
-            {[false, true].map((value) => (
+          <div role="group" aria-label={fill(labels.stepsLabel, { title: project.title })} className="flex shrink-0 border border-seam">
+            {project.steps.map((_, index) => (
               <button
-                key={String(value)}
+                key={index}
                 type="button"
-                aria-pressed={revealed === value}
-                onClick={() => setRevealed(value)}
-                className={`type-label min-h-11 px-5 transition-colors duration-(--dur-fast) ${
-                  revealed === value ? "bg-bordo text-cream" : "text-cream-muted hover:text-cream"
+                aria-pressed={state.step === index}
+                onClick={() =>
+                  setState((prev) => (prev.step === index ? prev : { step: index, prev: prev.step, wave: prev.wave + 1 }))
+                }
+                className={`type-label min-h-11 px-4 transition-colors duration-(--dur-fast) md:px-5 ${
+                  state.step === index ? "bg-bordo text-cream" : "text-cream-muted hover:text-cream"
                 }`}
               >
-                {value ? labels.after : labels.before}
+                {stepName(labels, total, index)}
               </button>
             ))}
           </div>
